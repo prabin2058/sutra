@@ -1,0 +1,76 @@
+# Sutra Capital Investor Portal: project handoff
+
+Paste this file (or tell Claude to read it) at the start of a new chat so it has the full context.
+
+## 1. What this is
+A clickable prototype of the **Sutra Capital(s) Investor Portal**, built by DarviLab from `Proposal.pdf` and `Storyboard Sutra Capital.pdf`.
+- Public website: Home, Investments (+ company detail pages), Insights (articles and videos).
+- Investor login and portal (private holdings, notices, profile).
+- Admin panel with Super Admin and Staff roles.
+- The real product will use Next.js, NestJS and PostgreSQL (Django + DRF was recommended if the stack is free to choose). This prototype is **one HTML file with vanilla JS, no build step**.
+
+## 2. Files and how to run
+- **`sutra-prototype.html`**: the whole prototype (HTML, CSS, JS in one file, ~1,000 lines, long lines).
+- `.claude/launch.json`: preview server named `sutra-proto`, `python3 -m http.server 4173`. Open `http://localhost:4173/sutra-prototype.html`.
+- `screenshots/`: four Insights page screenshots.
+- Backups of earlier states sit in `/private/tmp/claude-501/` (`s_backup_*.html`); may be cleared on reboot.
+- Edit tip: macOS `sed -i` needs `''`; Python string replacement was used for most edits.
+
+## 3. Architecture
+- **Hash routing** in `render()`: `#/home`, `#/investments`, `#/investments/{companyId}`, `#/insights`, `#/login`, `#/activate`, `#/portal/{overview|notices|profile}`, `#/admin-login`, `#/admin/{dash|investors|upload|prices|notices|content|reports|activity|profile}`, `#/admin/investors/{id}`.
+- **State** object `S`, saved to `localStorage` key `sutra_proto_v4`. Investor "remember device" key `sutra_dev`. Session is in memory only (a reload signs you out, except remembered investors).
+- **Events:** delegation on `data-act` (clicks) and `data-form` (submits). Helpers: `modal()`, `mclose()`, `confirmBox()`, `toast()`, `log()`, `save()`, `render()`, `esc()`, `ic(name,size)`.
+- **Seed data** has companies c1 to c3, insights i1 to i5, investors, notices. Sample extras are merged into saved data on load without overwriting admin edits (`CO_DEF`, `INS_DEF`).
+- Admin check helper: `isStaff()`. URL check: `safeUrl()`.
+
+## 3. Demo accounts
+- **Admin:** `admin@sutracapitals.com` / `admin123` (Super Admin); `staff@sutracapitals.com` / `staff123` (Staff). Old usernames `admin` and `staff` still work.
+- **Investor first-time flow:** phone `9811111111` (Kiran Joshi), demo OTP always `123456`. Other investors (for example `9800000001` Sita Sharma) exist with passwords.
+
+## 4. Design system
+- Colours: primary navy `#002679`; secondary yellow `#f5c712`; ink `#181818`, `#4a5164`, `#666d82`; page background `#eef1f7`; cards white; soft blue `#e9edf6`; admin sidebar `#001a5c`; success `#1f7a4d`; error `#b3382c`.
+- Font: **Urbanist** (Google Fonts), weights 400 to 800. Body 16px; h1 up to 56px; pill buttons and inputs (999px); cards 12px corners, no shadows.
+- Whole site is **light only**: grey-blue page, white cards, white navbar. Glass effects are used on purpose (floating navbar, principle cards).
+- UI rules from ibelick/ui-skills were applied: tabular numbers, dvh, z-index scale, only animate transform and opacity, `prefers-reduced-motion` support, focus trap and restore in dialogs, accessible names, noindex meta for staging.
+
+## 5. What has been built
+
+### Auth and security (decisions)
+- Admin registers **only the phone number**; no SMS is sent at that time. Investor taps "First time here?", requests an OTP, verifies, sets own password (min 8, not containing the phone, confirm match, terms). Unregistered numbers get the same generic message (no user enumeration).
+- OTP entry is **6 separate boxes**: auto-advance, backspace, arrow keys, paste (also from anywhere on the page), `one-time-code` autofill, auto-submit on the sixth digit, shake on error, 30-second resend timer.
+- Production notes given: hashed 6-digit CSPRNG OTP, 5-minute expiry, limited tries and resends, Argon2id, lockout, HttpOnly secure cookies, audit log, MFA for admins.
+- Login pages (investor, activate, admin) have **no navbar**; a full-height navy side panel with the logo. Admin login uses email + password with eye toggle, remember me, forgot-password popup (demo only).
+- Admin **My profile** page: email, role, change password (current, new, confirm; rules enforced). Investor profile has the same change-password form with confirm field. Profile menu (avatar, name, role, View site, Sign out) sits at the top right for admin and portal.
+
+### Share values and valuation
+- Worth = shares x share value; total = sum; top card "Average value per share" is the weighted average (total worth / total shares). Prices are set manually by the admin (Share values page, bulk CSV). Production advice: append-only price history, maker-checker, exact decimals, "Price not available" not 0, disclaimer.
+- NEPSE / NepseAlpha data: **not scraped**. NEPSE's API returns 401 and NepseAlpha has Cloudflare bot protection plus robots rules. Agreed approach: official/licensed feed, or an "Import prices" CSV (not built yet).
+
+### Admin panel
+- Dashboard "Welcome, {name}", KPI cards, worth-by-company donut, recent activity. White top bar with profile menu; no search.
+- Investors list: filters (Active / Awaiting first login / Inactive), horizontally scrolling table on mobile with sticky first column. Status is two flags: `active` and `invited`. Investor detail page: holdings (with reason log), account (reset access), activity.
+- Share values page with **Add company** button; Website content page for company, insight, home text and home picture editing.
+- Website content: Home picture upload, Home headline and philosophy text, Companies (Edit/Remove/Add with photo, about, location, founded, with-Sutra-since, employees, website, highlights), Insights (Edit/Remove/Add: type, title, summary, length, date, link, cover photo).
+- Editing insights also works from the public Insights page via a small Edit button when an admin is signed in.
+
+### Public site
+- **Home:** staggered headline with hand-drawn underline; hero is a **floating phone mockup** of the investor app (no card border) with orbit rings, travelling dots, floating labels, mouse tilt, count-up number. Feature strip. **Three principles** as frosted-glass cards with a pointer spotlight (port of React Bits SpotlightCard, blue light, yellow edge). **Where we invest:** parallax photo carousel (drag, arrows, progress bar; photos shift on hover, page scroll and horizontal scroll). "Already an investor?" white card. Footer navy.
+- **Navbar:** white at the top, turns into a floating glass pill when scrolled. Active link = underline only (no colour or background change); hover shows a faint underline.
+- **Investments:** grid of the same photo cards with parallax. Clicking a card opens **company detail page** (banner, about, contribution, highlights, key facts, investor-login box, more investments).
+- Company photos: sector-matched free **Unsplash** photos until the admin uploads one (`STOCK`, `stockImg`).
+- **Insights:** magazine layout (featured story, second story, Latest grid with All/Videos/Articles filters, sidebar with search, popular reads, videos, investor box).
+- **Video player modal:** fixed 16:9 (max 960px), YouTube/Vimeo embeds (nocookie), no tilt. Opens and closes with a **Mac-style genie**: the video area maps exactly onto the clicked thumbnail, spring easing on open, curved funnel clip, live iframe swapped for a poster before closing, no page jump, nav blur off while open.
+
+### Investor portal
+- Overview: Total share worth, Your shares, Average value per share, investment portfolio table (mobile shows Share value and Worth). Notices tab. Profile reached from the avatar menu (not a tab). Watermark removed; blur on window blur and idle timeout kept.
+
+## 6. Rules and constraints worth remembering
+- Do not scrape sites that block bots (NEPSE, NepseAlpha). Do not handle paid-library licence keys (React Bits Pro, Framer): recreate the effect in plain code instead.
+- Keep motion transform/opacity only and respect reduced motion.
+- Keep the page free of sideways scroll at 375px (check `document.documentElement.scrollWidth`). Test desktop 1440 and phone 375/390.
+- Browser pane tips: after `localStorage` clear or reload the in-memory session is lost (set `session={role:'investor',id,name}` or log in again); preview server may need `preview_start name sutra-proto`.
+
+## 7. Known limits and open ideas
+- Prototype only: passwords in plain text in localStorage, photos stored in the browser, demo OTP, forgot-password and remember-me are not real.
+- Not verified: real devices, screen readers, contrast tooling, 1920px+ monitors.
+- Open ideas: draft/publish for website content and prices; alt-text fields; Import NEPSE prices CSV and a sample Market snapshot card; admin bottom nav on mobile; Share values and Activity tables scrolling sideways on mobile; reorder or "feature this" for insights; replace "Sutra Capitals" text with "Sutra Capital" everywhere (logo already says Sutra Capital; waiting for the user's yes); real backend (NestJS or Django) and a Security and Authentication spec.
