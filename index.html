@@ -486,6 +486,9 @@ a:hover>.mpic img,.mcard:hover .mpic img,.mfeat:hover .mpic img,.msec:hover .mpi
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.art .dot{display:none}}
 section[id].sec{scroll-margin-top:92px}
 .otpd:disabled{opacity:.5;cursor:not-allowed;background:var(--sunk)}
+.otpwrap{display:none}
+.otpwrap.show{display:block;animation:fup .45s cubic-bezier(.2,.7,.2,1) both}
+@media(prefers-reduced-motion:reduce){.otpwrap.show{animation:none}}
 </style>
 </head>
 <body>
@@ -734,18 +737,19 @@ const authSide=`<div class="side">${authLogo}<div class="eyebrow">Investor porta
 let fails=0;
 let LG={ph:'',sent:false,t:0},lgT;
 function pLogin(){LG={ph:'',sent:false,t:0};clearInterval(lgT);return `<main id="main" class="auth">${authSide}<div class="form"><form class="box" data-form="olog" novalidate><h2 class="disp" style="font-size:30px">Investor login</h2><p class="muted">Sign in with a one-time code sent by SMS to the mobile number registered with Sutra Capital.</p>
-<div class="field"><label for="ph">Mobile number</label><input class="inp" id="ph" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="98XXXXXXXX" maxlength="10"></div>
-<button type="button" class="btn" style="width:100%;margin-bottom:24px" id="otpbtn" data-act="otpreq">Request OTP</button>
-<div class="field" role="group" aria-labelledby="otplbl"><label id="otplbl">6-digit OTP</label><div class="otpg">${[0,1,2,3,4,5].map(i=>`<input class="inp otpd" inputmode="numeric" pattern="[0-9]*" disabled aria-label="Digit ${i+1} of 6" ${i===0?'autocomplete="one-time-code"':'autocomplete="off"'}>`).join('')}</div><div class="help" id="otphelp">Request an OTP above to enable these boxes.</div></div>
+<div class="field"><div class="row between" style="margin-bottom:6px"><label for="ph" style="margin:0">Mobile number</label><button type="button" class="faint" id="lgchg" data-act="lgchange" hidden style="background:none;border:0;padding:0;font:inherit;font-size:14px;text-decoration:underline;cursor:pointer">Change number</button></div><input class="inp" id="ph" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="98XXXXXXXX" maxlength="10"></div>
 <div class="errmsg" id="lerr" role="alert"></div>
+<button type="button" class="btn" style="width:100%" id="otpbtn" data-act="otpreq">Request OTP</button>
+<div class="otpwrap" id="otpwrap"><div class="field" role="group" aria-labelledby="otplbl" style="margin-top:24px"><label id="otplbl">Enter the 6-digit OTP</label><div class="otpg">${[0,1,2,3,4,5].map(i=>`<input class="inp otpd" inputmode="numeric" pattern="[0-9]*" aria-label="Digit ${i+1} of 6" ${i===0?'autocomplete="one-time-code"':'autocomplete="off"'}>`).join('')}</div><div class="help" id="otphelp" role="status"></div></div>
+<div class="errmsg" id="lerr2" role="alert"></div>
 <div class="row between" style="margin-bottom:20px"><label class="check"><input type="checkbox" id="rem"> Remember this device for 30 days</label></div>
-<button class="btn" style="width:100%" id="lbtn" disabled>Sign in</button>
+<button class="btn" style="width:100%" id="lbtn">Sign in</button></div>
 <div class="notice" style="margin-top:24px">${ic('info',16)}<span>Demo: use <b>9800000001</b> or <b>9811111111</b>. The OTP is always <b>123456</b>.</span></div></form></div></main>`}
-function lgReset(){LG.sent=false;clearInterval(lgT);document.querySelectorAll('.otpd').forEach(d=>{d.value='';d.disabled=true});const b=$('#otpbtn'),l=$('#lbtn'),h=$('#otphelp');if(b){b.disabled=false;b.textContent='Request OTP'}if(l)l.disabled=true;if(h)h.textContent='Request an OTP above to enable these boxes.'}
+function lgReset(){LG.sent=false;clearInterval(lgT);const w=$('#otpwrap'),p=$('#ph'),b=$('#otpbtn'),c=$('#lgchg');if(w)w.classList.remove('show');document.querySelectorAll('.otpd').forEach(d=>d.value='');if(p){p.readOnly=false;p.focus()}if(b){b.disabled=false;b.textContent='Request OTP'}if(c)c.hidden=true;const e=$('#lerr2');if(e)e.textContent=''}
 function lgTimer(){clearInterval(lgT);let n=30;const t=()=>{const e=$('#otpbtn');if(!e){clearInterval(lgT);return}if(n>0){e.disabled=true;e.textContent='Resend OTP in 0:'+String(n--).padStart(2,'0')}else{clearInterval(lgT);e.disabled=false;e.textContent='Resend OTP'}};t();lgT=setInterval(t,1000)}
 document.addEventListener('input',e=>{if(e.target.id!=='ph')return;e.target.value=e.target.value.replace(/\D/g,'');if(LG.sent&&e.target.value!==LG.ph)lgReset()});
 const otpVal=()=>[...document.querySelectorAll('.otpd')].map(d=>d.value).join('');
-function otpFill(start,digits){const ds=[...document.querySelectorAll('.otpd')];if(!ds.length||ds[0].disabled)return;digits.split('').slice(0,ds.length-start).forEach((c,i)=>ds[start+i].value=c);const next=Math.min(start+digits.length,ds.length-1);ds[next].focus();if(otpVal().length===ds.length)ds[0].form.requestSubmit()}
+function otpFill(start,digits){const ds=[...document.querySelectorAll('.otpd')];if(!ds.length||!LG.sent)return;digits.split('').slice(0,ds.length-start).forEach((c,i)=>ds[start+i].value=c);const next=Math.min(start+digits.length,ds.length-1);ds[next].focus();if(otpVal().length===ds.length)ds[0].form.requestSubmit()}
 document.addEventListener('input',e=>{const d=e.target;if(!d.classList||!d.classList.contains('otpd'))return;const ds=[...document.querySelectorAll('.otpd')],i=ds.indexOf(d),v=d.value.replace(/\D/g,'');$('.otpg').classList.remove('err');if(!v){d.value='';return}d.value='';otpFill(i,v)});
 document.addEventListener('keydown',e=>{const d=e.target;if(!d.classList||!d.classList.contains('otpd'))return;const ds=[...document.querySelectorAll('.otpd')],i=ds.indexOf(d);
  if(e.key==='Backspace'&&!d.value&&i>0){e.preventDefault();ds[i-1].value='';ds[i-1].focus()}
@@ -890,8 +894,8 @@ addEventListener('contextmenu',e=>document.body.classList.contains('secure')&&e.
 /* ================= actions ================= */
 const csvParse=t=>t.trim().split(/\r?\n/).map(l=>l.split(',').map(x=>x.trim()));
 document.addEventListener('submit',e=>{const f=e.target.closest('[data-form]');if(!f)return;e.preventDefault();const k=f.dataset.form;
- if(k==='olog'){const er=$('#lerr');er.textContent='';
-  if(!LG.sent){er.textContent='Enter your mobile number and request an OTP first.';return}
+ if(k==='olog'){const er=$('#lerr2');er.textContent='';
+  if(!LG.sent){const rb=$('#otpbtn');if(rb)rb.click();return}
   if(fails>=5){er.textContent='Too many attempts. This device is locked for 15 minutes (demo).';return}
   const code=otpVal();if(code.length!==6){er.textContent='Enter the 6-digit code.';return}
   const u=S.investors.find(i=>i.phone===LG.ph&&i.active);
@@ -935,11 +939,14 @@ document.addEventListener('click',e=>{const tr=e.target.closest('tr[data-href]')
  if(a==='signoutall'){const i=S.investors.find(x=>x.id===id);log('Signed out all devices for '+i.name);toast('All devices signed out');render()}
  if(a==='showpw3'){const i=$('#ap');const s=i.type==='password';i.type=s?'text':'password';el.innerHTML=ic(s?'eyeoff':'eye')}
  if(a==='aforgot')modal(`<h3>Reset your password</h3><p class="muted">Enter your admin email and we will send a reset link.</p><form data-form="afp"><div class="field"><label for="afe">Email address</label><input class="inp" id="afe" type="email" placeholder="Enter your email"></div><button class="btn" style="width:100%">Send reset link</button></form>`);
- if(a==='otpreq'){const ph=$('#ph').value.trim(),er=$('#lerr');er.textContent='';
-  if(!/^\d{10}$/.test(ph)){er.textContent='Enter your 10-digit mobile number.';$('#ph').focus();return}
+ if(a==='otpreq'){const p=$('#ph'),ph=p.value.trim(),er=$('#lerr');er.textContent='';
+  if(!/^\d{10}$/.test(ph)){er.textContent='Enter your 10-digit mobile number.';p.focus();return}
   if(fails>=5){er.textContent='Too many attempts. This device is locked for 15 minutes (demo).';return}
-  LG={ph,sent:true,t:Date.now()};const ds=[...document.querySelectorAll('.otpd')];ds.forEach(d=>{d.disabled=false;d.value=''});$('.otpg').classList.remove('err');$('#lbtn').disabled=false;
-  $('#otphelp').innerHTML='If <b>'+esc(ph)+'</b> is registered, we sent a 6-digit code by SMS. It is valid for 5 minutes.';lgTimer();ds[0].focus()}
+  const resend=LG.sent;LG={ph,sent:true,t:Date.now()};p.readOnly=true;$('#lgchg').hidden=false;
+  const w=$('#otpwrap');document.querySelectorAll('.otpd').forEach(d=>d.value='');$('.otpg').classList.remove('err');$('#lerr2').textContent='';
+  $('#otphelp').innerHTML=(resend?'A new code was sent to ':'If ')+'<b>'+esc(ph)+'</b>'+(resend?'.':' is registered, we sent a 6-digit code by SMS. It is valid for 5 minutes.');
+  if(!w.classList.contains('show')){w.classList.add('show')}lgTimer();document.querySelector('.otpd').focus({preventScroll:false})}
+ if(a==='lgchange')lgReset();
  if(a==='logout'){session=null;try{localStorage.removeItem('sutra_dev')}catch(x){}location.hash='#/home';render()}
  if(a==='insf'){insF=id;const g=$('#insgrid');if(g){g.innerHTML=insGrid();document.querySelectorAll('[data-act=insf]').forEach(b=>{b.classList.toggle('on',b.dataset.id===insF);b.setAttribute('aria-pressed',b.dataset.id===insF)})}else render()}
  if(a==='vidopen'){e.preventDefault();const i=S.insights.find(x=>x.id===id);if(i)openVid(i,el.querySelector('.mpic')||el.querySelector('img')||el)}
