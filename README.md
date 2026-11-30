@@ -29,7 +29,7 @@ npx vercel --prod   # final link
 ## Demo logins
 
 - Admin: admin@sutracapitals.com / admin123 (Super Admin), staff@sutracapitals.com / staff123 (Staff)
-- Investor first-time flow: phone 9811111111, OTP 123456
+- Investor (OTP only, no password): enter phone 9800000001 (or 9811111111), tap Request OTP, enter 123456
 
 ## Notes
 

@@ -17,7 +17,7 @@ A clickable prototype of the **Sutra Capital(s) Investor Portal**, built by Darv
 - Edit tip: macOS `sed -i` needs `''`; Python string replacement was used for most edits.
 
 ## 3. Architecture
-- **Hash routing** in `render()`: `#/home`, `#/investments`, `#/investments/{companyId}`, `#/insights`, `#/login`, `#/activate`, `#/portal/{overview|notices|profile}`, `#/admin-login`, `#/admin/{dash|investors|upload|prices|notices|content|reports|activity|profile}`, `#/admin/investors/{id}`.
+- **Hash routing** in `render()`: `#/home` (single scroll: hero, principles, Investments, Insights), `#/home/investments` and `#/home/insights` (scroll to those sections; old `#/investments` and `#/insights` redirect), `#/investments/{companyId}`, `#/login`, `#/portal/{overview|notices}`, `#/admin-login`, `#/admin/{dash|investors|upload|prices|notices|content|reports|activity|profile}`, `#/admin/investors/{id}`.
 - **State** object `S`, saved to `localStorage` key `sutra_proto_v4`. Investor "remember device" key `sutra_dev`. Session is in memory only (a reload signs you out, except remembered investors).
 - **Events:** delegation on `data-act` (clicks) and `data-form` (submits). Helpers: `modal()`, `mclose()`, `confirmBox()`, `toast()`, `log()`, `save()`, `render()`, `esc()`, `ic(name,size)`.
 - **Seed data** has companies c1 to c3, insights i1 to i5, investors, notices. Sample extras are merged into saved data on load without overwriting admin edits (`CO_DEF`, `INS_DEF`).
@@ -25,7 +25,7 @@ A clickable prototype of the **Sutra Capital(s) Investor Portal**, built by Darv
 
 ## 3. Demo accounts
 - **Admin:** `admin@sutracapitals.com` / `admin123` (Super Admin); `staff@sutracapitals.com` / `staff123` (Staff). Old usernames `admin` and `staff` still work.
-- **Investor first-time flow:** phone `9811111111` (Kiran Joshi), demo OTP always `123456`. Other investors (for example `9800000001` Sita Sharma) exist with passwords.
+- **Investor login (OTP only, no passwords):** phone `9800000001` (Sita Sharma) or `9811111111` (Kiran Joshi, awaiting first login); demo OTP always `123456`.
 
 ## 4. Design system
 - Colours: primary navy `#002679`; secondary yellow `#f5c712`; ink `#181818`, `#4a5164`, `#666d82`; page background `#eef1f7`; cards white; soft blue `#e9edf6`; admin sidebar `#001a5c`; success `#1f7a4d`; error `#b3382c`.
@@ -36,11 +36,11 @@ A clickable prototype of the **Sutra Capital(s) Investor Portal**, built by Darv
 ## 5. What has been built
 
 ### Auth and security (decisions)
-- Admin registers **only the phone number**; no SMS is sent at that time. Investor taps "First time here?", requests an OTP, verifies, sets own password (min 8, not containing the phone, confirm match, terms). Unregistered numbers get the same generic message (no user enumeration).
-- OTP entry is **6 separate boxes**: auto-advance, backspace, arrow keys, paste (also from anywhere on the page), `one-time-code` autofill, auto-submit on the sixth digit, shake on error, 30-second resend timer.
+- Investor login is **OTP only (no passwords)**: the admin registers the phone number; on the login page the investor enters the mobile number, taps **Request OTP**, then enters the 6-digit code below (boxes stay disabled until requested). Resend after 30s, 5 wrong tries lock the device (demo). Unregistered or inactive numbers get the same generic message (no user enumeration). "Awaiting first login" clears at the first successful OTP sign-in. Removed: activation page, password set-up, investor change-password, forgot-password, Reset access.
+- OTP entry is **6 separate boxes**: auto-advance, backspace, arrow keys, paste (also from anywhere on the page), `one-time-code` autofill, auto-submit on the sixth digit, shake on error.
 - Production notes given: hashed 6-digit CSPRNG OTP, 5-minute expiry, limited tries and resends, Argon2id, lockout, HttpOnly secure cookies, audit log, MFA for admins.
-- Login pages (investor, activate, admin) have **no navbar**; a full-height navy side panel with the logo. Admin login uses email + password with eye toggle, remember me, forgot-password popup (demo only).
-- Admin **My profile** page: email, role, change password (current, new, confirm; rules enforced). Investor profile has the same change-password form with confirm field. Profile menu (avatar, name, role, View site, Sign out) sits at the top right for admin and portal.
+- Login pages (investor, admin) have **no navbar**; a full-height navy side panel with the logo. Admin login (email + password, footer link "Staff sign in") is unchanged.
+- Admin **My profile** page: email, role, change password (current, new, confirm; rules enforced). Investors have no profile page or password.
 
 ### Share values and valuation
 - Worth = shares x share value; total = sum; top card "Average value per share" is the weighted average (total worth / total shares). Prices are set manually by the admin (Share values page, bulk CSV). Production advice: append-only price history, maker-checker, exact decimals, "Price not available" not 0, disclaimer.
@@ -56,13 +56,14 @@ A clickable prototype of the **Sutra Capital(s) Investor Portal**, built by Darv
 ### Public site
 - **Home:** staggered headline with hand-drawn underline; hero is a **floating phone mockup** of the investor app (no card border) with orbit rings, travelling dots, floating labels, mouse tilt, count-up number. Feature strip. **Three principles** as frosted-glass cards with a pointer spotlight (port of React Bits SpotlightCard, blue light, yellow edge). **Where we invest:** parallax photo carousel (drag, arrows, progress bar; photos shift on hover, page scroll and horizontal scroll). "Already an investor?" white card. Footer navy.
 - **Navbar:** white at the top, turns into a floating glass pill when scrolled. Active link = underline only (no colour or background change); hover shows a faint underline.
-- **Investments:** grid of the same photo cards with parallax. Clicking a card opens **company detail page** (banner, about, contribution, highlights, key facts, investor-login box, more investments).
+- **Single scroll Home:** hero, principles, **Investments** section, **Insights** section, CTA, footer. Navbar links smooth-scroll to the sections (`#/home/investments`, `#/home/insights`), the underline follows the section in view (`spyInit`), anchors keep a 92px offset below the glass navbar, and in-page filters/search/edits keep the scroll position (same-route renders restore `scrollY`).
+- **Investments section:** grid of the same photo cards with parallax (the old carousel was removed from Home). Clicking a card opens **company detail page** (banner, about, contribution, highlights, key facts, investor-login box, more investments).
 - Company photos: sector-matched free **Unsplash** photos until the admin uploads one (`STOCK`, `stockImg`).
-- **Insights:** magazine layout (featured story, second story, Latest grid with All/Videos/Articles filters, sidebar with search, popular reads, videos, investor box).
+- **Insights section:** magazine layout (featured story, second story, Latest grid with All/Videos/Articles filters, sidebar with search, popular reads, videos, investor box).
 - **Video player modal:** fixed 16:9 (max 960px), YouTube/Vimeo embeds (nocookie), no tilt. Opens and closes with a **Mac-style genie**: the video area maps exactly onto the clicked thumbnail, spring easing on open, curved funnel clip, live iframe swapped for a poster before closing, no page jump, nav blur off while open.
 
 ### Investor portal
-- Overview: Total share worth, Your shares, Average value per share, investment portfolio table (mobile shows Share value and Worth). Notices tab. Profile reached from the avatar menu (not a tab). Watermark removed; blur on window blur and idle timeout kept.
+- Overview: Total share worth, Your shares, Average value per share, investment portfolio table (mobile shows Share value and Worth). Notices tab. No profile page. Watermark removed; blur on window blur and idle timeout kept.
 
 ## 6. Rules and constraints worth remembering
 - Do not scrape sites that block bots (NEPSE, NepseAlpha). Do not handle paid-library licence keys (React Bits Pro, Framer): recreate the effect in plain code instead.
