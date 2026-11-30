@@ -489,6 +489,7 @@ section[id].sec{scroll-margin-top:92px}
 .otpwrap{display:none}
 .otpwrap.show{display:block;animation:fup .45s cubic-bezier(.2,.7,.2,1) both}
 @media(prefers-reduced-motion:reduce){.otpwrap.show{animation:none}}
+.nav .wrap>.logo+.um{margin-left:auto}
 </style>
 </head>
 <body>
@@ -772,7 +773,7 @@ function pPortal(tab){
   <div class="mcards">${T.r.map((x,i)=>`<div class="mcard"><div class="row between"><b>${esc(x.name)}</b><b class="tnum">Rs ${fmt(x.val)}</b></div><div class="faint tnum">${fmt(x.n)} shares × ${fmt2(x.p)} ${deltaHtml(x.p-x.pp)}</div></div>`).join('')}</div>
   ${T.r.length?'':'<div class="empty">You do not hold any shares yet.</div>'}</div>
   </div>`}
- return `<header class="nav" id="hdr"><div class="wrap">${logo}<nav class="links"><a class="l" href="#/home/investments">Investments</a><a class="l" href="#/home/insights">Insights</a></nav>${userMenu(session.name,'Investor',[['globe','View public site','#/home'],['out','Sign out','','logout']])}${burger}</div></header>
+ return `<header class="nav" id="hdr"><div class="wrap">${logo}${userMenu(session.name,'Investor',[['globe','View public site','#/home'],['out','Sign out','','logout']])}</div></header>
  <main id="main" class="wrap" style="padding-top:32px;padding-bottom:60px"><div class="p-head"><div><div class="faint">Namaste,</div><h1 class="disp">${esc(inv.name)}</h1></div><span class="pill ok">${ic('shield',13)} Secure session</span></div>
  <div class="tabs" role="tablist">${[['overview','Overview','chart'],['notices','Notices','bell']].map(([k,t,i])=>`<a href="#/portal/${k}" class="${tab===k?'on':''}">${ic(i,16)} ${t}${k==='notices'&&unread?`<span class="badge">${unread}</span>`:''}</a>`).join('')}</div>${body}
  <div class="notice" style="margin-top:24px">${ic('shield',16)}<span>For your privacy this page hides when you switch windows and cannot be printed. Browsers cannot fully block screenshots.</span></div></main>
