@@ -900,7 +900,7 @@ function pPortal(tab){
  else if(tab==='profile'){body=`<p style="margin:-8px 0 14px"><a class="faint" href="#/portal/overview" style="text-decoration:underline">← Back to overview</a></p>${profCard(inv,stp,'self')}${profTab(inv,stp,false)}`}
  else{body=`${profCard(inv,stp,'portal')}<div class="grid g3 pstats"><div class="card kpi"><small>Total share worth</small><b>Rs ${fmt(T.w)}</b><div style="margin-top:10px">${deltaHtml(T.chg,T.pct)} <span class="faint">since last update</span></div></div><div class="card kpi"><small>Your shares</small><b>${fmt(T.sh)}</b><div class="faint" style="margin-top:10px">${T.r.length} companies</div></div><div class="card kpi"><small>Average value per share</small><b>Rs ${fmt2(T.avg)}</b><div class="faint" style="margin-top:8px;font-size:12.5px">Across all your holdings</div><div class="faint row" style="margin-top:6px;gap:6px;flex-wrap:nowrap">${ic('clock',14)} as of ${esc(S.priceTime)}</div></div></div>
  <div class="grid" style="margin-top:20px" id="pgrid"><div class="card"><div class="row between" style="margin-bottom:8px"><h3 style="margin:0">Investment portfolio</h3><span class="faint">${T.r.length} companies</span></div>
-  ${T.r.length?`${vtool('phold',secsOf(T),true,'Search companies')}<div id="vb_phold">${VR.phold()}</div>`:''}
+  ${T.r.length?`${vtool('phold',secsOf(T),false,'Search companies')}<div id="vb_phold">${VR.phold()}</div>`:''}
   ${T.r.length?'':'<div class="empty">You do not hold any shares yet.</div>'}</div>
   </div>`}
  return `<header class="nav" id="hdr"><div class="wrap">${logo}${userMenu(session.name,'Investor',[['user','My profile','#/portal/profile'],['globe','View public site','#/home'],['out','Sign out','','logout']],inv.photo)}</div></header>
