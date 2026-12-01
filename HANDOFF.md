@@ -45,7 +45,7 @@ A clickable prototype of the **Sutra Capital(s) Investor Portal**, built by Darv
 - OTP entry is **6 separate boxes**: auto-advance, backspace, arrow keys, paste (also from anywhere on the page), `one-time-code` autofill, auto-submit on the sixth digit, shake on error.
 - Production notes given: hashed 6-digit CSPRNG OTP, 5-minute expiry, limited tries and resends, Argon2id, lockout, HttpOnly secure cookies, audit log, MFA for admins.
 - Login pages (investor, admin) have **no navbar**; a full-height navy side panel with the logo. Admin login (email + password, footer link "Staff sign in") is unchanged.
-- Admin **My profile** page: email, role, change password (current, new, confirm; rules enforced). Investors have no profile page or password.
+- Admin **My profile** page: email, role, change password (current, new, confirm; rules enforced). The admin can add, change or remove a profile photo there (square 400x400 JPEG, up to 5 MB; shown round in the top bar). Investors have a read-only profile page and no password.
 
 ### Share values and valuation
 - Worth = shares x share value; total = sum; top card "Average value per share" is the weighted average (total worth / total shares). Prices are set manually by the admin (Share values page, bulk CSV). Production advice: append-only price history, maker-checker, exact decimals, "Price not available" not 0, disclaimer.
