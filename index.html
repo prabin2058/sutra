@@ -25,7 +25,7 @@
  --knot:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23fff' stroke-width='6'%3E%3Cg transform='rotate(45 50 50)'%3E%3Crect x='13' y='24' width='74' height='20' rx='10'/%3E%3Crect x='13' y='56' width='74' height='20' rx='10'/%3E%3C/g%3E%3Cg transform='rotate(-45 50 50)'%3E%3Crect x='13' y='24' width='74' height='20' rx='10'/%3E%3Crect x='13' y='56' width='74' height='20' rx='10'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
  --bg:#ffffff;--surface:#ffffff;--page:#eef1f7;--sunk:#e9edf6;--line:#e2e6ef;--line2:#cdd3e2;color-scheme:light;
  --ok:#1f7a4d;--ok-bg:#dff1e6;--bad:#b3382c;--bad-bg:#f8e0dc;--warn-bg:#fbf0d4;
- --c1:#002679;--c2:#f5c712;--c3:#5b7fd6;--c4:#9aa6c4;--c5:#181818;
+ --c1:#002679;--c2:#f5c712;--c3:#5b7fd6;--c4:#9aa6c4;--c5:#2fb59f;--spark:#4f86d8;--spark-fill:rgba(79,134,216,.16);
  --z-raised:2;--z-sticky:30;--z-nav:40;--z-overlay:80;--z-toast:120;--z-skip:200;
  --r-s:8px;--r-m:12px;--r-l:20px;
  --sh1:0 1px 2px rgba(15,27,45,.06),0 1px 3px rgba(15,27,45,.05);
@@ -684,7 +684,8 @@ const deltaHtml=(v,pct)=>{const c=v>0?'up':v<0?'dn':'fl';return `<span class="de
 function donut(segs,size=170){const r=60,C=2*Math.PI*r,tot=segs.reduce((a,s)=>a+s.v,0)||1;let off=0;
  return `<svg width="${size}" height="${size}" viewBox="0 0 160 160" role="img" aria-label="Allocation chart"><circle cx="80" cy="80" r="${r}" fill="none" stroke="var(--sunk)" stroke-width="22"/>${segs.map((s,i)=>{const l=s.v/tot*C;const o=`<circle cx="80" cy="80" r="${r}" fill="none" stroke="${COL[i%5]}" stroke-width="22" stroke-dasharray="${l} ${C-l}" stroke-dashoffset="${-off}" transform="rotate(-90 80 80)"/>`;off+=l;return o}).join('')}</svg>`}
 const legend=(segs)=>{const t=segs.reduce((a,s)=>a+s.v,0)||1;return `<div class="legend">${segs.map((s,i)=>`<div><i style="background:${COL[i%5]}"></i><span>${esc(s.n)}</span><b class="tnum" style="margin-left:auto;padding-left:16px">${(s.v/t*100).toFixed(1)}%</b></div>`).join('')}</div>`};
-const spark=(a,w=80,h=26)=>{if(a.length<2)return'';const mn=Math.min(...a),mx=Math.max(...a),sp=mx-mn||1;const pts=a.map((v,i)=>`${i/(a.length-1)*w},${h-2-(v-mn)/sp*(h-4)}`).join(' ');const up=a[a.length-1]>=a[0];return `<svg width="${w}" height="${h}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${up?'var(--ok)':'var(--bad)'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`};
+const spark=(a,w=112,h=36)=>{if(a.length<2)return'';const mn=Math.min(...a),mx=Math.max(...a),sp=mx-mn,px=3,py=4,X=i=>px+i/(a.length-1)*(w-2*px),Y=v=>sp?h-py-(v-mn)/sp*(h-2*py):h/2,pts=a.map((v,i)=>`${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' '),dir=a[a.length-1]>a[0]?'up':a[a.length-1]<a[0]?'down':'flat';
+ return `<svg class="spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="Share value trend: ${dir}, from ${fmt2(a[0])} to ${fmt2(a[a.length-1])}"><polygon points="${X(0).toFixed(1)},${h} ${pts} ${X(a.length-1).toFixed(1)},${h}" fill="var(--spark-fill)"/><polyline points="${pts}" fill="none" stroke="var(--spark)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`};
 
 /* ================= public ================= */
 const knot=(s=36)=>`<svg width="${s}" height="${s}" viewBox="0 0 100 100" aria-hidden="true"><use href="#knot"/></svg>`;
