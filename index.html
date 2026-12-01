@@ -589,7 +589,7 @@ form[data-form=invf] .errmsg{margin:6px 0 0}
 <script>
 /* ================= helpers ================= */
 const KEY='sutra_proto_v4';
-const WATERMARK=true; // set to true to show the investor-name watermark on the portal
+const WATERMARK=false; // set to true to show the investor-name watermark on the portal
 const fmt=n=>Math.round(n).toLocaleString('en-IN');
 const fmt2=n=>Number(n).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
