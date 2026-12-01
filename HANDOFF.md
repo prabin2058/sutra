@@ -102,3 +102,6 @@ A clickable prototype of the **Sutra Capital(s) Investor Portal**, built by Darv
 - **Investor:** read-only Transactions tab in the portal (own records only).
 - **Sutra allocation:** `S.alloc[companyId]` = Sutra's total shares in a company. Share values shows "Total shares owned (Sutra)" with a Change link (cannot go below what investors hold; reason and authenticator code required; logged with the device), "Held by investors", NAV and total value (= allocation x NAV).
 - **Not built:** profit/loss, importing past transactions in bulk, transaction CSV export.
+
+## Investor detail page (admin)
+Laid out like the LifeRishi user detail reference: breadcrumb (Investors / name), a header card (photo, status and KYC pills, mobile, email, location, registered date, with Edit and Activate/Deactivate on the right), six icon tiles (share worth, shares, companies held, net invested from recorded transactions, transaction count, last sign-in), tabs Overview (default) / Holdings / Transactions / Activity, and a right column with Quick signals (last transaction, last sign-in, KYC status, risk/alerts) and Quick actions (add transaction, edit shares, verify KYC or complete details, sign out all devices). Below 1100px the right column moves under the content; on phones the tiles are two per row. There is no Delete: removing an investor would break the transaction history.
