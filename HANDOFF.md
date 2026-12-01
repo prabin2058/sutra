@@ -67,6 +67,7 @@ A clickable prototype of the **Sutra Capital(s) Investor Portal**, built by Darv
 - **Video player modal:** fixed 16:9 (max 960px), YouTube/Vimeo embeds (nocookie), no tilt. Opens and closes with a **Mac-style genie**: the video area maps exactly onto the clicked thumbnail, spring easing on open, curved funnel clip, live iframe swapped for a poster before closing, no page jump, nav blur off while open.
 
 ### Investor portal
+- Investor profile: the portal overview starts with a profile card (photo, status, KYC progress, mobile, email, location) with a View full profile link; `#/portal/profile` (menu: My profile) shows the same four read-only cards as the admin page (shared `profCard`/`profTab`), identity numbers masked with Show numbers. The menu avatar uses the photo. Investors cannot edit their details; they contact Sutra Capitals.
 - Overview: Total share worth, Your shares, Average value per share, investment portfolio table (mobile shows Share value and Worth). Notices tab. No profile page. Watermark removed; blur on window blur and idle timeout kept.
 
 ## 6. Rules and constraints worth remembering
