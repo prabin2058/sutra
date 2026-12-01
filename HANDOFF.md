@@ -95,3 +95,10 @@ A clickable prototype of the **Sutra Capital(s) Investor Portal**, built by Darv
 - **Staff:** Super Admin adds staff by name and work email; a temporary password is shown once. Staff and admins sign in with password + authenticator code (demo 123456). SMS OTP is not built.
 - **Watermark:** on for the investor portal (name, phone, time).
 - **Not built:** NEPSE live prices, Nepali calendar dates, transaction records, a real authenticator app, real MAC addresses.
+
+## Transactions and Sutra allocation
+- **Ledger:** `S.tx` holds every record: date, investor, company, type (`buy`, `sell`, `open` = opening balance), shares, price, amount, note, who entered it and the device ID. Holdings (`investor.hold`) are always moved through `addTx` / `syncHold`, so the ledger and holdings never drift. Existing holdings became "Opening balance" records on first load (`S.txV`). Records cannot be edited or deleted; a mistake is fixed with a correcting record.
+- **Admin:** Transactions page (search, type filter, 25 per page) and a Transactions tab on each investor. Add transaction: investor and company by name, shares, price, date, note; sells are blocked above the shares held, buys above Sutra's allocation left; the authenticator code (demo 123456) is required. Edit shares, edit investor and bulk upload also write records (price blank, note says why).
+- **Investor:** read-only Transactions tab in the portal (own records only).
+- **Sutra allocation:** `S.alloc[companyId]` = Sutra's total shares in a company. Share values shows "Total shares owned (Sutra)" with a Change link (cannot go below what investors hold; reason and authenticator code required; logged with the device), "Held by investors", NAV and total value (= allocation x NAV).
+- **Not built:** profit/loss, importing past transactions in bulk, transaction CSV export.
