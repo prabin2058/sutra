@@ -30,7 +30,8 @@ A clickable prototype of the **Sutra Capital(s) Investor Portal**, built by Darv
 ## 4. Design system
 - Colours: primary navy `#002679`; secondary yellow `#f5c712`; ink `#181818`, `#4a5164`, `#666d82`; page background `#eef1f7`; cards white; soft blue `#e9edf6`; admin sidebar `#001a5c`; success `#1f7a4d`; error `#b3382c`.
 - Font: **Urbanist** (Google Fonts), weights 400 to 800. Body 16px; h1 up to 56px; pill buttons and inputs (999px); cards 12px corners, no shadows.
-- Whole site is **light only**: grey-blue page, white cards, white navbar. Glass effects are used on purpose (floating navbar, principle cards).
+- **Light and dark (public pages only):** the landing page and company pages have a sun/moon toggle in the navbar. The choice is saved in `localStorage` (`sutra_theme`); the first visit follows the visitor's system setting. Colours are tokens on `:root`, dark values live in `:root[data-theme="dark"]`, and `applyTheme(route)` forces light on login, admin and the investor portal. A small script in `<head>` sets the theme before first paint (no flash). Glass, spotlight and blob colours are tokens (`--glass*`, `--pillar*`, `--gb*`).
+- Light look: grey-blue page, white cards, white navbar. Glass effects are used on purpose (floating navbar, principle cards).
 - UI rules from ibelick/ui-skills were applied: tabular numbers, dvh, z-index scale, only animate transform and opacity, `prefers-reduced-motion` support, focus trap and restore in dialogs, accessible names, noindex meta for staging.
 
 ## 5. What has been built
