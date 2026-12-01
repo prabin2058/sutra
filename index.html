@@ -604,6 +604,7 @@ form[data-form=invf] .errmsg{margin:6px 0 0}
 @media(max-width:1100px){.invgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:800px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.tile{flex-direction:column;align-items:flex-start;gap:10px;padding:16px}.tile b{font-size:19px}.ti{width:42px;height:42px}}
+a.qa{text-decoration:none}
 </style>
 </head>
 <body>
@@ -926,11 +927,9 @@ function pPortal(tab){
  if(tab==='notices'){body=my.map(n=>`<div class="card" style="margin-bottom:14px"><div class="row between"><span class="faint">${esc(n.date)}</span>${seen.includes(n.id)?'':'<span class="pill brass">New</span>'}</div><h3 style="margin-top:6px">${esc(n.title)}</h3><p class="muted" style="margin:0">${esc(n.body)}</p></div>`).join('')||`<div class="card empty">${ic('bell',28)}<p>No notices right now.</p></div>`}
  else if(tab==='transactions'){body=`<div class="card"><h3 style="margin:0 0 6px">Your transactions</h3><p class="faint" style="margin:0 0 14px;font-size:13.5px">Every buy and sell recorded for you by Sutra Capital. This list is read-only. To correct a record, please contact Sutra Capital.</p>${vtool('mytx',[],false,'Search company')}<div id="vb_mytx">${VR.mytx()}</div></div>`}
  else if(tab==='profile'){body=`<p style="margin:-8px 0 14px"><a class="faint" href="#/portal/overview" style="text-decoration:underline">← Back to overview</a></p>${profCard(inv,stp,'self')}${profTab(inv,stp,false)}`}
- else{body=`${profCard(inv,stp,'portal')}<div class="grid g3 pstats"><div class="card kpi"><small>Total share worth</small><b>Rs ${fmt(T.w)}</b><div style="margin-top:10px">${deltaHtml(T.chg,T.pct)} <span class="faint">since last update</span></div></div><div class="card kpi"><small>Your shares</small><b>${fmt(T.sh)}</b><div class="faint" style="margin-top:10px">${T.r.length} companies</div></div><div class="card kpi"><small>Average value per share</small><b>Rs ${fmt2(T.avg)}</b><div class="faint" style="margin-top:8px;font-size:12.5px">Across all your holdings</div><div class="faint row" style="margin-top:6px;gap:6px;flex-wrap:nowrap">${ic('clock',14)} as of ${esc(S.priceTime)}</div></div></div>
- <div class="grid" style="margin-top:20px" id="pgrid"><div class="card"><div class="row between" style="margin-bottom:8px"><h3 style="margin:0">Investment portfolio</h3><span class="faint">${T.r.length} companies</span></div>
+ else{body=`${profCard(inv,stp,'portal')}<div class="invgrid"><div class="invmain">${myTiles(inv,T)}<div class="card"><div class="row between" style="margin-bottom:8px"><h3 style="margin:0">Investment portfolio</h3><span class="faint">${T.r.length} companies</span></div>
   ${T.r.length?`${vtool('phold',secsOf(T),false,'Search companies')}<div id="vb_phold">${VR.phold()}</div>`:''}
-  ${T.r.length?'':'<div class="empty">You do not hold any shares yet.</div>'}</div>
-  </div>`}
+  ${T.r.length?'':'<div class="empty">You do not hold any shares yet.</div>'}</div></div>${myAside(inv,T,unread)}</div>`}
  return `<header class="nav" id="hdr"><div class="wrap">${logo}${userMenu(session.name,'Investor',[['user','My profile','#/portal/profile'],['globe','View public site','#/home'],['out','Sign out','','logout']],inv.photo)}</div></header>
  <main id="main" class="wrap" style="padding-top:32px;padding-bottom:60px"><div class="p-head"><div><div class="faint">Namaste,</div><h1 class="disp">${esc(inv.name)}</h1></div><span class="pill ok">${ic('shield',13)} Secure session</span></div>
  ${tab==='profile'?'':`<div class="tabs" role="tablist">${[['overview','Overview','chart'],['transactions','Transactions','tag'],['notices','Notices','bell']].map(([k,t,i])=>`<a href="#/portal/${k}" class="${tab===k?'on':''}">${ic(i,16)} ${t}${k==='notices'&&unread?`<span class="badge">${unread}</span>`:''}</a>`).join('')}</div>`}${body}
@@ -993,6 +992,14 @@ const kv=(l,v,o={})=>`<div class="kv${o.wide?' wide':''}"><dt>${l}</dt><dd>${v?v
 const kvId=(l,v,req)=>v?`<div class="kv"><dt>${l}</dt><dd class="tnum"><span class="idm">${esc(maskId(v))}</span><span class="idf">${esc(v)}</span></dd></div>`:kv(l,'',{req});
 
 /* profile card and details, shared by the admin investor page (mode 'admin') and the investor portal (mode 'portal' = with link, 'self' = on the profile page) */
+function myTiles(i,T){const tx=(S.tx||[]).filter(t=>t.inv===i.id),net=tx.reduce((a,t)=>a+(t.amt==null?0:(t.type==='sell'?-t.amt:t.amt)),0),
+ tile=(ico,tone,v,l)=>`<div class="tile"><span class="ti ${tone}" aria-hidden="true">${ic(ico,22)}</span><div><b>${v}</b><small>${l}</small></div></div>`;
+ return `<div class="tiles">${tile('chart','g','Rs '+fmt(T.w),'Total share worth')}${tile('tag','y',fmt(T.sh),'Your shares')}${tile('doc','b',T.r.length,T.r.length===1?'Company held':'Companies held')}${tile('chart','p','Rs '+fmt2(T.avg),'Average value per share')}${tile('upload','o','Rs '+fmt(net),'Net invested (recorded)')}${tile('clock','g',tx.length,'Transactions')}</div>`}
+function myAside(i,T,unread){const K=kycStat(i),lt=(S.tx||[]).filter(t=>t.inv===i.id).sort((a,b)=>(b.date>a.date?1:b.date<a.date?-1:0)||b.ts-a.ts)[0],c0=lt&&co(lt.co),
+ sig=(ico,v,l)=>`<div class="sig"><span class="si" aria-hidden="true">${ic(ico,20)}</span><div><b>${v}</b><small>${l}</small></div></div>`,
+ lk=(ico,title,desc,href)=>`<a class="qa" href="${href}"><span class="si" aria-hidden="true">${ic(ico,20)}</span><span class="qt"><b>${title}</b><small>${desc}</small></span>${ic('arrow',16)}</a>`;
+ return `<div class="invside" role="complementary" aria-label="Quick signals and links"><section class="card"><h3 style="margin:0 0 6px">Quick signals</h3>${sig('chart',deltaHtml(T.chg,T.pct),'Change since the last price update')}${sig('clock',lt?(lt.type==='sell'?'Sell −':lt.type==='open'?'Opening balance +':'Buy +')+fmt(lt.sh)+' '+(c0?esc(c0.name):''):'No transactions yet',lt?'Last transaction, '+esc(fmtD(lt.date)):'Last transaction')}${sig('tag',esc(S.priceTime),'Share values updated')}${sig('shield',i.kycVerified?'Verified':(K.miss.length?K.miss.length+' items missing. Please contact Sutra Capital.':'Complete'),'KYC status')}</section>
+ <section class="card"><h3 style="margin:0 0 6px">Quick links</h3>${lk('tag','View transactions','Every buy and sell recorded for you','#/portal/transactions')}${lk('bell','Notices',unread?unread+' new '+(unread===1?'notice':'notices'):'No new notices','#/portal/notices')}${lk('user','Full profile','Your details and documents','#/portal/profile')}</section></div>`}
 function invTiles(i,T){const tx=(S.tx||[]).filter(t=>t.inv===i.id),net=tx.reduce((a,t)=>a+(t.amt==null?0:(t.type==='sell'?-t.amt:t.amt)),0),
  tile=(ico,tone,v,l)=>`<div class="tile"><span class="ti ${tone}" aria-hidden="true">${ic(ico,22)}</span><div><b>${v}</b><small>${l}</small></div></div>`;
  return `<div class="tiles">${tile('chart','g','Rs '+fmt(T.w),'Total share worth')}${tile('tag','y',fmt(T.sh),'Total shares')}${tile('doc','b',T.r.length,T.r.length===1?'Company held':'Companies held')}${tile('upload','p','Rs '+fmt(net),'Net invested (recorded)')}${tile('clock','o',tx.length,'Transactions')}${tile('user','g','<span style="font-size:15px;font-weight:600">'+(i.last?esc(i.last):'Never')+'</span>','Last sign-in')}</div>`}
