@@ -1009,7 +1009,6 @@ function pAdmin(sec,sub){sec=sec||'dash';const sup=session.role==='Super Admin';
  let b='',act='',ttl='';
  const aum=S.investors.reduce((a,i)=>a+totals(i).w,0),sh=S.investors.reduce((a,i)=>a+totals(i).sh,0);
  const perAll=S.companies.map(c=>({id:c.id,n:c.name,v:S.investors.reduce((a,i)=>a+(i.hold[c.id]||0)*price(c.id),0)})).filter(p=>p.v>0).sort((a,b)=>b.v-a.v),per=perAll.length>5?perAll.slice(0,4).concat([{n:`Other companies (${perAll.length-4})`,v:perAll.slice(4).reduce((a,p)=>a+p.v,0)}]):perAll;
- if(sec==='dash')act=`<a class="btn ghost" href="#/admin/notices">${ic('bell',16)} New notice</a><a class="btn ghost" href="#/admin/prices">${ic('tag',16)} Update share values</a><button class="btn brass fab" data-act="invform" data-id="" aria-label="Add investor">${ic('plus',16)}<span class="fl"> Add investor</span></button>`;
  if(sec==='dash'||sec==='reports'){
   b=`<div class="grid g4 keep2"><div class="card kpi"><small>Total investors</small><b>${S.investors.length}</b></div><div class="card kpi"><small>Active investors</small><b>${S.investors.filter(i=>i.active).length}</b></div><div class="card kpi"><small>Total shares</small><b>${fmt(sh)}</b></div><div class="card kpi"><small>Total worth</small><b>Rs ${fmt(aum)}</b></div></div>
   <div class="grid g2" style="margin-top:20px"><div class="card"><h3>Worth by company</h3><div class="donut-wrap">${donut(per.map(p=>({n:p.n,v:p.v})),150)}${legend(per.map(p=>({n:p.n,v:p.v})))}</div></div>
