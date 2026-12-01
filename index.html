@@ -521,6 +521,7 @@ section[id].sec{scroll-margin-top:92px}
 .hrow[hidden]{display:none!important}
 @media(max-width:700px){.vtool select.inp{max-width:none}.pager{justify-content:center;text-align:center}}
 @media(max-width:700px){table.stack td.act{display:flex;justify-content:flex-end}}
+select.inp{-webkit-appearance:none;appearance:none;padding-right:48px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23666d82' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 22px center;background-size:16px}
 </style>
 </head>
 <body>
@@ -593,6 +594,14 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
   S.companies.push({id,name:nm,sector:sec,desc:'Sample listed company in the '+sec.toLowerCase()+' sector.',site:false,demo:true});S.hist[id]=h}});
  if(!S.investors.some(i=>i.phone==='9800000005')){const hold={};S.companies.filter(()=>R()<.62).forEach(c=>{hold[c.id]=Math.round(50+R()*4950)});S.investors.push({id:'u6',name:'Maya Shrestha',phone:'9800000005',active:true,hold})}
  S.demoCo=1;save()})();
+/* 54 more sample investors (fictional) so the investors list has several pages; added once */
+(function(){if(S.demoInv)return;let a=11;const R=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+ const F=['Aarav','Anil','Anita','Binod','Bishal','Deepa','Dipesh','Gita','Hari','Isha','Kabita','Krishna','Laxmi','Manish','Meena','Nabin','Nirmala','Pooja','Prakash','Rabin','Rajesh','Rekha','Roshan','Sabina','Sandesh','Sarita','Suman','Sunita','Tara','Ujjwal'],L=['Adhikari','Basnet','Bhandari','Chaudhary','Dahal','Ghimire','Gurung','Karki','Khadka','Lama','Magar','Neupane','Pandey','Poudel','Rana','Regmi','Sharma','Shrestha','Thapa','Tamang'];
+ const used=new Set(S.investors.map(i=>i.phone)),ids=S.companies.map(c=>c.id);
+ for(let n=0;n<54;n++){let ph;do{ph='98'+String(Math.floor(10000000+R()*89999999))}while(used.has(ph));used.add(ph);
+  const hold={},k=2+Math.floor(R()*7);for(let j=0;j<k;j++)hold[ids[Math.floor(R()*ids.length)]]=Math.round(20+R()*2980);
+  const inv=R()<.1,act=R()<.88;S.investors.push(Object.assign({id:'u'+(10+n),name:F[Math.floor(R()*F.length)]+' '+L[Math.floor(R()*L.length)],phone:ph,active:inv?true:act,hold},inv?{invited:true}:{}))}
+ S.demoInv=1;save()})();
 let session=null;
 try{const d=JSON.parse(localStorage.getItem('sutra_dev')||'null');if(d&&d.exp>Date.now())session=d.s}catch(e){}
 const log=w=>{S.log.unshift({who:session?session.name:'system',what:w,when:now()});S.log=S.log.slice(0,80);save()};
