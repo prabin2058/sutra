@@ -108,3 +108,6 @@ Laid out like the LifeRishi user detail reference: breadcrumb (Investors / name)
 
 ## Investor portal overview
 Same look as the admin investor page: the profile card, six icon tiles (share worth, shares, companies held, average value per share, net invested, transactions), the unchanged Investment portfolio table (search and sector filter, 25 per page), and a right column with Quick signals (change since last price update, last transaction, share values updated, KYC status) and read-only Quick links (View transactions, Notices with the unread count, Full profile). Nothing in the portal can change data. Below 1100px the right column goes under the content; on phones the tiles are two per row.
+
+## One OTP component everywhere
+Every code field uses the same six boxes (`otpBoxes()`, class `.otpd`): the investor OTP login, the admin and staff authenticator step after the password, and the "Confirm change" pop-up for share changes and bulk imports. Shared behaviour: auto-advance, backspace and arrow keys, paste from anywhere on the page (ignored while the boxes are hidden), one-time-code autofill, auto-submit on the sixth digit, shake and clear on a wrong code (`otpFail()`), focus on the first box when shown.
