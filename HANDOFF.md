@@ -52,7 +52,7 @@ A clickable prototype of the **Sutra Capital(s) Investor Portal**, built by Darv
 - NEPSE / NepseAlpha data: **not scraped**. NEPSE's API returns 401 and NepseAlpha has Cloudflare bot protection plus robots rules. Agreed approach: official/licensed feed, or an "Import prices" CSV (not built yet).
 
 ### Admin panel
-- Every admin page shows its title and a one-line description (`titles` and `subs` in `pAdmin`) in the white top bar, on the same row as the profile menu; the page's action buttons (Add investor, Add company, ...) sit in that same row between the title and the profile menu. Below 1100px they wrap to a second row inside the bar.
+- Every admin page shows its title and a one-line description (`titles` and `subs` in `pAdmin`) in the white top bar, on the same row as the profile menu; the page's action buttons (Add investor, Add company, ...) sit in that same row between the title and the profile menu. Below 1100px they wrap to a second row inside the bar. Exception: on Investors and Share values, Add investor / Add company sit at the right end of the search and filter row (`.tbadd`, passed to `vtool` as its last argument); on phones they are the round floating + button.
 - Dashboard "Welcome, {name}", KPI cards, worth-by-company donut, recent activity. White top bar with profile menu; no search.
 - Investors list: filters (Active / Awaiting first login / Inactive), horizontally scrolling table on mobile with sticky first column. Status is two flags: `active` and `invited`. Investor detail page: holdings (with reason log), account (reset access), activity.
 - Share values page with **Add company** button; Website content page for company, insight, home text and home picture editing.
