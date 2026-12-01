@@ -82,3 +82,16 @@ A clickable prototype of the **Sutra Capital(s) Investor Portal**, built by Darv
 - Prototype only: passwords in plain text in localStorage, photos stored in the browser, demo OTP, forgot-password and remember-me are not real.
 - Not verified: real devices, screen readers, contrast tooling, 1920px+ monitors.
 - Open ideas: draft/publish for website content and prices; alt-text fields; Import NEPSE prices CSV and a sample Market snapshot card; admin bottom nav on mobile; Share values and Activity tables scrolling sideways on mobile; reorder or "feature this" for insights; replace "Sutra Capitals" text with "Sutra Capital" everywhere (logo already says Sutra Capital; waiting for the user's yes); real backend (NestJS or Django) and a Security and Authentication spec.
+
+
+## Requirements applied (latest round)
+- **Investor OTP:** only a registered, active phone number gets an OTP. An unregistered number shows "Phone number not registered, please contact Sutra Capital." (this replaces the old generic message, so the number list is visible to anyone trying numbers).
+- **Sessions:** "Remember this device for 30 days" keeps the investor signed in for 30 days and turns off the 15-minute inactivity logout. Without it, the session ends after 15 minutes with no click, key press, mouse move or touch (`resetIdle`).
+- **Companies:** `listed` flag (checkbox in the company form). Listed names show "(Listed in NEPSE)" everywhere. Share values has two lists (Listed in NEPSE / Not listed) with total shares owned, NAV per share, total value, trend and a time stamp under each list. Listed prices are entered by hand in the prototype; the live NEPSE feed is not connected. Time stamps are in Gregorian dates, not the Nepali calendar.
+- **Bulk upload:** columns name, phone, citizenship, NID (optional), PAN (optional), company, shares. Rows are validated; valid rows need the authenticator code to import.
+- **Share allocation changes:** any change to an investor's holdings or a bulk import asks for the authenticator code first (demo code 123456). Cancelling changes nothing.
+- **Device record:** every log entry stores a device ID (random per browser, not a MAC address: web pages cannot read a MAC address). The Activity log shows it; that page is Super Admin only.
+- **KYC:** "Verify KYC" appears once all required details are recorded. Editing an investor clears the verification.
+- **Staff:** Super Admin adds staff by name and work email; a temporary password is shown once. Staff and admins sign in with password + authenticator code (demo 123456). SMS OTP is not built.
+- **Watermark:** on for the investor portal (name, phone, time).
+- **Not built:** NEPSE live prices, Nepali calendar dates, transaction records, a real authenticator app, real MAC addresses.
