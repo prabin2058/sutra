@@ -73,5 +73,5 @@ The prototype now follows this model. Defaults used for the open questions: (1) 
 ## 8. Suggested opening message for the new chat
 "Read NEXT-SESSION.md in the sutra project. The prototype now follows the new model (investors hold only Sutra Capital shares). Next: <your request>."
 
-## 9. Update: companies per investor
-Each investor has `cos` (company ids set in Add/Edit investor). The investor portal and the admin investor Overview show only those companies, in the listed and privately held tables, with Sutra's share count, NAV and total value from Share values. The Share values page still lists all of Sutra's companies. Migration flag `cosV` gave the demo investors sample companies (Sita Sharma: one listed, one private). Bulk upload does not set companies yet.
+## 9. Decision (2026-12-03)
+Investors see only their Sutra Capital shares, the value of one share and their total worth. They do not see Sutra's companies. Only the admin sees all of Sutra's listed and private companies (Share values page). A short-lived per-investor company list was added and then removed again.
