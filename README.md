@@ -30,7 +30,7 @@ npx vercel --prod   # final link
 
 - Admin: admin@sutracapitals.com / admin123 (Super Admin), staff@sutracapitals.com / staff123 (Staff)
 - Investor (OTP only, no password): enter phone 9800000001 (or 9811111111), tap Request OTP, enter 123456
-- Investor with a large portfolio (60 holdings, to try search, filters and paging): phone 9800000005
+- Investors only hold Sutra Capital shares (one number). The admin Share values page is Sutra's own portfolio of companies.
 
 ## Notes
 

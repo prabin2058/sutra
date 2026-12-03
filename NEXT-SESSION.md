@@ -1,6 +1,6 @@
 # Next session brief: Sutra Capital portal
 
-Written 2026-12-02. Read this first. `HANDOFF.md` is the older, longer log; where the two disagree, this file is newer. The most important change is section 3: the client has changed the business model, so a large part of the current prototype is built on the wrong assumption.
+Written 2026-12-02, updated 2026-12-03. Read this first. `HANDOFF.md` is the older, longer log; where the two disagree, this file is newer. Section 3 explains the new business model, which the prototype now follows.
 
 ## 1. What this project is
 A clickable prototype of the **Sutra Capital investor portal**, built by DarviLab for the client from `Proposal.pdf` and `Storyboard Sutra Capital.pdf`:
@@ -33,27 +33,16 @@ Investor -> owns shares of -> Sutra Capital -> owns shares of -> other companies
 
 The current prototype assumes the opposite (each investor holds shares per company, with a buy and sell ledger). This needs a rework.
 
-### Planned rework (not started; the user had not yet said "go")
-**Remove**
-- The investor "Transactions" tab, "Companies held" tile and per-company Investment portfolio table (portal).
-- The admin Transactions page and tab, the Add transaction form, the Holdings tab, and the "Companies held", "Net invested" and "Transactions" tiles.
-- The transaction ledger (`S.tx`) and per-company investor holdings (`investor.hold`).
+### Rework done (2026-12-03)
+The prototype now follows this model. Defaults used for the open questions: (1) the admin keeps one "Change shares" action (reason, authenticator code, activity log), no transaction history; (2) the value of one Sutra share is calculated: value of Sutra's companies divided by Sutra's total shares; (3) the admin enters Sutra's total shares once (Share values page, "Change", authenticator code and log). Confirm these three with the client.
 
-**Change**
-- Each investor gets one field: number of Sutra Capital shares. The portal shows shares, value of one Sutra share, and total value.
-- Bulk upload columns become: name, phone, citizenship, NID (optional), PAN, number of Sutra Capital shares (the company column goes).
-- Admin keeps one action to change an investor's share count, with a reason and authenticator code, recorded in the activity log. No transaction history.
+- **Removed:** the transaction ledger (`S.tx`), the Transactions page, tab and portal tab, Add transaction, the Holdings tab, per-company investor holdings (`investor.hold`), "Companies held" and "Net invested".
+- **Added:** `investor.shares` (one number), `S.sutra.totalShares`, helpers `portVal`, `navNow`, `navHist`, `sharesTot`, `sutraTS`, and a new `totals(inv)` returning shares, value per share, worth, change and ownership %.
+- **Share values page** is Sutra's own portfolio (`S.companies`, `S.alloc`, `S.hist`) with a header: portfolio value, total shares, value of one share, shares held by investors.
+- **Bulk upload / CSV export** columns: name, phone, citizenship, NID, PAN, shares.
+- **Migration** flag `sutraV`: sums old `hold` into `shares`, drops `S.tx`, sets total shares to about 1.25 times what investors hold.
 
-**Keep and reuse**
-- The Share values page becomes **Sutra Capital's own portfolio**: companies Sutra owns, listed or not listed, shares owned (Sutra allocation), NAV, total value, time stamps. This is `S.companies`, `S.alloc` and `S.hist`.
-- Login, profile, photo, KYC, staff, authenticator checks, activity log, lists with search and pages, all the layout work.
-
-### Open questions to ask the client (my suggested defaults)
-1. If an investor buys or sells Sutra shares outside the portal, does the admin still update their count? Default: yes, one "Change shares" action plus the activity log.
-2. How is the value of one Sutra Capital share set? Default: calculated as the total value of Sutra's companies divided by Sutra's total shares. The alternative is a price typed by the admin.
-3. Where does Sutra's total number of shares come from? Default: the admin enters it once.
-
-## 4. What exists now (before the rework)
+## 4. What exists now
 - **Public site:** single-scroll Home (hero phone mockup, glass principle cards, Investments grid with parallax, Insights magazine with a Mac-style genie video player). Company detail pages. Light and dark theme toggle (public pages only; login, admin and portal stay light).
 - **Investor login:** phone, "Request OTP", then six OTP boxes; only registered, active numbers get an OTP ("Phone number not registered, please contact Sutra Capital."); remember device for 30 days, otherwise 15 minutes of inactivity.
 - **Investor portal:** profile card, icon tiles, quick signals and links, portfolio table, read-only Transactions and Notices, profile page with masked ID numbers.
@@ -62,9 +51,9 @@ The current prototype assumes the opposite (each investor holds shares per compa
 - **Roles:** Super Admin, Staff, Investor. Only two things differ between the admin roles: the Staff team page and the Activity log are Super Admin only. All checks run in the browser only; real enforcement must be on the server.
 
 ## 5. Code map (index.html)
-- **State** `S`: `investors` (name, phone, citizen, nid, pan, dob, gender, email, address fields, photo, kycVerified, `hold` per company, active, invited, reg, since, last), `companies` (id, name, sector, desc, `listed`, `site`, `demo`), `hist` (price history per company), `alloc` (Sutra shares per company), `tx` (ledger), `admins`, `log`, `notices`, `insights`, `site`. Migration flags: `demoCo`, `demoInv`, `demoKyc`, `listV`, `txV`. A saved browser keeps old data, so changes to the data model need a migration flag.
+- **State** `S`: `investors` (name, phone, citizen, nid, pan, dob, gender, email, address fields, photo, kycVerified, `shares` (Sutra Capital shares, one number), active, invited, reg, since, last), `companies` (id, name, sector, desc, `listed`, `site`, `demo`), `hist` (price history per company), `alloc` (Sutra shares per company), `sutra` (`totalShares`), `admins`, `log`, `notices`, `insights`, `site`. Migration flags: `demoCo`, `demoInv`, `demoKyc`, `listV`, `txV`, `sutraV`. A saved browser keeps old data, so changes to the data model need a migration flag.
 - **Routing:** hash routes in `render()`; delegated clicks use `data-act`, forms use `data-form`.
-- **Shared helpers:** `vtool`, `vpager`, `VR.*` registry (search, filters, 25 per page lists), `authGate` (authenticator pop-up), `otpBoxes`, `addTx` and `syncHold` (ledger, to be removed), `profCard` and `profTab`, `invTiles` and `invAside` (admin investor page), `myTiles` and `myAside` (portal), `cname` (adds "(Listed in NEPSE)"), `spark` (trend line), `modal`, `toast`, `log`.
+- **Shared helpers:** `vtool`, `vpager`, `VR.*` registry (search, filters, 25 per page lists), `authGate` (authenticator pop-up), `otpBoxes`, `profCard` and `profTab`, `invTiles` and `invAside` (admin investor page), `myTiles` and `myAside` (portal), `cname` (adds "(Listed in NEPSE)"), `spark` (trend line), `modal`, `toast`, `log`.
 - **Design tokens:** navy `#002679`, yellow `#f5c712`, page `#eef1f7`, white cards, Urbanist font, pill buttons and inputs, no card shadows, z-index scale, only `transform` and `opacity` animate, `prefers-reduced-motion` respected.
 
 ## 6. How I worked, and pitfalls
@@ -82,4 +71,4 @@ The current prototype assumes the opposite (each investor holds shares per compa
 - Ideas not started: a permissions screen, a read-only role, second approver for sensitive changes, "Entered by" column, old and new values in the activity log.
 
 ## 8. Suggested opening message for the new chat
-"Read NEXT-SESSION.md in the sutra project. The client confirmed investors hold only Sutra Capital shares (one number) and Sutra holds the other companies. Rework the prototype as planned in section 3, using my suggested defaults for the open questions unless I say otherwise."
+"Read NEXT-SESSION.md in the sutra project. The prototype now follows the new model (investors hold only Sutra Capital shares). Next: <your request>."

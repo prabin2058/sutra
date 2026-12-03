@@ -1,3 +1,5 @@
+> **Update 2026-12-03:** the business model changed. Investors hold only Sutra Capital shares (one number) and the transaction ledger and per-company holdings were removed. Where this log mentions transactions, holdings or the Transactions page, it is out of date. See `NEXT-SESSION.md`.
+
 # Sutra Capital Investor Portal: project handoff
 
 Paste this file (or tell Claude to read it) at the start of a new chat so it has the full context.
