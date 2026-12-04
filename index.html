@@ -664,6 +664,19 @@ svg.spark{overflow:visible}
 @keyframes pop{from{opacity:0;scale:.9;translate:0 26px}}
 @keyframes drawIn{from{opacity:0;translate:70px 0}}
 #toast{transition:opacity .3s var(--expo),transform .8s var(--spring)}
+/* ============ PRINCIPLE CARDS: one featured card, a light that circles its edge ============ */
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+.pillars{align-items:stretch}
+.pillars .pillar.spot{scale:.95;translate:0 10px;opacity:.7;z-index:1;transition:scale 1s var(--spring),translate 1s var(--spring),opacity .6s var(--expo),background-color .4s,box-shadow .6s var(--expo),transform .6s var(--expo)}
+.pillars .pillar.spot.feat{scale:1.05;translate:0 -14px;opacity:1;z-index:2;background:var(--pillar-h);box-shadow:inset 0 1px 0 var(--pillar-hi),0 34px 60px -26px rgba(0,38,121,.5),0 0 60px -20px rgba(245,199,18,.28)}
+.pillars .pillar.spot:hover{transform:none}
+.pillars .pillar .n{transition:scale 1s var(--spring),translate 1s var(--spring);transform-origin:left center}.pillars .pillar.feat .n{scale:1.12}
+.sp-r{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;padding:2px;opacity:.22;transition:opacity .6s var(--expo);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+ background:conic-gradient(from var(--ang),transparent 0 62%,var(--brand-fg,#2c5fd0) 78%,var(--brass) 90%,#fff 96%,transparent 100%);animation:swing 5s linear infinite}
+.pillar.feat .sp-r{opacity:1}
+@keyframes swing{to{--ang:360deg}}
+@media(max-width:900px){.pillars .pillar.spot{scale:.96;translate:0 0;opacity:.62}.pillars .pillar.spot.feat{scale:1.03;translate:0 -4px}}
+@media(prefers-reduced-motion:reduce){.sp-r{display:none}}
 </style>
 </head>
 <body>
@@ -811,7 +824,7 @@ const heroArt=()=>S.site.heroImg?`<div class="art"><img src="${S.site.heroImg}" 
 function heroHead(){const w=(S.site.heading||HEAD0).trim().split(/\s+/);return w.map((x,i)=>{const last=i===w.length-1;return `<span class="w" style="--i:${i}">${esc(x)}${last?'<svg class="ul" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C30 2 62 12 118 4" pathLength="1"/></svg>':''}</span>`}).join(' ')}
 function pHome(){return nav('home')+`<main id="main"><div class="wrap"><section class="hero"><div><div class="eyebrow">Our investment philosophy</div><h1 class="disp">${heroHead()}</h1><p class="lead">${esc(S.site.philosophy)}</p><div class="row"><a class="btn" href="#/home/investments">Our investments ${ic('arrow',16)}</a><a class="btn ghost" href="#/login">Investor login</a></div></div>${heroArt()}</section>
 <div class="strip"><div><span class="ico">${ic('shield',22)}</span><div><b>Private, secure login</b><div class="faint">Each investor sees only their own shares</div></div></div><div><span class="ico">${ic('clock',22)}</span><div><b>Dated share values</b><div class="faint">Every valuation shows when it was updated</div></div></div><div><span class="ico">${ic('globe',22)}</span><div><b>Backed by Nepali businesses</b><div class="faint">Real companies, real local impact</div></div></div></div>
-<section class="sec glass-sec"><div class="glassbg" aria-hidden="true"><span class="gb1"></span><span class="gb2"></span><span class="gb3"></span></div><div class="eyebrow">How we invest</div><h2 class="disp">Three principles behind every decision</h2><div class="grid g3" style="margin-top:28px">${[['01','Patience','We think in years, not weeks. Value is built slowly and kept carefully.'],['02','Discipline','We invest only where we understand the business and can explain the risk.'],['03','Transparency','Investors always know what they hold, what it is worth, and when it was last valued.']].map(([n,t,d])=>`<div class="card pillar spot"><div class="n">${n}</div><h3>${t}</h3><p class="muted" style="margin:0">${d}</p></div>`).join('')}</div></section>
+<section class="sec glass-sec"><div class="glassbg" aria-hidden="true"><span class="gb1"></span><span class="gb2"></span><span class="gb3"></span></div><div class="eyebrow">How we invest</div><h2 class="disp">Three principles behind every decision</h2><div class="grid g3 pillars" style="margin-top:28px">${[['01','Patience','We think in years, not weeks. Value is built slowly and kept carefully.'],['02','Discipline','We invest only where we understand the business and can explain the risk.'],['03','Transparency','Investors always know what they hold, what it is worth, and when it was last valued.']].map(([n,t,d])=>`<div class="card pillar spot"><span class="sp-r" aria-hidden="true"></span><div class="n">${n}</div><h3>${t}</h3><p class="muted" style="margin:0">${d}</p></div>`).join('')}</div></section>
 ${secInv()}${secIns()}
 <section class="cta-band" style="margin-bottom:40px"><div><h2 class="disp">Already an investor?</h2><p>Sign in to see your shares, their value and your portfolio.</p></div><a class="btn brass" href="#/login">Open my portal ${ic('arrow',16)}</a></section></div></main>`+footer()}
 /* sample photos (Unsplash, free licence) used until the admin uploads a company photo */
@@ -1206,7 +1219,7 @@ function render(){
  else if(r==='admin-login')h=aLogin();
  else if(r==='login'){if(session&&session.role==='investor')return location.hash='#/portal';h=pLogin()}
  else if(r==='investments'&&p[1])h=pCo(p[1]);else{h=pHome();home=true}
- $('#app').innerHTML=h;applyTheme(r);if($('#invtbody')&&$('#icnt'))syncInv();const rk=home?'home':p.join('/'),same=rk===lastRK;lastRK=rk;if(same)scrollTo({top:y,behavior:'instant'});else if(home&&p[1]&&document.getElementById(p[1]))goSec(p[1]);else scrollTo({top:0,behavior:'instant'});navGlass();fx();motionInit(same,r);czInit();gridInit();spotInit();spyInit();document.title=({portal:'My portal · ',admin:'Admin · ',login:'Investor login · ',investments:'Investments · ',insights:'Insights · '}[r]||'')+'Sutra Capitals';
+ $('#app').innerHTML=h;applyTheme(r);if($('#invtbody')&&$('#icnt'))syncInv();const rk=home?'home':p.join('/'),same=rk===lastRK;lastRK=rk;if(same)scrollTo({top:y,behavior:'instant'});else if(home&&p[1]&&document.getElementById(p[1]))goSec(p[1]);else scrollTo({top:0,behavior:'instant'});navGlass();fx();motionInit(same,r);czInit();gridInit();spotInit();pillarInit();spyInit();document.title=({portal:'My portal · ',admin:'Admin · ',login:'Investor login · ',investments:'Investments · ',insights:'Insights · '}[r]||'')+'Sutra Capitals';
 }
 addEventListener('hashchange',()=>{closeVid(true);const p=(location.hash.slice(1)||'/home').split('/').filter(Boolean),r=p[0];
  const toHome=r==='home'||(r==='investments'&&!p[1])||r==='insights';
@@ -1478,6 +1491,16 @@ if(!window.__moG){window.__moG=1;let cur=null;
   if(getComputedStyle(h).position==='static')h.style.position='relative';h.classList.add('rip-host');
   const b=h.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top,s=Math.hypot(Math.max(x,b.width-x),Math.max(y,b.height-y))*2,r=document.createElement('span');
   r.className='rip';r.style.cssText=`width:${s}px;height:${s}px;left:${x-s/2}px;top:${y-s/2}px`;r.addEventListener('animationend',()=>r.remove());h.appendChild(r)},{passive:true})}
+/* principle cards: one is featured. Desktop: hover moves it. Phone: the card nearest the middle of the screen is featured. */
+function pillarInit(){if(window.__plAC)window.__plAC.abort();const box=document.querySelector('#app .pillars');if(!box)return;
+ const cards=[...box.children],ac=new AbortController(),o={signal:ac.signal};window.__plAC=ac;let cur=-1,raf=0;
+ const stacked=()=>matchMedia('(max-width:900px)').matches||!matchMedia('(hover:hover) and (pointer:fine)').matches;
+ const set=i=>{if(i===cur)return;cur=i;cards.forEach((c,k)=>c.classList.toggle('feat',k===i))};
+ const pick=()=>{raf=0;if(!stacked()){set(1);return}const mid=innerHeight*.5;let b=0,d=1e9;cards.forEach((c,k)=>{const r=c.getBoundingClientRect(),m=Math.abs(r.top+r.height/2-mid);if(m<d){d=m;b=k}});set(b)};
+ const req=()=>{if(!raf)raf=requestAnimationFrame(pick)};
+ cards.forEach((c,k)=>{c.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!stacked())set(k)},o);c.addEventListener('pointerdown',e=>{if(stacked())set(k)},o)});
+ box.addEventListener('pointerleave',()=>{if(!stacked())set(1)},o);
+ addEventListener('scroll',req,{passive:true,signal:ac.signal});addEventListener('resize',req,o);pick()}
 render();
 </script>
 </body>
