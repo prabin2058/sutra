@@ -605,6 +605,62 @@ form[data-form=invf] .errmsg{margin:6px 0 0}
 @media(max-width:800px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.tile{flex-direction:column;align-items:flex-start;gap:10px;padding:16px}.tile b{font-size:19px}.ti{width:42px;height:42px}}
 a.qa{text-decoration:none}
+
+/* ============ MOTION: spring physics, scroll-linked reveals, hover and press ============ */
+/* --spring is replaced at load by a real damped-spring curve (CSS linear()); these are fallbacks */
+@property --sp{syntax:'<length>';inherits:false;initial-value:0px}
+:root{--spring:cubic-bezier(.34,1.4,.64,1);--spring-soft:cubic-bezier(.22,1.2,.36,1);--expo:cubic-bezier(.16,1,.3,1)}
+/* heading words rise out of a mask, one after another */
+.mw{display:inline-block;overflow:hidden;vertical-align:top;padding:.08em 0 .18em;margin:-.08em 0 -.18em}
+.mwi{display:inline-block;transform:translateY(115%) rotate(6deg);transform-origin:0 100%;opacity:0;filter:blur(6px);transition:transform 1s var(--spring),opacity .5s var(--expo),filter .8s var(--expo);transition-delay:calc(var(--i)*70ms + 120ms)}
+.mw-go .mwi{transform:none;opacity:1;filter:none}
+/* cards and tiles: pointer spotlight, lift, press */
+.mo-fx.mo-fx{background-image:radial-gradient(var(--sp) circle at var(--mx,50%) var(--my,50%),rgba(245,199,18,.13),rgba(0,38,121,.045) 46%,transparent 72%);transition:--sp .8s var(--expo),box-shadow .5s var(--expo),scale .6s var(--spring)}
+.kpi.total.mo-fx{background-image:radial-gradient(var(--sp) circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.17),rgba(245,199,18,.09) 46%,transparent 72%)}
+.mo-fx.hot{--sp:420px}
+.adm .mo-fx.hot,body.secure .mo-fx.hot{box-shadow:0 22px 44px -24px rgba(0,38,121,.32),0 2px 8px rgba(0,38,121,.06)}
+.mo-fx:active{scale:.985;transition-duration:.8s,.5s,.12s}
+.mo-tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));transition:--sp .8s var(--expo),box-shadow .5s var(--expo),scale .6s var(--spring),transform .9s var(--spring)}
+.mo-tilt.hot{--ty:-4px;transition:--sp .8s var(--expo),box-shadow .5s var(--expo),scale .6s var(--spring),transform .22s var(--expo)}
+.ti{transition:transform .8s var(--spring)}.tile:hover .ti{transform:scale(1.14) rotate(-8deg)}
+.kpi.total:after{animation:drift 16s cubic-bezier(.45,.05,.55,.95) infinite alternate}
+@keyframes drift{from{transform:rotate(-8deg) translateY(0)}to{transform:rotate(10deg) translateY(-12px)}}
+/* buttons: spring lift, squash on press */
+.adm .btn,body.secure .btn,.mod .btn{transition:transform .7s var(--spring),scale .55s var(--spring),background .2s,box-shadow .4s var(--expo),border-color .2s,color .2s}
+.adm .btn:hover,body.secure .btn:hover,.mod .btn:hover{transform:translateY(-2px)}
+.adm .btn:active,body.secure .btn:active,.mod .btn:active{scale:.93;transform:none;transition:transform .14s var(--expo),scale .14s var(--expo),background .2s,box-shadow .3s}
+.chip{transition:background .25s,color .25s,border-color .25s,scale .55s var(--spring)}.chip:active{scale:.92;transition-duration:.25s,.25s,.25s,.12s}
+/* sidebar, tabs, table rows, quick links */
+.adm aside a.m{position:relative;transition:background .3s var(--expo),color .3s,translate .7s var(--spring)}
+.adm aside a.m svg{transition:transform .8s var(--spring)}
+.adm aside a.m:hover{translate:5px 0}.adm aside a.m:hover svg{transform:scale(1.18) rotate(-8deg)}
+.adm aside a.m.on:before{content:"";position:absolute;left:0;top:24%;bottom:24%;width:3px;border-radius:0 3px 3px 0;background:var(--brass);animation:indIn .9s var(--spring) both}
+@keyframes indIn{from{transform:scaleY(0)}}
+@media(max-width:900px){.adm aside a.m.on:before{display:none}.adm aside a.m:hover{translate:none}}
+.tabs a,.tabs button{transition:color .25s,border-color .45s var(--expo),background .25s}.tabs a:hover{color:var(--ink)}
+.tabs a svg{transition:transform .7s var(--spring)}.tabs a:hover svg{transform:translateY(-2px) scale(1.14)}
+table.data tbody tr{transition:background .3s var(--expo)}
+table.data tbody td:first-child{box-shadow:inset 0 0 0 var(--brass);transition:box-shadow .5s var(--expo)}
+table.data tbody tr:hover td:first-child{box-shadow:inset 3px 0 0 var(--brass)}
+.qa{transition:translate .7s var(--spring),color .2s}.qa:hover{translate:4px 0}
+.qa>svg:last-child{transition:transform .7s var(--spring)}.qa:hover>svg:last-child{transform:translateX(5px)}
+/* live signals */
+.p-head .pill.ok,.pcard .pill.ok,.atb .pill.ok{animation:ring 2.8s var(--expo) infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(31,122,77,.38)}70%,100%{box-shadow:0 0 0 10px rgba(31,122,77,0)}}
+svg.spark{overflow:visible}
+.sp-ring{transform-box:fill-box;transform-origin:center;animation:ping 2.4s var(--expo) infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.55}80%,100%{transform:scale(3.4);opacity:0}}
+/* click ripple */
+.rip-host{overflow:hidden}
+.rip{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;opacity:0;scale:0;animation:rip .95s var(--expo) forwards}
+@keyframes rip{0%{scale:0;opacity:.26}100%{scale:1;opacity:0}}
+/* dialogs and toast */
+.mod{animation:fade .3s var(--expo)}
+.mod .panel{animation:pop .85s var(--spring) both}
+.mod.drawer .panel{animation:drawIn .85s var(--spring-soft) both}
+@keyframes pop{from{opacity:0;scale:.9;translate:0 26px}}
+@keyframes drawIn{from{opacity:0;translate:70px 0}}
+#toast{transition:opacity .3s var(--expo),transform .8s var(--spring)}
 </style>
 </head>
 <body>
@@ -1147,7 +1203,7 @@ function render(){
  else if(r==='admin-login')h=aLogin();
  else if(r==='login'){if(session&&session.role==='investor')return location.hash='#/portal';h=pLogin()}
  else if(r==='investments'&&p[1])h=pCo(p[1]);else{h=pHome();home=true}
- $('#app').innerHTML=h;applyTheme(r);if($('#invtbody')&&$('#icnt'))syncInv();const rk=home?'home':p.join('/'),same=rk===lastRK;lastRK=rk;if(same)scrollTo({top:y,behavior:'instant'});else if(home&&p[1]&&document.getElementById(p[1]))goSec(p[1]);else scrollTo({top:0,behavior:'instant'});navGlass();fx();czInit();gridInit();spotInit();spyInit();document.title=({portal:'My portal · ',admin:'Admin · ',login:'Investor login · ',investments:'Investments · ',insights:'Insights · '}[r]||'')+'Sutra Capitals';
+ $('#app').innerHTML=h;applyTheme(r);if($('#invtbody')&&$('#icnt'))syncInv();const rk=home?'home':p.join('/'),same=rk===lastRK;lastRK=rk;if(same)scrollTo({top:y,behavior:'instant'});else if(home&&p[1]&&document.getElementById(p[1]))goSec(p[1]);else scrollTo({top:0,behavior:'instant'});navGlass();fx();motionInit(same,r);czInit();gridInit();spotInit();spyInit();document.title=({portal:'My portal · ',admin:'Admin · ',login:'Investor login · ',investments:'Investments · ',insights:'Insights · '}[r]||'')+'Sutra Capitals';
 }
 addEventListener('hashchange',()=>{closeVid(true);const p=(location.hash.slice(1)||'/home').split('/').filter(Boolean),r=p[0];
  const toHome=r==='home'||(r==='investments'&&!p[1])||r==='insights';
@@ -1326,6 +1382,99 @@ document.addEventListener('input',e=>{if(e.target.id==='iq'){iq=e.target.value;v
 document.addEventListener('dragover',e=>{const d=e.target.closest('#drop');if(d){e.preventDefault();d.classList.add('over')}});
 document.addEventListener('dragleave',e=>{const d=e.target.closest('#drop');if(d)d.classList.remove('over')});
 document.addEventListener('drop',e=>{const d=e.target.closest('#drop');if(d){e.preventDefault();readCsv(e.dataTransfer.files[0])}});
+
+/* ================= motion: scroll-linked spring animation for the portal and admin ================= */
+/* Every block has a spring that chases "how far into view am I". Scroll down and blocks settle in with a small
+   overshoot; scroll back up and they let go again. Nothing uses plain ease-in/ease-out. */
+const MO={sp:'cubic-bezier(.34,1.4,.64,1)',expo:'cubic-bezier(.16,1,.3,1)',items:[],raf:0,last:0,ac:null,io:null,ro:null,area:''};
+const moReduced=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const moCurve=(z,w,n)=>{const wd=w*Math.sqrt(1-z*z),a=[];for(let i=0;i<=n;i++){const t=i/n;a.push(i===n?1:+(1-Math.exp(-z*w*t)*(Math.cos(wd*t)+z*w/wd*Math.sin(wd*t))).toFixed(4))}return 'linear('+a.join(',')+')'};
+try{if(CSS.supports('transition-timing-function','linear(0,1)')){MO.sp=moCurve(.62,13,64);const s=document.documentElement.style;s.setProperty('--spring',MO.sp);s.setProperty('--spring-soft',moCurve(.8,12,56))}}catch(e){}
+const moClamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+function moTarget(el,vh){if(!el.getClientRects().length)return 1;const r=el.getBoundingClientRect();if(r.bottom<0)return 1;return moClamp((vh*.97-r.top)/moClamp(r.height*.6,90,220),0,1)}
+function moApply(it){const el=it.el,s=el.style,p=it.p;
+ if(p===1&&it.t===1){s.opacity=s.translate=s.scale=s.filter='';return}
+ const q=1-p;s.opacity=moClamp(p*1.3,0,1);
+ if(it.tr)s.translate='0 '+(q*14)+'px';
+ else{s.translate='0 '+(q*38)+'px';s.scale=1-q*.06;s.filter=q>.002?'blur('+Math.max(0,q*6)+'px)':''}}
+function moSplit(h){let i=0;[...h.childNodes].filter(n=>n.nodeType===3&&n.textContent.trim()).forEach(n=>{const f=document.createDocumentFragment();
+ n.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(w);return}const o=document.createElement('span'),s=document.createElement('span');o.className='mw';s.className='mwi';s.style.setProperty('--i',i++);s.textContent=w;o.append(s);f.append(o)});n.replaceWith(f)});
+ requestAnimationFrame(()=>requestAnimationFrame(()=>h.classList.add('mw-go')))}
+function moCount(el){const t=el.textContent.trim();if(el.children.length||!/^(Rs\s)?[\d,]+(\.\d+)?%?$/.test(t))return null;
+ const m=t.match(/\d[\d,]*(\.\d+)?/),dec=m[1]?m[1].length-1:0,to=parseFloat(m[0].replace(/,/g,''));if(!isFinite(to)||to===0)return null;
+ const pre=t.slice(0,m.index),post=t.slice(m.index+m[0].length),f=v=>pre+Number(v).toLocaleString('en-IN',{minimumFractionDigits:dec,maximumFractionDigits:dec})+post;
+ el.textContent=f(0);
+ return()=>{const t0=performance.now()+150,d=1600;const step=now=>{if(!el.isConnected)return;const k=moClamp((now-t0)/d,0,1);el.textContent=k>=1?t:f(to*(1-Math.pow(2,-10*k)));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}}
+function motionInit(same,area){
+ if(MO.ac)MO.ac.abort();if(MO.io)MO.io.disconnect();if(MO.ro)MO.ro.disconnect();cancelAnimationFrame(MO.raf);MO.raf=0;MO.items=[];MO.ac=null;
+ const fresh=MO.area!==area;MO.area=area;
+ const root=document.getElementById('main');
+ if((area!=='portal'&&area!=='admin')||!root||moReduced()||!('IntersectionObserver' in window))return;
+ const ac=MO.ac=new AbortController(),vh=innerHeight,SEL='.p-head,.tabs,.notice,.toolbar,.card,.tile,.invside>*,table.data tbody tr,.mcard';
+ root.querySelectorAll('.card,.tile').forEach(el=>{el.classList.add('mo-fx');if(el.matches('.kpi,.tile'))el.classList.add('mo-tilt')});
+ /* scroll-linked springs */
+ const now=performance.now();let n=0;
+ [...root.querySelectorAll(SEL)].filter(el=>el.tagName==='TR'||!el.parentElement.closest(SEL)).forEach(el=>{
+  const it={el,p:0,v:0,t:moTarget(el,vh),d:0,on:false,tr:el.tagName==='TR'};
+  if(same){it.p=it.t;it.on=true}else if(it.t>0){it.on=true;it.d=now+Math.min(n++,12)*55}
+  MO.items.push(it);moApply(it)});
+ const tick=t=>{MO.raf=0;const dt=moClamp((t-(MO.last||t-16))/1000,.001,.032);MO.last=t;const vh=innerHeight;let busy=false,k=0;
+  MO.items=MO.items.filter(it=>it.el.isConnected);
+  MO.items.forEach(it=>{it.t=moTarget(it.el,vh)});
+  MO.items.forEach(it=>{
+   if(!it.on&&it.t>0){it.on=true;it.d=t+(k++%4)*60}
+   if(t<it.d){busy=true;return}
+   if(it.p===it.t&&it.v===0)return;
+   for(let s=0;s<2;s++){it.v+=(190*(it.t-it.p)-18*it.v)*dt/2;it.p+=it.v*dt/2}
+   if(Math.abs(it.t-it.p)<.0015&&Math.abs(it.v)<.01){it.p=it.t;it.v=0}else busy=true;
+   moApply(it)});
+  if(busy)MO.raf=requestAnimationFrame(tick);else MO.last=0};
+ const wake=()=>{if(!MO.raf)MO.raf=requestAnimationFrame(tick)};
+ addEventListener('scroll',wake,{passive:true,signal:ac.signal});addEventListener('resize',wake,{signal:ac.signal});
+ if('ResizeObserver' in window){MO.ro=new ResizeObserver(wake);MO.ro.observe(root)}
+ wake();
+ if(same)return;
+ /* heading words */
+ root.querySelectorAll('h1').forEach(moSplit);
+ /* one-shot animations that play when their element scrolls into view */
+ const io=MO.io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);(e.target._mo||[]).forEach(a=>a.play())}),{threshold:.3,rootMargin:'0px 0px -6% 0px'});
+ const reg=(host,el,frames,o)=>{const a=el.animate(frames,Object.assign({fill:'both',easing:MO.sp},o));a.pause();a.onfinish=()=>a.cancel();(host._mo=host._mo||[]).push(a);io.observe(host)};
+ const rise=(sel,y,gap)=>root.querySelectorAll(sel).forEach((el,i)=>reg(el,el,[{opacity:0,translate:'0 '+y+'px'},{opacity:1,translate:'0 0'}],{duration:900,delay:(i%6)*gap}));
+ root.querySelectorAll('.legend').forEach(l=>[...l.children].forEach((r,i)=>reg(r,r,[{opacity:0,translate:'-16px 0'},{opacity:1,translate:'0 0'}],{duration:850,delay:i*80+200})));
+ rise('.card>.row.between[style*="border-bottom"]',10,70);rise('.card .sig,.card .qa',12,70);
+ root.querySelectorAll('.ti,.pc-ph').forEach((el,i)=>reg(el,el,[{opacity:0,scale:.4,rotate:'-30deg'},{opacity:1,scale:1,rotate:'0deg'}],{duration:1000,delay:(i%6)*80+150}));
+ root.querySelectorAll('.bar span,.bar i').forEach((el,i)=>{el.style.transformOrigin='left center';reg(el,el,[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:1300,delay:(i%5)*90,easing:MO.expo})});
+ root.querySelectorAll('svg[aria-label="Allocation chart"]').forEach(sv=>{
+  [...sv.querySelectorAll('circle')].slice(1).forEach((c,i)=>{const da=c.getAttribute('stroke-dasharray')||'',C=da.split(/\s+/).reduce((a,x)=>a+(+x||0),0);if(C)reg(sv,c,[{strokeDasharray:'0 '+C},{strokeDasharray:da}],{duration:1400,delay:i*150+100,easing:MO.expo})});
+  reg(sv,sv,[{opacity:0,scale:.86,rotate:'-24deg'},{opacity:1,scale:1,rotate:'0deg'}],{duration:1100})});
+ root.querySelectorAll('svg.spark').forEach(sv=>{const pl=sv.querySelector('polyline'),pg=sv.querySelector('polygon');if(!pl)return;
+  const pts=pl.getAttribute('points').trim().split(/\s+/).pop().split(',');pl.setAttribute('pathLength','1');pl.style.strokeDasharray='1';
+  reg(sv,pl,[{strokeDashoffset:1},{strokeDashoffset:0}],{duration:1500,easing:MO.expo});
+  if(pg)reg(sv,pg,[{opacity:0},{opacity:1}],{duration:900,delay:500,easing:MO.expo});
+  const mk=c=>{const e=document.createElementNS('http://www.w3.org/2000/svg','circle');e.setAttribute('cx',pts[0]);e.setAttribute('cy',pts[1]);e.setAttribute('r','3');e.setAttribute('fill','var(--spark)');if(c)e.setAttribute('class',c);sv.appendChild(e);return e};
+  const ring=mk('sp-ring'),dot=mk();ring.style.opacity=0;reg(sv,dot,[{scale:0},{scale:1}],{duration:700,delay:1100});dot.style.transformBox='fill-box';dot.style.transformOrigin='center';
+  setTimeout(()=>{ring.style.opacity=''},1400)});
+ /* numbers count up when their card appears */
+ root.querySelectorAll('.kpi b,.tile b').forEach(el=>{const go=moCount(el);if(!go)return;const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){o.disconnect();go()}},{threshold:.4,rootMargin:'0px 0px -4% 0px'});o.observe(el);ac.signal.addEventListener('abort',()=>o.disconnect())});
+ /* sidebar glides in once, when you first enter the admin */
+ if(fresh)root.closest('.adm')&&document.querySelectorAll('.adm aside>*').forEach((el,i)=>el.animate([{opacity:0,translate:'-18px 0'},{opacity:1,translate:'0 0'}],{duration:900,delay:i*45,easing:MO.sp,fill:'backwards'}))}
+
+/* pointer: spotlight and tilt on cards, ripple on press (one set of listeners for the whole session) */
+if(!window.__moG){window.__moG=1;let cur=null;
+ const cool=el=>{el.classList.remove('hot');el.style.removeProperty('--rx');el.style.removeProperty('--ry')};
+ document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||moReduced()||!e.target.closest)return;
+  const el=document.body.classList.contains('secure')||document.querySelector('.adm')?e.target.closest('.mo-fx'):null;
+  if(el!==cur){if(cur)cool(cur);cur=el;if(el)el.classList.add('hot')}
+  if(!el)return;const b=el.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
+  el.style.setProperty('--mx',x+'px');el.style.setProperty('--my',y+'px');
+  if(el.classList.contains('mo-tilt')){el.style.setProperty('--ry',((x/b.width-.5)*7).toFixed(2)+'deg');el.style.setProperty('--rx',((.5-y/b.height)*7).toFixed(2)+'deg')}},{passive:true});
+ document.documentElement.addEventListener('mouseleave',()=>{if(cur){cool(cur);cur=null}});
+ document.addEventListener('pointerdown',e=>{if(e.button||moReduced()||!e.target.closest)return;
+  const h=e.target.closest('.btn,.chip,.tabs a,.tabs button,.adm aside a.m,.qa');
+  if(!h||h.disabled||!(document.body.classList.contains('secure')||document.querySelector('.adm')))return;
+  if(getComputedStyle(h).position==='static')h.style.position='relative';h.classList.add('rip-host');
+  const b=h.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top,s=Math.hypot(Math.max(x,b.width-x),Math.max(y,b.height-y))*2,r=document.createElement('span');
+  r.className='rip';r.style.cssText=`width:${s}px;height:${s}px;left:${x-s/2}px;top:${y-s/2}px`;r.addEventListener('animationend',()=>r.remove());h.appendChild(r)},{passive:true})}
 render();
 </script>
 </body>
