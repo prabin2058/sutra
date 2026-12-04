@@ -451,6 +451,11 @@ a:hover>.mpic img,.mcard:hover .mpic img,.mfeat:hover .mpic img,.msec:hover .mpi
 .pxgrid .pxb p{display:block;-webkit-line-clamp:unset;overflow:visible;margin-bottom:0}
 /* Fan cards: on wide screens the Investments cards stack up and spread like a hand of cards (see fanInit) */
 .pxgrid.fan{display:block;position:relative;height:var(--fh,auto)}
+/* Phone version: a swipeable stack. Drag the top card away and it goes to the back. */
+.pxgrid.deck{display:block;position:relative;height:var(--dh,auto);touch-action:pan-y}
+.pxgrid.deck .pxc{position:absolute;left:50%;top:0;width:var(--dw);margin-left:calc(var(--dw)/-2);transform-origin:50% 100%;touch-action:pan-y;user-select:none;-webkit-user-select:none;will-change:transform}
+.pxdots{display:none}.pxgrid.deck .pxdots{display:flex;position:absolute;left:0;right:0;bottom:0;justify-content:center;gap:6px}
+.pxdots i{width:6px;height:6px;border-radius:99px;background:var(--ink3);opacity:.35;transition:width .3s,opacity .3s,background .3s}.pxdots i.on{width:20px;opacity:1;background:var(--brand)}
 .pxgrid.fan .pxc{position:absolute;left:50%;bottom:40px;width:var(--cw);margin-left:calc(var(--cw)/-2);transform-origin:50% 100%;will-change:transform}
 @media(max-width:900px){.pxgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.pxgrid{grid-template-columns:1fr;gap:16px}.pxgrid .pxc{aspect-ratio:4/5}}
@@ -896,6 +901,35 @@ function fanInit(){if(window.__fanAC)window.__fanAC.abort();const g=document.que
  cards.forEach((c,i)=>{c.addEventListener('pointerenter',()=>setHot(i),o);c.addEventListener('focusin',()=>{open();setHot(i)},o);c.addEventListener('focusout',()=>setHot(-1),o)});
  g.addEventListener('pointerenter',open,o);g.addEventListener('pointerleave',()=>setHot(-1),o);addEventListener('resize',layout,o);layout();
  if('IntersectionObserver'in window){const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){open();io.disconnect()}},{threshold:.3});io.observe(g);ac.signal.addEventListener('abort',()=>io.disconnect())}else open()}
+/* Swipe deck for phones (designbookmark.com swipe deck): drag the top card sideways and it flies off to the back.
+   Springs: follow 900/50, return 280/16 (reference values), cards below settle with 260/22. Tap still opens the company. */
+function deckInit(){if(window.__deckAC)window.__deckAC.abort();const g=document.querySelector('.pxfan');if(!g)return;const ac=new AbortController(),o={signal:ac.signal};window.__deckAC=ac;
+ const cards=[...g.querySelectorAll('.pxc')],n=cards.length,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const sp=(x,k,c)=>({x,v:0,t:x,k,c}),step=(s,dt)=>{s.v+=(-s.k*(s.x-s.t)-s.c*s.v)*dt;s.x+=s.v*dt},calm=s=>Math.abs(s.x-s.t)<.01&&Math.abs(s.v)<.05;
+ const st=cards.map((_,i)=>({p:sp(i,260,22),x:sp(0,280,16),y:sp(0,280,16)})),fly=new Set();
+ let order=cards.map((_,i)=>i),on=false,drag=null,raf=0,lt=0,W=0,moved=false,dots=g.querySelector('.pxdots');
+ if(!dots){dots=document.createElement('div');dots.className='pxdots';dots.setAttribute('aria-hidden','true');dots.innerHTML=cards.map(()=>'<i></i>').join('');g.appendChild(dots)}
+ ac.signal.addEventListener('abort',()=>dots.remove());
+ function draw(){if(!on)return;cards.forEach((c,i)=>{const k=st[i],p=k.p.x,q=Math.min(p,3),y=q*16+k.y.x,r=(i%2?1:-1)*q*2.2+k.x.x*.05,op=p<2.5?1:Math.max(0,3.5-p);
+  c.style.transform=`translate(${k.x.x.toFixed(2)}px,${y.toFixed(2)}px) rotate(${r.toFixed(3)}deg) scale(${(1-.05*q).toFixed(4)})`;c.style.opacity=op.toFixed(3);c.style.zIndex=fly.has(i)?200:100-Math.round(p*10);c.style.pointerEvents=i===order[0]?'':'none'});
+  [...dots.children].forEach((d,j)=>d.classList.toggle('on',j===order[0]))}
+ function layout(){const want=matchMedia('(max-width:899.98px)').matches&&n>=2&&n<=8&&!still;
+  if(want!==on){on=want;g.classList.toggle('deck',on);if(!on){cards.forEach(c=>{c.style.transform='';c.style.zIndex='';c.style.opacity='';c.style.pointerEvents=''});g.style.removeProperty('--dw');g.style.removeProperty('--dh')}}
+  if(!on)return;W=g.clientWidth;const cw=Math.min(380,W-40);g.style.setProperty('--dw',cw+'px');g.style.setProperty('--dh',(cw*1.25+48+34)+'px');draw()}
+ const tick=now=>{raf=0;const dt=lt?Math.min(.033,(now-lt)/1000):.016;lt=now;for(let q=0;q<4;q++)st.forEach(k=>{step(k.p,dt/4);step(k.x,dt/4);step(k.y,dt/4)});
+  draw();if(st.some(k=>!calm(k.p)||!calm(k.x)||!calm(k.y)))raf=requestAnimationFrame(tick);else lt=0};
+ const go=()=>{if(on&&!raf)raf=requestAnimationFrame(tick)};
+ const send=dir=>{const i=order.shift(),k=st[i];fly.add(i);k.x.k=300;k.x.c=26;k.x.t=dir*(W+240);k.y.t=k.y.x*1.2;order.forEach((j,pos)=>st[j].p.t=pos);go();
+  setTimeout(()=>{fly.delete(i);order.push(i);k.x.x=0;k.x.v=0;k.x.t=0;k.y.x=0;k.y.v=0;k.y.t=0;k.x.k=280;k.x.c=16;k.p.x=3.6;k.p.v=0;k.p.t=n-1;go()},260)};
+ g.addEventListener('pointerdown',e=>{if(!on||drag||fly.size)return;const i=order[0];if(!cards[i].contains(e.target))return;const k=st[i];k.x.k=k.y.k=900;k.x.c=k.y.c=50;drag={id:e.pointerId,sx:e.clientX,sy:e.clientY,lx:e.clientX,lt:e.timeStamp,v:0,i};moved=false},o);
+ g.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;if(Math.abs(dx)>6)moved=true;const k=st[drag.i];k.x.t=dx;k.y.t=Math.max(-40,Math.min(40,dy*.3));
+  const dtm=Math.max(1,e.timeStamp-drag.lt);drag.v=drag.v*.6+(e.clientX-drag.lx)/dtm*.4;drag.lx=e.clientX;drag.lt=e.timeStamp;go()},o);
+ const end=e=>{if(!drag||e.pointerId!==drag.id)return;const k=st[drag.i],dx=k.x.t,v=drag.v;drag=null;k.x.k=k.y.k=280;k.x.c=k.y.c=16;
+  if(e.type==='pointerup'&&(Math.abs(dx)>110||(Math.abs(v)>.6&&Math.abs(dx)>40)))send(dx<0?-1:1);else{k.x.t=0;k.y.t=0;go()};setTimeout(()=>{moved=false},60)};
+ g.addEventListener('pointerup',end,o);g.addEventListener('pointercancel',end,o);
+ g.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation()}},{capture:true,signal:ac.signal});
+ addEventListener('resize',layout,o);layout();
+ if('IntersectionObserver'in window){const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();if(on){st[order[0]].x.v=1100;go()}}},{threshold:.5});io.observe(g);ac.signal.addEventListener('abort',()=>io.disconnect())}}
 function czInit(){if(window.__pxAC)window.__pxAC.abort();const root=document.querySelector('.px');if(!root)return;const ac=new AbortController(),sig={signal:ac.signal},sigP={signal:ac.signal,passive:true};window.__pxAC=ac;const tr=root.querySelector('.px-track'),cards=[...tr.querySelectorAll('.pxc')],bar=root.querySelector('.px-bar span');
  const still=matchMedia('(prefers-reduced-motion:reduce)').matches,cur=cards.map(()=>({x:0,y:0,mx:0,my:0}));let lt=0,raf=0,drag=null,moved=false;
  /* eased parallax: each photo drifts toward its target so motion trails the scroll smoothly */
@@ -1242,7 +1276,7 @@ function render(){
  else if(r==='admin-login')h=aLogin();
  else if(r==='login'){if(session&&session.role==='investor')return location.hash='#/portal';h=pLogin()}
  else if(r==='investments'&&p[1])h=pCo(p[1]);else{h=pHome();home=true}
- $('#app').innerHTML=h;applyTheme(r);if($('#invtbody')&&$('#icnt'))syncInv();const rk=home?'home':p.join('/'),same=rk===lastRK;lastRK=rk;if(same)scrollTo({top:y,behavior:'instant'});else if(home&&p[1]&&document.getElementById(p[1]))goSec(p[1]);else scrollTo({top:0,behavior:'instant'});navGlass();fx();motionInit(same,r);czInit();gridInit();fanInit();spotInit();pillarInit();spyInit();document.title=({portal:'My portal · ',admin:'Admin · ',login:'Investor login · ',investments:'Investments · ',insights:'Insights · '}[r]||'')+'Sutra Capitals';
+ $('#app').innerHTML=h;applyTheme(r);if($('#invtbody')&&$('#icnt'))syncInv();const rk=home?'home':p.join('/'),same=rk===lastRK;lastRK=rk;if(same)scrollTo({top:y,behavior:'instant'});else if(home&&p[1]&&document.getElementById(p[1]))goSec(p[1]);else scrollTo({top:0,behavior:'instant'});navGlass();fx();motionInit(same,r);czInit();gridInit();fanInit();deckInit();spotInit();pillarInit();spyInit();document.title=({portal:'My portal · ',admin:'Admin · ',login:'Investor login · ',investments:'Investments · ',insights:'Insights · '}[r]||'')+'Sutra Capitals';
 }
 addEventListener('hashchange',()=>{closeVid(true);const p=(location.hash.slice(1)||'/home').split('/').filter(Boolean),r=p[0];
  const toHome=r==='home'||(r==='investments'&&!p[1])||r==='insights';
