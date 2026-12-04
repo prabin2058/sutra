@@ -449,6 +449,9 @@ a:hover>.mpic img,.mcard:hover .mpic img,.mfeat:hover .mpic img,.msec:hover .mpi
 .pxgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .pxgrid .pxc{width:auto;aspect-ratio:4/5}
 .pxgrid .pxb p{display:block;-webkit-line-clamp:unset;overflow:visible;margin-bottom:0}
+/* Fan cards: on wide screens the Investments cards stack up and spread like a hand of cards (see fanInit) */
+.pxgrid.fan{display:block;position:relative;height:var(--fh,auto)}
+.pxgrid.fan .pxc{position:absolute;left:50%;bottom:40px;width:var(--cw);margin-left:calc(var(--cw)/-2);transform-origin:50% 100%;will-change:transform}
 @media(max-width:900px){.pxgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.pxgrid{grid-template-columns:1fr;gap:16px}.pxgrid .pxc{aspect-ratio:4/5}}
 /* phone mockup */
@@ -873,6 +876,26 @@ function gridInit(){if(window.__pxgAC)window.__pxgAC.abort();const g=document.qu
  addEventListener('scroll',req,{passive:true,signal:ac.signal});addEventListener('resize',req,{signal:ac.signal});
  if(matchMedia('(hover:hover) and (pointer:fine)').matches)cards.forEach((c,i)=>{c.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect();cur[i].mx=(e.clientX-b.left)/b.width*2-1;cur[i].my=(e.clientY-b.top)/b.height*2-1;req()});c.addEventListener('pointerleave',()=>{cur[i].mx=cur[i].my=0;req()})});
  req()}
+/* Fan cards (designbookmark.com/motion/fan-cards): the company cards start as a stack, spread out like a hand of cards
+   when scrolled into view, and the card under the pointer lifts to the front. Springs use the reference values
+   (stiffness/damping): fan 220/18, lift 420/20, scale 420/22. Under 900px, or with reduced motion, the plain grid stays. */
+function fanInit(){if(window.__fanAC)window.__fanAC.abort();const g=document.querySelector('.pxfan');if(!g)return;const ac=new AbortController(),o={signal:ac.signal};window.__fanAC=ac;
+ const cards=[...g.querySelectorAll('.pxc')],n=cards.length,still=matchMedia('(prefers-reduced-motion:reduce)').matches,GAP=24,rs=n>3?1.8:2.6;
+ const sp=(x,k,c)=>({x,v:0,t:x,k,c}),f=sp(0,220,18),st=cards.map(()=>({l:sp(0,420,20),s:sp(1,420,22)}));
+ const step=(s,dt)=>{s.v+=(-s.k*(s.x-s.t)-s.c*s.v)*dt;s.x+=s.v*dt},calm=s=>Math.abs(s.x-s.t)<.001&&Math.abs(s.v)<.01;
+ let on=false,hot=-1,raf=0,lt=0,cw=0;
+ function draw(){if(!on)return;cards.forEach((c,i)=>{const d=i-(n-1)/2,k=st[i],s0=cw*.04,x=d*(s0+f.x*(cw+GAP-s0)),r=d*(1.5+f.x*rs),y=Math.abs(d)*f.x*cw*.03+k.l.x;
+  c.style.transform=`translate(${x.toFixed(2)}px,${y.toFixed(2)}px) rotate(${r.toFixed(3)}deg) scale(${k.s.x.toFixed(4)})`;c.style.zIndex=i===hot?20:Math.round((n-Math.abs(d))*2)})}
+ function layout(){const want=matchMedia('(min-width:900px)').matches&&n>=2&&n<=5&&!still;
+  if(want!==on){on=want;g.classList.toggle('fan',on);if(!on){cards.forEach(c=>{c.style.transform='';c.style.zIndex=''});g.style.removeProperty('--cw');g.style.removeProperty('--fh')}}
+  if(!on)return;const rmax=(1.5+rs)*(n-1)/2*Math.PI/180;cw=(g.clientWidth-GAP*(n-1))/(n+2.5*Math.sin(rmax)+.08);
+  g.style.setProperty('--cw',cw+'px');g.style.setProperty('--fh',(cw*1.25+80)+'px');draw()}
+ const tick=now=>{raf=0;const dt=lt?Math.min(.033,(now-lt)/1000):.016;lt=now;for(let q=0;q<4;q++){step(f,dt/4);st.forEach(k=>{step(k.l,dt/4);step(k.s,dt/4)})}
+  draw();if(!calm(f)||st.some(k=>!calm(k.l)||!calm(k.s)))raf=requestAnimationFrame(tick);else lt=0};
+ const go=()=>{if(on&&!raf)raf=requestAnimationFrame(tick)},open=()=>{f.t=1;go()},setHot=i=>{hot=i;st.forEach((k,j)=>{k.l.t=j===i?-18:0;k.s.t=j===i?1.03:1});go()};
+ cards.forEach((c,i)=>{c.addEventListener('pointerenter',()=>setHot(i),o);c.addEventListener('focusin',()=>{open();setHot(i)},o);c.addEventListener('focusout',()=>setHot(-1),o)});
+ g.addEventListener('pointerenter',open,o);g.addEventListener('pointerleave',()=>setHot(-1),o);addEventListener('resize',layout,o);layout();
+ if('IntersectionObserver'in window){const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){open();io.disconnect()}},{threshold:.3});io.observe(g);ac.signal.addEventListener('abort',()=>io.disconnect())}else open()}
 function czInit(){if(window.__pxAC)window.__pxAC.abort();const root=document.querySelector('.px');if(!root)return;const ac=new AbortController(),sig={signal:ac.signal},sigP={signal:ac.signal,passive:true};window.__pxAC=ac;const tr=root.querySelector('.px-track'),cards=[...tr.querySelectorAll('.pxc')],bar=root.querySelector('.px-bar span');
  const still=matchMedia('(prefers-reduced-motion:reduce)').matches,cur=cards.map(()=>({x:0,y:0,mx:0,my:0}));let lt=0,raf=0,drag=null,moved=false;
  /* eased parallax: each photo drifts toward its target so motion trails the scroll smoothly */
@@ -910,7 +933,7 @@ function pCo(id){const c=co(id);if(!c)return nav('investments')+`<main id="main"
   <div class="card" style="margin-top:16px"><h3 style="margin-bottom:6px">Are you an investor?</h3><p class="muted" style="margin:0 0 14px;font-size:14.5px">Share values are private. Sign in to see what your Sutra Capital shares are worth today.</p><a class="btn" style="width:100%" href="#/login">${ic('lock',15)} Investor login</a></div></aside></div>
  ${others.length?`<section class="sec" style="padding-bottom:40px"><div class="row between" style="margin-bottom:20px"><h2 class="disp" style="margin:0">More investments</h2><a class="btn ghost" href="#/home/investments">View all ${ic('arrow',16)}</a></div><div class="pxgrid">${others.map((x,j)=>pxCard(x,j,true)).join('')}</div></section>`:''}
  </div></main>`+footer()}
-function secInv(){return `<section class="sec" id="investments" aria-labelledby="inv-h"><div class="eyebrow">Investments</div><h2 class="disp" id="inv-h">Companies we back</h2><p class="muted" style="max-width:600px;font-size:17px;margin:0 0 28px">Each company below plays a role in Nepal's economy. Here is what they do and how they contribute.</p>${siteCos().length?`<div class="pxgrid">${siteCos().map((c,i)=>pxCard(c,i,true)).join('')}</div><p class="faint" style="margin:16px 0 0;font-size:12px">Sample photos from Unsplash until each company's own photo is added.</p>`:'<div class="empty">No companies yet.</div>'}</section>`}
+function secInv(){return `<section class="sec" id="investments" aria-labelledby="inv-h"><div class="eyebrow">Investments</div><h2 class="disp" id="inv-h">Companies we back</h2><p class="muted" style="max-width:600px;font-size:17px;margin:0 0 28px">Each company below plays a role in Nepal's economy. Here is what they do and how they contribute.</p>${siteCos().length?`<div class="pxgrid pxfan">${siteCos().map((c,i)=>pxCard(c,i,true)).join('')}</div><p class="faint" style="margin:16px 0 0;font-size:12px">Sample photos from Unsplash until each company's own photo is added.</p>`:'<div class="empty">No companies yet.</div>'}</section>`}
 let insF='all';
 let insQ='';
 const isStaff=()=>session&&session.role&&session.role!=='investor';
@@ -1219,7 +1242,7 @@ function render(){
  else if(r==='admin-login')h=aLogin();
  else if(r==='login'){if(session&&session.role==='investor')return location.hash='#/portal';h=pLogin()}
  else if(r==='investments'&&p[1])h=pCo(p[1]);else{h=pHome();home=true}
- $('#app').innerHTML=h;applyTheme(r);if($('#invtbody')&&$('#icnt'))syncInv();const rk=home?'home':p.join('/'),same=rk===lastRK;lastRK=rk;if(same)scrollTo({top:y,behavior:'instant'});else if(home&&p[1]&&document.getElementById(p[1]))goSec(p[1]);else scrollTo({top:0,behavior:'instant'});navGlass();fx();motionInit(same,r);czInit();gridInit();spotInit();pillarInit();spyInit();document.title=({portal:'My portal · ',admin:'Admin · ',login:'Investor login · ',investments:'Investments · ',insights:'Insights · '}[r]||'')+'Sutra Capitals';
+ $('#app').innerHTML=h;applyTheme(r);if($('#invtbody')&&$('#icnt'))syncInv();const rk=home?'home':p.join('/'),same=rk===lastRK;lastRK=rk;if(same)scrollTo({top:y,behavior:'instant'});else if(home&&p[1]&&document.getElementById(p[1]))goSec(p[1]);else scrollTo({top:0,behavior:'instant'});navGlass();fx();motionInit(same,r);czInit();gridInit();fanInit();spotInit();pillarInit();spyInit();document.title=({portal:'My portal · ',admin:'Admin · ',login:'Investor login · ',investments:'Investments · ',insights:'Insights · '}[r]||'')+'Sutra Capitals';
 }
 addEventListener('hashchange',()=>{closeVid(true);const p=(location.hash.slice(1)||'/home').split('/').filter(Boolean),r=p[0];
  const toHome=r==='home'||(r==='investments'&&!p[1])||r==='insights';
