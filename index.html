@@ -726,10 +726,9 @@ svg.spark{overflow:visible}
 .rfm{padding:24px 0 96px;text-align:center;scroll-margin-top:60px}
 .rfm h2,.rfs h2{font-size:clamp(32px,4.4vw,56px);line-height:1.06;letter-spacing:-.03em}
 .rfm .muted{margin:14px auto 40px;max-width:480px}
-.rfm .mq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.rfm .trk{display:flex;width:max-content;animation:rfm 55s linear infinite}
-.rfm .mq:hover .trk{animation-play-state:paused}
-@keyframes rfm{to{transform:translateX(-50%)}}
+.rfm .mq{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.rfm .mq::-webkit-scrollbar{display:none}.rfm .mq.drag{cursor:grabbing}
+.rfm .trk{display:flex;width:max-content;padding:10px 0 34px}.rfm .t,.rfm .t img{-webkit-user-drag:none;user-drag:none}
 .rfm .t{position:relative;flex:none;display:block;width:188px;aspect-ratio:3/4;margin-right:18px;padding:6px;border-radius:28px;background:var(--tint);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .rfm .t:nth-child(even){translate:0 18px}
 .rfm .t:hover{transform:translateY(-4px)}
@@ -783,7 +782,7 @@ svg.spark{overflow:visible}
  .pcx .im,.pcx.on .im{position:relative;inset:auto;width:auto;aspect-ratio:4/3;height:auto;margin:10px 6px 6px}
 }
 @media(max-width:620px){.rfchips{gap:8px;margin-top:28px}.rfchip{padding-right:14px;gap:8px}.rfchip small{font-size:11px}}
-@media(prefers-reduced-motion:reduce){.rfc .c,.rfm .trk{animation:none}.rfm .mq{overflow-x:auto}}
+@media(prefers-reduced-motion:reduce){.rfc .c{animation:none}}
 </style>
 </head>
 <body>
@@ -945,7 +944,7 @@ function rfCluster(){
  `<small>Since you joined</small><b class="big g">+12.4%</b>${line([.1,.2,.18,.34,.5,.48,.7,.9],120,44,'#1f9d62',0)}`,
  `<small>Updated</small><b class="mid">Every value is dated</b><svg viewBox="0 0 24 24" class="ck" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#e3edff"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#3a63d8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`];
  return `<div class="rfc" aria-hidden="true"><div class="g">${C.map((h,i)=>`<span class="c fc" style="--i:${i}">${h}</span>`).join('')}</div></div>`}
-function rfMarquee(){const cos=siteCos();if(!cos.length)return '';let L=[];while(L.length<8)L=L.concat(cos);const tile=(c,i,hide)=>`<a class="t" style="--tint:var(--rt${i%6})" href="#/investments/${esc(c.id)}" ${hide?'aria-hidden="true" tabindex="-1"':''}><img src="${i<cos.length?(c.img||stockImg(c,360,480)):rfImg(Object.values(STOCK).flat()[(i*3+1)%Object.values(STOCK).flat().length],360,480)}" alt="" loading="lazy" onerror="this.remove()"><span class="lb"><b>${esc(c.name)}</b><small>${esc(c.sector||'General')}</small></span></a>`;return `<section class="rfm" id="investments" aria-labelledby="rfm-h"><div class="wrap rf-rv"><h2 class="disp" id="rfm-h">Real Nepali businesses<br>behind <em>every share</em></h2><p class="muted">${cos.length} ${cos.length===1?'company':'companies'} in the portfolio today. Open one to see what it does.</p></div><div class="mq"><div class="trk">${L.map((c,i)=>tile(c,i,false)).join('')}${L.map((c,i)=>tile(c,i,true)).join('')}</div></div></section>`}
+function rfMarquee(){const cos=siteCos();if(!cos.length)return '';let L=[];while(L.length<12)L=L.concat(cos);const tile=(c,i,hide)=>`<a class="t" style="--tint:var(--rt${i%6})" href="#/investments/${esc(c.id)}" ${hide?'aria-hidden="true" tabindex="-1"':''}><img src="${i<cos.length?(c.img||stockImg(c,360,480)):rfImg(Object.values(STOCK).flat()[(i*3+1)%Object.values(STOCK).flat().length],360,480)}" alt="" loading="lazy" onerror="this.remove()"><span class="lb"><b>${esc(c.name)}</b><small>${esc(c.sector||'General')}</small></span></a>`;return `<section class="rfm" id="investments" aria-labelledby="rfm-h"><div class="wrap rf-rv"><h2 class="disp" id="rfm-h">Real Nepali businesses<br>behind <em>every share</em></h2><p class="muted">${cos.length} ${cos.length===1?'company':'companies'} in the portfolio today. Open one to see what it does.</p></div><div class="mq"><div class="trk">${L.map((c,i)=>tile(c,i,false)).join('')}${L.map((c,i)=>tile(c,i,true)).join('')}</div></div></section>`}
 function pHome(){const n=siteCos().length;return `<div class="rf">`+nav('home')+`<main id="main"><div class="wrap"><section class="hero"><div><div class="eyebrow">Our investment philosophy</div><h1 class="disp">${heroHead()}</h1><p class="lead">${esc(S.site.philosophy)}</p><div class="row"><a class="btn brass" href="#/home/investments">Our investments ${ic('arrow',16)}</a><a class="btn ghost" href="#/login">Investor login</a></div><div class="rfchips"><div class="rfchip"><span class="ic" style="--c:#e8eefc;--f:#3a63d8">${ic('globe',18)}</span><div><b class="tnum">${n}</b><small>Companies backed</small></div></div><div class="rfchip"><span class="ic" style="--c:#fdf2bd;--f:#8a6d00">${ic('clock',18)}</span><div><b>Dated</b><small>Every share value</small></div></div></div></div>${rfCluster()}</section>
 <section class="rf3" aria-label="Why investors trust Sutra Capital">${[['shield','#e3edff','#2f5bd0','Private, secure login','Each investor sees only their own shares, signed in with a one-time code.'],['clock','#efe6ff','#7a3fd0','Dated share values','Every valuation shows the date and time it was last updated.'],['globe','#dcf6f1','#139a85','Backed by Nepali businesses','Real companies, real jobs and real local impact.']].map(([i,bg,fg,t,d])=>`<div class="rf-rv"><span class="ic" style="--c:${bg};--f:${fg}">${ic(i,28)}</span><b>${t}</b><p>${d}</p></div>`).join('')}</section></div>
 <div class="wrap"><section class="rfr" aria-labelledby="rfr-h" aria-roledescription="carousel" aria-label="Our principles"><div class="gp"><div class="eyebrow rf-rv">How we invest</div><h2 class="disp rf-rv" id="rfr-h">Three principles behind every decision</h2><div class="stage" id="rfcar">${[['01','Patience','Years, not weeks','We think in years, not weeks. Value is built slowly and kept carefully.',['Long-term view','Built slowly'],'1579621970563-ebec7560ff3e'],['02','Discipline','Only what we understand','We invest only where we understand the business and can explain the risk.',['Clear risk','Plain reasoning'],'1528819622765-d6bcf132f793'],['03','Transparency','Every value, dated','Investors always know what they hold, what it is worth, and when it was last valued.',['What you hold','When it was valued'],'1768839724256-28cd4a373209']].map(([nn,t,h,d,tags,img],i)=>`<article class="pcx" data-i="${i}" aria-label="${nn}: ${t}"><div class="tx"><small>${nn} · ${t}</small><h3>${h}</h3><p>${d}</p><div class="tg">${tags.map(x=>`<span>${x}</span>`).join('')}</div></div><div class="im"><img src="${rfImg(img,720,640)}" alt="" loading="lazy" onerror="this.remove()"></div></article>`).join('')}</div><div class="dots" role="tablist" aria-label="Choose a principle">${['Patience','Discipline','Transparency'].map((t,i)=>`<button type="button" role="tab" data-i="${i}" aria-label="${t}"></button>`).join('')}</div></div></section></div>
@@ -1375,7 +1374,26 @@ function rfCar(){if(window.__rfT){clearInterval(window.__rfT);window.__rfT=0}
  let x0=null;st.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});st.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40)go(cur+(dx<0?1:-1))},{passive:true});
  st.parentElement.addEventListener('pointerenter',()=>hov=true);st.parentElement.addEventListener('pointerleave',()=>hov=false);st.parentElement.addEventListener('focusin',()=>hov=true);st.parentElement.addEventListener('focusout',()=>hov=false);
  go(0);if(!still)window.__rfT=setInterval(()=>{if(!document.body.contains(st)){clearInterval(window.__rfT);return}if(!hov&&!document.hidden)go(cur+1)},6000)}
-function fx(){rfCar();if(matchMedia('(prefers-reduced-motion:reduce)').matches){document.querySelectorAll('.art .dot').forEach(d=>d.remove());return}
+
+function rfMq(){if(window.__rfM){cancelAnimationFrame(window.__rfM);window.__rfM=0}if(window.__rfMac)window.__rfMac.abort();const ac=window.__rfMac=new AbortController();
+ const mq=document.querySelector('#app .rfm .mq');if(!mq)return;const trk=mq.firstElementChild,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ let pos=0,last=0,user=0,hover=false,drag=null,moved=false;const half=()=>trk.scrollWidth/2;
+ const norm=()=>{const h=half();if(h<=0)return;if(mq.scrollLeft>=h)mq.scrollLeft-=h;else if(mq.scrollLeft<=0)mq.scrollLeft+=h};
+ const touch=()=>{user=performance.now()};
+ ['touchstart','touchmove','wheel','keydown'].forEach(e=>mq.addEventListener(e,touch,{passive:true}));
+ mq.addEventListener('scroll',norm,{passive:true});
+ mq.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=true});mq.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hover=false;touch()}});
+ mq.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;drag={x:e.clientX,l:mq.scrollLeft};moved=false;mq.classList.add('drag');touch()});
+ addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>4)moved=true;mq.scrollLeft=drag.l-dx;touch()},{signal:ac.signal});
+ addEventListener('pointerup',()=>{if(drag){drag=null;mq.classList.remove('drag');touch()}},{signal:ac.signal});
+ mq.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
+ mq.scrollLeft=1;pos=mq.scrollLeft;
+ if(still)return;
+ const step=t=>{if(!document.body.contains(mq))return;const dt=Math.min(64,t-(last||t));last=t;
+  if(drag||hover||document.hidden||t-user<2500){pos=mq.scrollLeft}else{pos+=dt*0.04;mq.scrollLeft=pos;const h=half();if(h>0&&pos>=h)pos-=h}
+  window.__rfM=requestAnimationFrame(step)};
+ window.__rfM=requestAnimationFrame(step)}
+function fx(){rfCar();rfMq();if(matchMedia('(prefers-reduced-motion:reduce)').matches){document.querySelectorAll('.art .dot').forEach(d=>d.remove());return}
  const art=document.querySelector('.hero .art');if(art&&matchMedia('(hover:hover) and (pointer:fine)').matches){art.addEventListener('pointermove',e=>{const b=art.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;art.style.setProperty('--ry',(x*9).toFixed(2)+'deg');art.style.setProperty('--rx',(-y*7).toFixed(2)+'deg');art.style.setProperty('--mx',x.toFixed(3));art.style.setProperty('--my',y.toFixed(3))});art.addEventListener('pointerleave',()=>['--rx','--ry','--mx','--my'].forEach(k=>art.style.removeProperty(k)))}
  document.querySelectorAll('[data-count]').forEach(el=>{const to=+el.dataset.count,t0=performance.now(),d=1400;const f=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent='Rs '+fmt(Math.round(to*e));if(k<1)requestAnimationFrame(f)};el.textContent='Rs 0';setTimeout(()=>requestAnimationFrame(f),700)});
  if(!('IntersectionObserver' in window))return;
