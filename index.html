@@ -955,6 +955,15 @@ footer.site .ff-links a{font-weight:400;font-size:14.5px;letter-spacing:.005em}
 
 /* The pinned curve layer must not hang over the sections after the gallery */
 .ag{clip-path:inset(-80px 0)}
+
+/* Company page: top photo in the home gallery style (angled, curved edges, scroll parallax) */
+.ag-one{margin-top:18px;margin-bottom:8px}
+.ag-one .ag-lens{position:absolute;inset:0;height:auto;margin:0}
+.ag-one .ag-r{height:clamp(340px,44vw,640px)}
+@media(max-width:720px){.ag-one .ag-r{height:min(80vw,56vh)}}
+
+/* Company page: its details sink behind the footer, like Insights on the home page */
+main .codet{transform-origin:50% 0;will-change:transform,opacity}
 </style>
 </head>
 <body>
@@ -1236,15 +1245,13 @@ function pCo(id){const c=co(id);if(!c)return nav('investments')+`<main id="main"
  const fact=(icn,k,v)=>v?`<div class="fact"><span class="fi">${ic(icn,18)}</span><div><small>${k}</small><b>${v}</b></div></div>`:'';
  return nav('investments')+`<main id="main"><div class="wrap" style="padding-top:28px">
  <nav class="crumb" aria-label="Breadcrumb"><a href="#/home/investments">${ic('arrow',14)} All investments</a></nav>
- <section class="coh"><div class="pxm"><div class="pxph" style="--t:${i%4}" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#knot" style="--k2:#fff"/></svg><span>${esc(c.name[0])}</span></div><img src="${c.img||stockImg(c,1800,720)}" alt="" onerror="this.remove()"></div></section>
+ <section class="ag ag-one" aria-hidden="true"><div class="ag-lens"><svg class="l" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0H2Q100 50 2 100H0Z"/></svg><svg class="r" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M100 0H98Q0 50 98 100H100Z"/></svg></div><div class="ag-r"><span class="ag-c"><img class="ag-im" ${agPic(c)} alt="" draggable="false" onerror="this.remove()"></span></div></section>
  <header class="cohead"><div class="avatar" style="width:56px;height:56px;font-size:22px">${esc(c.name[0])}</div><div><h1 class="disp">${cname(c)}</h1><div class="row" style="gap:10px;flex-wrap:wrap"><span class="pill brass">${esc(c.sector||'General')}</span>${c.location?`<span class="faint row" style="gap:6px;font-size:14px">${ic('pin',15)} ${esc(c.location)}</span>`:''}</div></div></header>
  <div class="codet"><div>
   <section class="cosec"><h2>About the company</h2><p>${esc(c.about||c.desc||'Details will be added soon.')}</p></section>
   <section class="cosec"><h2>Contribution to Nepal</h2><div class="contrib" style="font-size:16px">${esc(c.desc||'')}</div></section>
   ${hl.length?`<section class="cosec"><h2>Highlights</h2><ul class="hl">${hl.map(h=>`<li>${ic('check',16)}<span>${esc(h)}</span></li>`).join('')}</ul></section>`:''}
- </div><aside><div class="card facts"><h3>Key facts</h3>${fact('tag','Sector',esc(c.sector||'General'))}${fact('pin','Location',esc(c.location||''))}${fact('cal','Founded',esc(c.founded||''))}${fact('clock','With Sutra since',esc(c.since||''))}${fact('users','Employees',esc(c.employees||''))}${web?fact('globe','Website',`<a href="${esc(web)}" target="_blank" rel="noopener noreferrer">${esc(web.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))} ${ic('ext',13)}</a>`):''}</div>
-  <div class="card" style="margin-top:16px"><h3 style="margin-bottom:6px">Are you an investor?</h3><p class="muted" style="margin:0 0 14px;font-size:14.5px">Share values are private. Sign in to see what your Sutra Capital shares are worth today.</p><a class="btn" style="width:100%" href="#/login">${ic('lock',15)} Investor login</a></div></aside></div>
- ${others.length?`<section class="sec" style="padding-bottom:40px"><div class="row between" style="margin-bottom:20px"><h2 class="disp" style="margin:0">More investments</h2><a class="btn ghost" href="#/home/investments">View all ${ic('arrow',16)}</a></div><div class="pxgrid pxfan">${others.map((x,j)=>pxCard(x,j,true)).join('')}</div></section>`:''}
+ </div><aside><div class="card facts"><h3>Key facts</h3>${fact('tag','Sector',esc(c.sector||'General'))}${fact('pin','Location',esc(c.location||''))}${fact('cal','Founded',esc(c.founded||''))}${fact('clock','With Sutra since',esc(c.since||''))}${fact('users','Employees',esc(c.employees||''))}${web?fact('globe','Website',`<a href="${esc(web)}" target="_blank" rel="noopener noreferrer">${esc(web.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))} ${ic('ext',13)}</a>`):''}</div></aside></div>
  </div></main>`+footer()}
 /* gallery photos (Unsplash, free licence): picked per sector, served sharp at every width */
 const AGPIC={energy:'1760227013243-ae28a327d29e',agri:'1754976645463-df5faa0a385a',fin:'1599050751795-6cdaafbc2319'};
@@ -1645,7 +1652,7 @@ function pxInit(){if(window.__lyAC)window.__lyAC.abort();const ac=new AbortContr
  document.querySelectorAll('.ly-front').forEach(e=>e.classList.remove('ly-front'));
  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
  const pairs=[[[...document.querySelectorAll('main .hero, main .trust')],document.querySelector('main .mcs')],
-  [[document.querySelector('main #insights')].filter(Boolean),document.querySelector('footer.site.ffoot')]].filter(([b,f])=>b.length&&f);
+  [[document.querySelector('main #insights')||document.querySelector('main .codet')].filter(Boolean),document.querySelector('footer.site.ffoot')]].filter(([b,f])=>b.length&&f);
  if(!pairs.length)return;pairs.forEach(([,f])=>f.classList.add('ly-front'));let raf=0;
  const tick=()=>{raf=0;const vh=innerHeight,small=innerWidth<720,k=small?.42:.55;
   for(const [backs,front] of pairs){const ft=front.getBoundingClientRect().top;
