@@ -626,8 +626,7 @@ a.qa{text-decoration:none}
 .mwi{display:inline-block;transform:translateY(115%) rotate(6deg);transform-origin:0 100%;opacity:0;filter:blur(6px);transition:transform 1s var(--spring),opacity .5s var(--expo),filter .8s var(--expo);transition-delay:calc(var(--i)*70ms + 120ms)}
 .mw-go .mwi{transform:none;opacity:1;filter:none}
 /* cards and tiles: pointer spotlight, lift, press */
-.mo-fx.mo-fx{background-image:radial-gradient(var(--sp) circle at var(--mx,50%) var(--my,50%),rgba(245,199,18,.13),rgba(0,38,121,.045) 46%,transparent 72%);transition:--sp .8s var(--expo),box-shadow .5s var(--expo),scale .6s var(--spring)}
-.kpi.total.mo-fx{background-image:radial-gradient(var(--sp) circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.17),rgba(245,199,18,.09) 46%,transparent 72%)}
+.mo-fx.mo-fx{transition:box-shadow .5s var(--expo),scale .6s var(--spring)}
 .mo-fx.hot{--sp:420px}
 .adm .mo-fx.hot,body.secure .mo-fx.hot{box-shadow:0 22px 44px -24px rgba(0,38,121,.32),0 2px 8px rgba(0,38,121,.06)}
 .mo-fx:active{scale:.985;transition-duration:.8s,.5s,.12s}
@@ -1942,9 +1941,16 @@ function motionInit(same,area){
 /* pointer: spotlight and tilt on cards, ripple on press (one set of listeners for the whole session) */
 if(!window.__moG){window.__moG=1;let cur=null;
  const cool=el=>{el.classList.remove('hot');el.style.removeProperty('--rx');el.style.removeProperty('--ry')};
+ let px=0,py=0,raf=0;
+ const pick=t=>t&&t.closest&&(document.body.classList.contains('secure')||document.querySelector('.adm'))?t.closest('.mo-fx'):null;
+ const swap=el=>{if(el!==cur){if(cur)cool(cur);cur=el;if(el)el.classList.add('hot')}};
+ /* the card can move out from under a resting pointer (scroll, re-render): no pointer event fires, so re-test what is under it */
+ const recheck=()=>{raf=0;if(!cur)return;swap(cur.isConnected?pick(document.elementFromPoint(px,py)):null)};
+ addEventListener('scroll',()=>{if(cur&&!raf)raf=requestAnimationFrame(recheck)},{passive:true,capture:true});
+ addEventListener('blur',()=>swap(null));
+ addEventListener('hashchange',()=>swap(null));
  document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||moReduced()||!e.target.closest)return;
-  const el=document.body.classList.contains('secure')||document.querySelector('.adm')?e.target.closest('.mo-fx'):null;
-  if(el!==cur){if(cur)cool(cur);cur=el;if(el)el.classList.add('hot')}
+  px=e.clientX;py=e.clientY;const el=pick(e.target);swap(el);
   if(!el)return;const b=el.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
   el.style.setProperty('--mx',x+'px');el.style.setProperty('--my',y+'px');
   if(el.classList.contains('mo-tilt')){el.style.setProperty('--ry',((x/b.width-.5)*7).toFixed(2)+'deg');el.style.setProperty('--rx',((.5-y/b.height)*7).toFixed(2)+'deg')}},{passive:true});
