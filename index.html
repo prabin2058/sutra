@@ -397,6 +397,92 @@ body.secure{--surface:#fff;background:#eef1f7}
 @media(max-width:760px){.mod:has(.panel.wide){padding:10px}.tplm-b{grid-template-columns:minmax(0,1fr);overflow:auto}.tplm-l{border-right:0;border-bottom:1px solid var(--line);overflow:visible}.tplm-list{flex-direction:row;overflow-x:auto;padding-bottom:4px}.tplm-i{flex:0 0 190px}.tplm-f{overflow:visible;padding:18px 18px 0}.tplm-a{margin:16px -18px 0;padding:12px 18px 16px}.tplm-a .sp{display:none}.tplm-a>.btn{flex:1 1 auto}.tplm-h{padding:16px 18px}}
 @media(prefers-reduced-motion:reduce){.tplm-i{transition:none}}
 
+/* ============ ADMIN DASHBOARD: colour cards, tabbed panels, area chart (db-*) ============ */
+.db{display:flex;flex-direction:column;gap:24px}
+.db-heros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.db-hero.card{position:relative;display:flex;flex-direction:column;gap:6px;min-height:176px;padding:24px;border-radius:24px;overflow:hidden}
+.db-hero-top{display:flex;align-items:center;gap:14px;min-width:0}
+.db-chip{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;background:#fff;color:var(--brand)}
+.db-num{font:700 clamp(24px,2.3vw,32px)/1.1 var(--f-disp);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:0}
+.db-lbl{margin:10px 0 0;font-size:14.5px;font-weight:600;line-height:1.35;max-width:24ch}
+.db-sub{margin:auto 0 0;padding-top:12px;font-size:13px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.db-sub .delta{font-size:13px}
+.db-navy.card{background:var(--brand);color:#fff}
+.db-navy .db-lbl{color:#fff}.db-navy .db-sub{color:#b9c6e0}
+.db-navy .delta.up{color:#8ee0b3}.db-navy .delta.dn{color:#ffb3a7}.db-navy .delta.fl{color:#b9c6e0}
+.db-navy:after{content:"";position:absolute;right:-46px;bottom:-56px;width:190px;height:190px;background:var(--knot) center/contain no-repeat;opacity:.09;pointer-events:none}
+.db-blue.card{background:#e3eaff;color:var(--ink)}
+.db-blue .db-chip{color:var(--brand)}.db-blue .db-lbl{color:var(--ink)}.db-blue .db-sub{color:var(--ink2)}
+.db-gold.card{background:#f7d66a;color:#2a2000}
+.db-gold .db-chip{color:#7a5a00}.db-gold .db-lbl{color:#2a2000}.db-gold .db-sub{color:#4a3a06}
+.db-gold .db-sub b{font-weight:700;color:#2a2000}
+.db-mini{position:absolute;right:16px;bottom:16px;width:48%;max-width:200px}
+.db-blue .db-lbl,.db-blue .db-sub{max-width:50%}
+.db-tip.r{transform:translate(calc(-100% + 16px),calc(-100% - 12px))}.db-tip.r:after{left:auto;right:11px;transform:rotate(45deg)}
+.db-tip.l{transform:translate(-16px,calc(-100% - 12px))}.db-tip.l:after{left:11px;transform:rotate(45deg)}
+.db-panels{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+.db-p.card{padding:0;border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.db-ph{display:flex;align-items:center;gap:14px;padding:22px 24px 0}
+.db-ph .ntic{width:44px;height:44px}
+.db-ph b{font:700 26px/1 var(--f-disp);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.db-ph span{font-size:14.5px;font-weight:600;color:var(--ink2)}
+.db-ph .lnk{margin-left:auto;white-space:nowrap}
+.db-pbar{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:16px 24px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.db-tabs{display:flex;gap:4px;margin-bottom:-1px}
+.db-tabs button{border:0;background:none;padding:10px 14px 12px;font:600 14px var(--f-ui);color:var(--ink3);cursor:pointer;border-bottom:2px solid transparent;transition:color .15s ease-out,border-color .15s ease-out}
+.db-tabs button:hover{color:var(--ink)}
+.db-tabs button[aria-selected=true]{color:var(--ink);border-color:var(--brand)}
+.db-tabs button:focus-visible{outline-offset:-3px}
+.db-sel{appearance:none;-webkit-appearance:none;border:1px solid var(--line2);border-radius:999px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23666d82' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;padding:6px 32px 6px 14px;font:600 13px var(--f-ui);color:var(--ink);cursor:pointer;margin-bottom:10px;min-height:34px}
+.db-sel:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.db-pb{padding:18px 24px 22px;min-height:248px}
+.db-people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px}
+.db-per{display:flex;align-items:center;gap:12px;padding:8px 10px;margin:0 -10px;border-radius:14px;color:inherit;transition:background-color .12s ease-out;min-width:0}
+.db-per:hover{background:var(--sunk)}
+.db-per .avatar{border-radius:50%;flex:none}
+.db-per span{min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.db-per b{font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.db-per small{font-size:12.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.db-more{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--ink3)}
+.db-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;min-height:200px;color:var(--ink3);font-size:14px}
+.db-empty .ntic{width:44px;height:44px}
+.db-comp .donut-wrap{margin-top:0}
+.db-chart{position:relative;outline:none;border-radius:12px;touch-action:pan-y}
+.db-chart svg{display:block;width:100%;height:auto;overflow:visible}
+.db-chart:focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,var(--brass) 70%,transparent)}
+.db-line{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.db-dot{stroke-width:2;vector-effect:non-scaling-stroke}
+.db-guide{stroke-width:1;stroke-dasharray:3 4;vector-effect:non-scaling-stroke;opacity:0;transition:opacity .15s ease-out}
+.db-chart.act .db-guide{opacity:1}
+.db-grid{stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke}
+.db-ax{font:500 11px var(--f-ui);fill:var(--ink3);font-variant-numeric:tabular-nums}
+.db-tip{position:absolute;z-index:2;transform:translate(-50%,calc(-100% - 12px));background:var(--ink);color:#fff;padding:7px 10px;border-radius:10px;font-size:12px;line-height:1.3;white-space:nowrap;pointer-events:none;box-shadow:0 8px 20px -10px rgba(15,27,45,.5);transition:left .18s cubic-bezier(.16,1,.3,1),top .18s cubic-bezier(.16,1,.3,1)}
+.db-tip b{display:block;font-size:13px;font-variant-numeric:tabular-nums}
+.db-tip span{color:#c9d1e3}
+.db-tip:after{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:10px;background:inherit;transform:translateX(-50%) rotate(45deg);border-radius:2px}
+.db-mini .db-tip{background:#fff;color:var(--ink);box-shadow:0 8px 20px -10px rgba(0,38,121,.45)}
+.db-mini .db-tip span{color:var(--ink3)}
+.db-draw{stroke-dasharray:1;animation:dbdraw 1.4s cubic-bezier(.16,1,.3,1) .2s both}
+@keyframes dbdraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.db-fade{animation:dbfade .9s cubic-bezier(.16,1,.3,1) .5s both}
+@keyframes dbfade{from{opacity:0}}
+.db-note{font-size:12.5px;color:var(--ink3);margin:10px 0 0}
+.db-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+.db-l.card{border-radius:24px;padding:22px 24px}
+.db-lh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}.db-lh h3{margin:0;font-size:17px}
+.db-ev{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)}.db-ev:last-child{border-bottom:0}
+.db-ev i{width:8px;height:8px;border-radius:50%;background:var(--line2);flex:none;margin-top:7px}
+.db-ev:first-child i{background:var(--brass)}
+.db-ev div{min-width:0;flex:1}.db-ev b{display:block;font-weight:500;font-size:14.5px;line-height:1.4}
+.db-ev small{font-size:12.5px;color:var(--ink3)}
+.db-nt{display:block;padding:12px 0;border-bottom:1px solid var(--line);color:inherit}.db-nt:last-child{border-bottom:0}
+.db-nt-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.db-nt b{display:block;font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.db-nt:hover b{color:var(--brand)}
+@media(max-width:1180px){.db-heros{grid-template-columns:repeat(2,minmax(0,1fr))}.db-heros>:first-child{grid-column:1/-1}.db-panels,.db-row{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.db{gap:16px}.db-heros{grid-template-columns:minmax(0,1fr)}.db-hero.card{min-height:0;padding:20px}.db-mini{position:static;width:100%;max-width:none;margin:12px 0 0}.db-blue .db-lbl,.db-blue .db-sub{max-width:none}.db-people{grid-template-columns:minmax(0,1fr)}.db-ph{padding:18px 18px 0}.db-pbar{padding:12px 18px 0}.db-pb{padding:14px 18px 18px;min-height:0}.db-l.card{padding:18px}.db-ph b{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.db-draw,.db-fade{animation:none}.db-tip,.db-dot,.db-guide,.db-tabs button,.db-per{transition:none}}
+
 /* ============ SECURE PAGE ============ */
 #wm{position:fixed;inset:-30%;pointer-events:none;z-index:60;display:none;overflow:hidden;opacity:.07;font-weight:700;font-size:15px;color:var(--ink);transform:rotate(-24deg);line-height:76px;word-spacing:50px}
 body.secure #wm{display:block}
@@ -1721,6 +1807,7 @@ function pAdmin(sec,sub){sec=sec||'dash';const sup=session.role==='Super Admin';
   b=`<div class="grid g4 keep2"><div class="card kpi"><small>Total investors</small><b>${S.investors.length}</b></div><div class="card kpi"><small>Sutra Capital total shares</small><b>${fmt(sutraTS())}</b></div><div class="card kpi"><small>Shares held by investors</small><b>${fmt(sh)}</b></div><div class="card kpi"><small>Total worth</small><b>Rs ${fmt(aum)}</b></div></div>
   <div class="grid g2" style="margin-top:20px"><div class="card"><h3>Sutra Capital portfolio by company</h3><div class="donut-wrap">${donut(per.map(p=>({n:p.n,v:p.v})),150)}${legend(per.map(p=>({n:p.n,v:p.v})))}</div></div>
   <div class="card"><h3>${sec==='dash'?'Recent activity':'Share value trend (top 8 companies by value)'}</h3>${sec==='dash'?(S.log.slice(0,5).map(l=>`<div class="row between" style="padding:9px 0;border-bottom:1px solid var(--line)"><span>${esc(l.what)}</span><span class="faint">${esc(l.who)}</span></div>`).join('')||'<div class="empty">No activity yet</div>'):perAll.slice(0,8).map(c=>`<div class="row between" style="padding:9px 0;border-bottom:1px solid var(--line)"><span>${esc(c.n)}</span><span class="row" style="gap:12px">${spark(S.hist[c.id]||[])}<b class="tnum">${fmt2(price(c.id))}</b></span></div>`).join('')}</div></div>`;
+  if(sec==='dash')b=dbHtml(per,aum,sh);
   if(sec==='reports')act=`<button class="btn ghost" data-act="exportcsv">${ic('upload',16)} Download investors CSV</button>`}
  if(sec==='investors'){
   b=`<div class="toolbar"><div class="search">${ic('search',16)}<input class="inp" id="iq" placeholder="Search name or phone" value="${esc(iq)}" aria-label="Search investors"></div><select class="inp" id="ifl" style="max-width:170px" aria-label="Filter by status">${[['all','All status'],['active','Active'],['pending','Awaiting first login'],['inactive','Inactive']].map(([k,t])=>`<option value="${k}" ${ifl===k?'selected':''}>${t}</option>`).join('')}</select><div class="fchips" role="group" aria-label="Filter by status">${[['all','All'],['active','Active'],['pending','Awaiting'],['inactive','Inactive']].map(([k,t])=>`<button type="button" class="fchip ${ifl===k?'on':''}" aria-pressed="${ifl===k}" data-act="ichip" data-v="${k}">${t}</button>`).join('')}</div><button class="btn brass fab tbadd" data-act="invform" data-id="" aria-label="Add investor">${ic('plus',16)}<span class="fl"> Add investor</span></button></div><div class="faint" id="icnt" style="margin:-4px 4px 4px"></div><div class="faint swipehint" style="display:none;margin:0 4px 8px;font-size:12.5px">Swipe sideways to see more →</div><div class="card invwrap scrollt" style="padding:8px 12px;overflow:auto"><table class="data invtbl"><thead><tr><th scope="col">Investor</th><th scope="col">Phone</th><th scope="col" class="r">Shares</th><th scope="col" class="r">Worth</th><th scope="col">Status</th><th scope="col"></th></tr></thead><tbody id="invtbody">${invRows()}</tbody></table></div><div id="invpg"></div>`}
@@ -1877,6 +1964,78 @@ document.addEventListener('input',e=>{const t=e.target;if(!t.closest||!t.closest
  if(t.id==='tb'){const i=smsInfo(ntP(t.value.trim(),{name:'Sita Sharma'}));$('#tbm').firstElementChild.innerHTML=`<b>${i.len}</b> characters · <b>${i.seg||1}</b> SMS`}
  const er=$('#e_'+t.id);if(er)er.textContent=''});
 document.addEventListener('focusin',e=>{const id=e.target.id;if(id==='nt'||id==='nb'||id==='ntx')NT.lf=id;if(id==='tt'||id==='tb')TE.lf=id});
+/* ================= admin dashboard (db-*) ================= */
+const DB={t:'recent',p:'90',pt:'value'};
+const dbDate=s=>{const m=/^(\d{1,2}) (\w{3}) (\d{4})/.exec(s||'');if(!m)return null;const mo='JanFebMarAprMayJunJulAugSepOctNovDec'.indexOf(m[2]);return mo<0?null:new Date(+m[3],mo/3,+m[1])};
+const dbAgo=k=>k===0?'Latest update':k===1?'1 update before':k+' updates before';
+/* smooth line through the points (Catmull-Rom as cubic Bezier) */
+function dbPath(P){let d=`M${P[0][0].toFixed(1)},${P[0][1].toFixed(1)}`;for(let i=0;i<P.length-1;i++){const p0=P[i-1]||P[i],p1=P[i],p2=P[i+1],p3=P[i+2]||p2,t=.17;
+ d+=` C${(p1[0]+(p2[0]-p0[0])*t).toFixed(1)},${(p1[1]+(p2[1]-p0[1])*t).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])*t).toFixed(1)},${(p2[1]-(p3[1]-p1[1])*t).toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`}return d}
+/* area chart; tips: one {v,s} per point. o: w,h,pad[t,r,b,l],axis,pin,col,fill,dot,label,cls */
+function dbChart(vals,tips,o){const n=vals.length;if(n<2)return `<p class="db-note">The chart appears after the second share value update.</p>`;
+ const [pt,pr,pb,pl]=o.pad,w=o.w,h=o.h,mn=Math.min(...vals),mx=Math.max(...vals),sp=(mx-mn)||Math.abs(mx)*.02||1,lo=mn-sp*.25,hi=mx+sp*.25;
+ const X=i=>pl+i/(n-1)*(w-pl-pr),Y=v=>pt+(1-(v-lo)/(hi-lo))*(h-pt-pb),P=vals.map((v,i)=>[X(i),Y(v)]),line=dbPath(P),gid='g'+uid();
+ const grid=o.axis?[0,1,2,3].map(k=>{const v=lo+(hi-lo)*k/3,y=Y(v);return `<line class="db-grid" x1="${pl}" x2="${w-pr}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}"/><text class="db-ax" x="${pl-10}" y="${(y+4).toFixed(1)}" text-anchor="end">${fmt(v)}</text>`}).join('')+`<text class="db-ax" x="${pl}" y="${h-6}">Earlier</text><text class="db-ax" x="${w-pr}" y="${h-6}" text-anchor="end">Latest</text>`:'';
+ const k=o.pin?n-1:-1,pos=P.map(([x,y])=>[+(x/w*100).toFixed(2),+(y/h*100).toFixed(2)]);
+ return `<div class="db-chart${o.cls?' '+o.cls:''}${o.pin?' act':''}" tabindex="0" role="img" aria-label="${esc(o.label)}" data-pos="${esc(JSON.stringify(pos))}" data-tips="${esc(JSON.stringify(tips))}" data-k="${k}" data-r="${o.dot||4}">
+ <svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${o.fill}" stop-opacity=".28"/><stop offset="1" stop-color="${o.fill}" stop-opacity="0"/></linearGradient></defs>${grid}
+ <path class="db-fade" d="${line} L${X(n-1).toFixed(1)},${h-pb} L${X(0).toFixed(1)},${h-pb} Z" fill="url(#${gid})"/>
+ <line class="db-guide" x1="${k<0?0:P[k][0].toFixed(1)}" x2="${k<0?0:P[k][0].toFixed(1)}" y1="${pt}" y2="${h-pb}" stroke="${o.col}"/>
+ <path class="db-line db-draw" d="${line}" stroke="${o.col}" pathLength="1"/>
+ ${P.map(([x,y],i)=>`<circle class="db-dot${i===k?' on':''}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i===k?6:(o.dot||4)}" fill="${o.dotFill||'#fff'}" stroke="${o.col}"/>`).join('')}</svg>
+ <div class="db-tip${k<0?'':pos[k][0]>75?' r':pos[k][0]<25?' l':''}"${k<0?' hidden':''} style="left:${k<0?0:pos[k][0]}%;top:${k<0?0:pos[k][1]}%">${k<0?'':`<b>${esc(tips[k].v)}</b><span>${esc(tips[k].s)}</span>`}</div></div>`}
+function dbPoint(ch,k){const pos=JSON.parse(ch.dataset.pos),tips=JSON.parse(ch.dataset.tips);k=Math.max(0,Math.min(pos.length-1,k));ch.dataset.k=k;
+ const t=ch.querySelector('.db-tip'),g=ch.querySelector('.db-guide'),dots=ch.querySelectorAll('.db-dot');
+ dots.forEach((d,i)=>{d.classList.toggle('on',i===k);d.setAttribute('r',i===k?6:ch.dataset.r)});t.classList.toggle('r',pos[k][0]>75);t.classList.toggle('l',pos[k][0]<25);g.setAttribute('x1',dots[k].getAttribute('cx'));g.setAttribute('x2',dots[k].getAttribute('cx'));
+ t.hidden=false;t.style.left=pos[k][0]+'%';t.style.top=pos[k][1]+'%';t.innerHTML=`<b>${esc(tips[k].v)}</b><span>${esc(tips[k].s)}</span>`;ch.classList.add('act')}
+function dbRest(ch){if(ch.classList.contains('db-pin')){dbPoint(ch,JSON.parse(ch.dataset.pos).length-1);return}ch.classList.remove('act');ch.querySelector('.db-tip').hidden=true;ch.querySelectorAll('.db-dot.on').forEach(d=>{d.classList.remove('on');d.setAttribute('r',ch.dataset.r)});ch.dataset.k=-1}
+document.addEventListener('pointermove',e=>{const ch=e.target.closest&&e.target.closest('.db-chart');if(!ch)return;const r=ch.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*100,pos=JSON.parse(ch.dataset.pos);let k=0;pos.forEach((p,i)=>{if(Math.abs(p[0]-x)<Math.abs(pos[k][0]-x))k=i});if(+ch.dataset.k!==k)dbPoint(ch,k)},{passive:true});
+document.addEventListener('pointerout',e=>{const ch=e.target.closest&&e.target.closest('.db-chart');if(ch&&!ch.contains(e.relatedTarget)&&document.activeElement!==ch)dbRest(ch)});
+document.addEventListener('keydown',e=>{const ch=e.target.closest&&e.target.closest('.db-chart');if(!ch)return;const n=JSON.parse(ch.dataset.pos).length,k=+ch.dataset.k;
+ const m={ArrowLeft:k<0?n-1:k-1,ArrowRight:k<0?n-1:k+1,Home:0,End:n-1}[e.key];if(m==null)return;e.preventDefault();dbPoint(ch,m)});
+document.addEventListener('focusin',e=>{if(e.target.classList&&e.target.classList.contains('db-chart')&&+e.target.dataset.k<0)dbPoint(e.target,JSON.parse(e.target.dataset.pos).length-1)});
+document.addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('db-chart'))dbRest(e.target)});
+const dbNavTips=()=>{const h=navHist(),n=h.length;return{h,tips:h.map((v,i)=>({v:'Rs '+fmt2(v),s:i===n-1?'Latest · '+(S.priceTime||'').split(',')[0]:dbAgo(n-1-i)}))}};
+/* investors panel */
+function dbPeople(){const now=new Date(),days=DB.p==='all'?Infinity:+DB.p;
+ let L=S.investors.slice();
+ if(DB.t==='recent')L=L.filter(i=>{const d=dbDate(i.reg||i.since);return days===Infinity||(d&&(now-d)/864e5<=days)});
+ if(DB.t==='pending')L=L.filter(i=>i.invited);
+ if(DB.t==='inactive')L=L.filter(i=>!i.active);
+ L.sort((a,b)=>(dbDate(b.reg||b.since)||0)-(dbDate(a.reg||a.since)||0));return L}
+function dbInvHead(L){const lbl=DB.t==='recent'?(DB.p==='all'?(L.length===1?'investor':'investors'):`joined in the last ${DB.p==='30'?'30 days':'3 months'}`):DB.t==='pending'?'awaiting first login':'inactive';
+ return `<span class="ntic blue" aria-hidden="true">${ic('users',19)}</span><b>${L.length}</b><span>${lbl}</span><a class="lnk" href="#/admin/investors">View all</a>`}
+function dbInvBody(L){const em={recent:['users','No one joined in this period.'],pending:['check','Everyone has signed in at least once.'],inactive:['check','No inactive investors.']}[DB.t];
+ if(!L.length)return `<div class="db-empty"><span class="ntic mint" aria-hidden="true">${ic(em[0],19)}</span>${em[1]}</div>`;
+ const sub=i=>DB.t==='pending'?'Added '+esc((i.reg||(i.since||'').split(',')[0])||'—'):DB.t==='inactive'?esc(i.district||'Inactive'):esc([i.district,i.reg].filter(Boolean).join(' · ')||i.phone);
+ return `<div class="db-people">${L.slice(0,8).map(i=>`<a class="db-per" href="#/admin/investors/${i.id}">${ntAv(i,38)}<span><b>${esc(i.name)}</b><small>${sub(i)}</small></span></a>`).join('')}</div>${L.length>8?`<div class="db-more"><span>Showing 8 of ${L.length}</span><a class="lnk" href="#/admin/investors">See everyone</a></div>`:''}`}
+const dbInvSync=()=>{const L=dbPeople(),h=$('#dbih'),b=$('#dbib'),s=$('#dbsel');if(h)h.innerHTML=dbInvHead(L);if(b)b.innerHTML=dbInvBody(L);if(s)s.hidden=DB.t!=='recent';document.querySelectorAll('#dbit button').forEach(t=>t.setAttribute('aria-selected',t.dataset.id===DB.t))};
+/* portfolio panel */
+function dbPortBody(per){if(DB.pt==='companies')return `<div class="db-comp"><div class="donut-wrap">${donut(per.map(p=>({n:p.n,v:p.v})),150)}${legend(per.map(p=>({n:p.n,v:p.v})))}</div></div>`;
+ const {h,tips}=dbNavTips();return dbChart(h,tips,{w:560,h:232,pad:[18,10,26,54],axis:true,col:'#002679',fill:'#3567dc',label:'Value of one Sutra Capital share over the last '+h.length+' updates',cls:''})+`<p class="db-note">Value of one Sutra Capital share over the last ${h.length} updates. Hover or use the arrow keys to read each point.</p>`}
+function dbHtml(per,aum,sh){const T={n:navNow(),p:navPrev()},dn=T.n-T.p,pct=T.p?dn/T.p*100:0,chg=sh*dn,ts=sutraTS();
+ const pend=S.investors.filter(i=>i.invited).length,inact=S.investors.filter(i=>!i.active).length,{h,tips}=dbNavTips(),L=dbPeople();
+ const lastN=S.notices.slice(0,3),logs=S.log.slice(0,5);
+ return `<div class="db">
+ <div class="db-heros">
+  <section class="card db-hero db-navy" aria-label="Total worth"><div class="db-hero-top"><span class="db-chip" aria-hidden="true">${ic('chart',19)}</span><b class="db-num">Rs ${fmt(aum)}</b></div><p class="db-lbl">Total worth of all investor shares</p><p class="db-sub">${deltaHtml(chg,pct)}<span>since the last update</span></p></section>
+  <section class="card db-hero db-blue" aria-label="Value of one share"><div class="db-hero-top"><span class="db-chip" aria-hidden="true">${ic('tag',19)}</span><b class="db-num">Rs ${fmt2(T.n)}</b></div><p class="db-lbl">Value of one Sutra Capital share</p><p class="db-sub">${deltaHtml(dn,pct)}</p>${h.length>1?`<div class="db-mini">${dbChart(h,tips,{w:190,h:70,pad:[10,8,8,8],pin:true,col:'#002679',fill:'#3567dc',dot:3.5,label:'Share value trend',cls:'db-pin'})}</div>`:''}</section>
+  <section class="card db-hero db-gold" aria-label="Investors"><div class="db-hero-top"><span class="db-chip" aria-hidden="true">${ic('users',19)}</span><b class="db-num">${S.investors.length}</b></div><p class="db-lbl">Investors with Sutra Capital shares</p><p class="db-sub"><span><b>${pend}</b> awaiting first login</span><span><b>${inact}</b> inactive</span></p></section>
+ </div>
+ <div class="db-panels">
+  <section class="card db-p" aria-label="Investors"><div class="db-ph" id="dbih">${dbInvHead(L)}</div>
+   <div class="db-pbar"><div class="db-tabs" role="tablist" id="dbit" aria-label="Investor lists">${[['recent','Recently added'],['pending','Awaiting login'],['inactive','Inactive']].map(([k,t])=>`<button type="button" role="tab" aria-selected="${DB.t===k}" data-act="dbtab" data-id="${k}">${t}</button>`).join('')}</div>
+   <select class="db-sel" id="dbsel" aria-label="Joined in"${DB.t==='recent'?'':' hidden'}>${[['30','Last 30 days'],['90','Last 3 months'],['all','All time']].map(([v,t])=>`<option value="${v}"${DB.p===v?' selected':''}>${t}</option>`).join('')}</select></div>
+   <div class="db-pb" id="dbib" role="tabpanel">${dbInvBody(L)}</div></section>
+  <section class="card db-p" aria-label="Portfolio"><div class="db-ph"><span class="ntic mint" aria-hidden="true">${ic('up',19)}</span><b>${fmt(ts)}</b><span>Sutra Capital shares in total</span></div>
+   <div class="db-pbar"><div class="db-tabs" role="tablist" id="dbpt" aria-label="Portfolio views">${[['value','Share value'],['companies','Companies']].map(([k,t])=>`<button type="button" role="tab" aria-selected="${DB.pt===k}" data-act="dbpt" data-id="${k}">${t}</button>`).join('')}</div><span class="faint" style="margin-bottom:12px">${fmt(sh)} held by investors</span></div>
+   <div class="db-pb" id="dbpb" role="tabpanel">${dbPortBody(per)}</div></section>
+ </div>
+ <div class="db-row">
+  <section class="card db-l"><div class="db-lh"><h3>Recent activity</h3>${session.role==='Super Admin'?'<a class="lnk" href="#/admin/activity">Activity log</a>':''}</div>${logs.map(l=>`<div class="db-ev"><i aria-hidden="true"></i><div><b>${esc(l.what)}</b><small>${esc(l.who)}${l.when?' · '+esc(l.when):''}</small></div></div>`).join('')||'<div class="db-empty" style="min-height:120px">No activity yet.</div>'}</section>
+  <section class="card db-l"><div class="db-lh"><h3>Latest notices</h3><a class="lnk" href="#/admin/notices">Notices</a></div>${lastN.map(n=>{const c=ntCh(n);return `<a class="db-nt" href="#/admin/notices"><div class="db-nt-top"><span class="nti-ch">${c.includes('portal')?`<span class="pill">${ic('bell',12)} Portal</span>`:''}${c.includes('sms')?`<span class="pill sms">${ic('sms',12)} SMS</span>`:''}</span><span class="faint">${esc(n.date)}</span></div><b>${esc(ntP(n.title,{name:'investor'}))}</b><small class="faint">${n.to==='all'?'All investors':n.to.length+' chosen investors'}${n.sms?' · '+n.sms.n+' SMS sent':''}</small></a>`}).join('')||`<div class="db-empty" style="min-height:120px"><span class="ntic blue" aria-hidden="true">${ic('bell',19)}</span>No notices yet.<a class="lnk" href="#/admin/notices">Write the first one</a></div>`}</section>
+ </div></div>`}
+document.addEventListener('change',e=>{if(e.target.id==='dbsel'){DB.p=e.target.value;dbInvSync()}});
 /* ================= modals ================= */
 let lastFocus=null;
 function modal(h,drawer){mclose();lastFocus=document.activeElement;const m=document.createElement('div');m.className='mod'+(drawer?' drawer':'');m.innerHTML=`<div class="panel" role="dialog" aria-modal="true">${h}</div>`;m.addEventListener('mousedown',e=>{if(e.target===m)m.remove()});const ttl=m.querySelector('h3');if(ttl){ttl.id='modal-title';m.querySelector('.panel').setAttribute('aria-labelledby','modal-title')}document.body.appendChild(m);const f=m.querySelector('input,textarea,select');f&&f.focus();return m}
@@ -2183,6 +2342,8 @@ ${ifld('ito','Tole / street',`<input class="inp" id="ito" maxlength="60" value="
  if(a==='ntxedit'){NT.xo=true;ntSync();const x=$('#ntx');x.focus();x.setSelectionRange(x.value.length,x.value.length)}
  if(a==='ntf'){NT.f=id;$('#nthist').outerHTML=ntHist();const b=document.querySelector(`#nthist [data-act=ntf][data-id="${id}"]`);if(b)b.focus()}
  if(a==='ntsend'){mclose();ntPublish()}
+ if(a==='dbtab'){DB.t=id;dbInvSync();el.focus()}
+ if(a==='dbpt'){DB.pt=id;$('#dbpb').innerHTML=dbPortBody((()=>{const pa=S.companies.map(c=>({n:c.name,v:(S.alloc[c.id]||0)*price(c.id)})).filter(p=>p.v>0).sort((x,y)=>y.v-x.v);return pa.length>5?pa.slice(0,4).concat([{n:`Other companies (${pa.length-4})`,v:pa.slice(4).reduce((q,p)=>q+p.v,0)}]):pa})());document.querySelectorAll('#dbpt button').forEach(t=>t.setAttribute('aria-selected',t.dataset.id===DB.pt));el.focus()}
  if(a==='tpluse'){if((NT.t.trim()||NT.b.trim()||NT.xe)&&NT.tpl!==id){const t=S.templates.find(x=>x.id===id);modal(`<h3>Replace your draft?</h3><p class="muted">“${esc(t.name)}” will replace the title and messages you have written. Who it goes to stays the same.</p><div class="row" style="justify-content:flex-end"><button class="btn ghost" data-act="mclose">Keep my draft</button><button class="btn" data-act="tplgo" data-id="${id}">Use template</button></div>`)}else tplApply(id)}
  if(a==='tplgo'){mclose();tplApply(id)}
  if(a==='tplman')tplMan();
@@ -2313,7 +2474,7 @@ function motionInit(same,area){
   const ring=mk('sp-ring'),dot=mk();ring.style.opacity=0;reg(sv,dot,[{scale:0},{scale:1}],{duration:700,delay:1100});dot.style.transformBox='fill-box';dot.style.transformOrigin='center';
   setTimeout(()=>{ring.style.opacity=''},1400)});
  /* numbers count up when their card appears */
- root.querySelectorAll('.kpi b,.tile b').forEach(el=>{const go=moCount(el);if(!go)return;const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){o.disconnect();go()}},{threshold:.4,rootMargin:'0px 0px -4% 0px'});o.observe(el);ac.signal.addEventListener('abort',()=>o.disconnect())});
+ root.querySelectorAll('.kpi b,.tile b,.db-num').forEach(el=>{const go=moCount(el);if(!go)return;const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){o.disconnect();go()}},{threshold:.4,rootMargin:'0px 0px -4% 0px'});o.observe(el);ac.signal.addEventListener('abort',()=>o.disconnect())});
  /* sidebar glides in once, when you first enter the admin */
  if(fresh)root.closest('.adm')&&document.querySelectorAll('.adm aside>*').forEach((el,i)=>el.animate([{opacity:0,translate:'-18px 0'},{opacity:1,translate:'0 0'}],{duration:900,delay:i*45,easing:MO.sp,fill:'backwards'}))}
 
