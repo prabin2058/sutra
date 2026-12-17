@@ -248,6 +248,127 @@ body.secure{--surface:#fff;background:#eef1f7}
 #toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;opacity:0;transition:opacity .2s ease-out,transform .2s ease-out;z-index:var(--z-toast);pointer-events:none;display:flex;gap:10px;align-items:center;box-shadow:var(--sh2);font-weight:500}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 
+/* ============ NOTICES: one composer for the portal and SMS ============ */
+.ntg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+.ntg>*{min-width:0}
+@media(max-width:1180px){.ntg{grid-template-columns:minmax(0,1fr)}}
+.ntc{padding:28px 28px 0}
+.ntc [hidden]{display:none!important}
+.ntc .errmsg{margin:6px 0 0}.ntc .errmsg:empty{display:none}
+.nt-h h3{margin:0;font-size:20px}.nt-h p{margin:4px 0 0;font-size:14px}
+.nt-s{border:0;margin:24px 0 0;padding:0;min-width:0}
+.nt-s>legend{float:left;width:100%;padding:0;margin-bottom:12px;font-size:15px;font-weight:700;color:var(--ink)}
+.nt-s>legend+*{clear:both}
+.chs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chc{position:relative;display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line2);border-radius:18px;cursor:pointer;background:#fff;transition:border-color .15s ease-out,background-color .15s ease-out,box-shadow .15s ease-out}
+.chc:hover{border-color:var(--brand2)}
+.chc input,.seg input,.pk input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.chc-i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--sunk);color:var(--brand);flex:none;transition:background-color .15s ease-out,color .15s ease-out}
+.chc-t{min-width:0;flex:1}.chc-t b{display:block;font-size:15px;font-weight:700;line-height:1.3}.chc-t small{display:block;color:var(--ink3);font-size:13px;line-height:1.4;margin-top:2px}
+.chc-k,.pk-k{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line2);display:grid;place-items:center;color:transparent;flex:none;transition:background-color .15s ease-out,border-color .15s ease-out,color .15s ease-out}
+.chc-k{margin-top:2px}
+.chc:has(input:checked){border-color:var(--brand);background:color-mix(in srgb,var(--brand) 4%,#fff);box-shadow:inset 0 0 0 1px var(--brand)}
+.chc:has(input:checked) .chc-i{background:var(--brand);color:#fff}
+.chc:has(input:checked) .chc-k,.pk:has(input:checked) .pk-k{background:var(--brand);border-color:var(--brand);color:#fff}
+.chc:has(input:focus-visible){outline:3px solid var(--brass);outline-offset:2px}
+.seg{display:inline-flex;flex-wrap:wrap;padding:4px;background:var(--sunk);border-radius:999px;gap:2px}
+.seg label{position:relative;cursor:pointer}
+.seg span{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:7px 18px;border-radius:999px;font-weight:600;font-size:14px;color:var(--ink2);transition:background-color .15s ease-out,color .15s ease-out,box-shadow .15s ease-out}
+.seg span:hover{color:var(--ink)}
+.seg em{font-style:normal;font-size:12px;line-height:18px;padding:0 7px;border-radius:99px;background:rgba(0,38,121,.08);color:var(--ink2)}
+.seg input:checked+span{background:#fff;color:var(--ink);box-shadow:var(--sh1)}
+.seg input:focus-visible+span{outline:3px solid var(--brass);outline-offset:1px}
+.pick{margin-top:14px;border:1px solid var(--line2);border-radius:20px;overflow:hidden;background:#fff}
+.pick-top{display:flex;gap:10px;align-items:center;padding:10px;border-bottom:1px solid var(--line)}
+.pick-top .search{max-width:none}.pick-top .search svg{top:12px}.pick-top .inp{min-height:40px;padding-top:8px;padding-bottom:8px}
+.pick-top .btn{flex:none;white-space:nowrap}
+.pick-list{max-height:296px;overflow:auto;padding:6px;overscroll-behavior:contain}
+.pk{position:relative;display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:14px;cursor:pointer;transition:background-color .12s ease-out}
+.pk:hover{background:var(--sunk)}
+.pk:has(input:checked){background:color-mix(in srgb,var(--brand) 6%,#fff)}
+.pk:has(input:focus-visible){outline:3px solid var(--brass);outline-offset:-3px}
+.pk .avatar{border-radius:50%}
+.pk-n{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.pk-n b{font-weight:600;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pk-n small{font-size:12.5px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.pk .pill{flex:none}
+.pick-empty{padding:28px 12px;text-align:center;color:var(--ink3);font-size:14px}
+.pick-foot{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 12px;border-top:1px solid var(--line);background:#f8f9fc;min-height:52px}
+.pick-foot .faint{font-size:13.5px}
+.pick-n{font-size:13.5px;color:var(--ink2);margin-right:4px}.pick-n b{color:var(--ink)}
+.nchip{display:inline-flex;gap:4px;align-items:center;background:#fff;border:1px solid var(--line2);border-radius:99px;padding:3px 6px 3px 10px;font:600 12.5px var(--f-ui);color:var(--ink);cursor:pointer;max-width:180px;transition:border-color .12s ease-out,color .12s ease-out}
+.nchip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nchip svg{flex:none;color:var(--ink3)}
+.nchip:hover{border-color:var(--bad);color:var(--bad)}.nchip:hover svg{color:var(--bad)}
+.lnk{border:0;background:none;padding:2px 4px;font:600 13px var(--f-ui);color:var(--brand);cursor:pointer;border-radius:6px}
+.lnk:hover{text-decoration:underline;text-underline-offset:3px}
+.pick-foot .lnk{margin-left:auto}
+.smsb{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:16px;align-items:start;margin-top:4px;padding:16px;border-radius:20px;background:var(--page)}
+.smsb .field{margin:0}
+.lblrow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}.lblrow label{margin:0!important}
+.smsm{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;font-size:12.5px;color:var(--ink3);margin-top:6px}
+.smsm b{color:var(--ink2);font-weight:600}.smsm.over b{color:var(--bad)}
+.smsp{background:#fff;border-radius:18px;padding:12px;border:1px solid var(--line)}
+.smsp-from{display:flex;gap:6px;align-items:center;font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:8px}
+.smsp-b{background:var(--sunk);border-radius:16px 16px 16px 4px;padding:10px 12px;font-size:13.5px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);max-height:200px;overflow:auto}
+.smsp-b.ph{color:var(--ink3)}
+.nt-foot{position:sticky;bottom:0;z-index:var(--z-raised);display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin:28px -28px 0;padding:16px 28px 20px;background:#fff;border-top:1px solid var(--line);border-radius:0 0 var(--r-m) var(--r-m)}
+.nt-sum{flex:1 1 260px;margin:0;display:flex;flex-direction:column;gap:4px;font-size:13.5px;color:var(--ink2);min-width:0}
+.nt-sum>span{display:flex;gap:8px;align-items:flex-start}.nt-sum>span>svg{margin-top:2px}.nt-sum svg{color:var(--ink3);flex:none}.nt-sum b{color:var(--ink);font-weight:600}
+.nt-sum .warn{color:var(--ink3)}
+.pill.sms{background:#e2f3ee;color:#146553}
+.nth{padding:0;overflow:hidden}
+.nth-h{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 24px;border-bottom:1px solid var(--line);flex-wrap:wrap}.nth-h h3{margin:0;font-size:20px}
+.nfl{display:flex;gap:4px;padding:3px;background:var(--sunk);border-radius:99px}
+.nfl button{border:0;background:none;min-height:32px;padding:4px 12px;border-radius:99px;font:600 13px var(--f-ui);color:var(--ink2);cursor:pointer;display:inline-flex;gap:6px;align-items:center;transition:background-color .15s ease-out,color .15s ease-out,box-shadow .15s ease-out}
+.nfl button span{color:var(--ink3);font-variant-numeric:tabular-nums}
+.nfl button:hover{color:var(--ink)}
+.nfl button.on{background:#fff;color:var(--ink);box-shadow:var(--sh1)}
+.nti{padding:20px 24px;border-bottom:1px solid var(--line)}.nti:last-child{border-bottom:0}
+.nti-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.nti-ch{display:flex;gap:6px;flex-wrap:wrap}
+.nti h4{font-size:17px;font-weight:700;margin:0 0 4px}
+.nti-b{margin:0 0 12px;font-size:14.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nti-sms{display:flex;gap:8px;align-items:flex-start;margin:0 0 12px;padding:10px 12px;background:var(--sunk);border-radius:14px;font-size:13.5px;line-height:1.45;color:var(--ink2);white-space:pre-wrap;overflow-wrap:anywhere}
+.nti-sms svg{flex:none;margin-top:2px;color:#146553}
+.nti-foot{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.nti-foot .faint{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.nti-foot .btn{color:var(--ink3);border-color:transparent}.nti-foot .btn:hover{color:var(--bad);background:var(--bad-bg)}
+.nth .empty p{margin:10px 0 0}
+@media(max-width:640px){.chs,.smsb{grid-template-columns:1fr}.ntc{padding:20px 20px 0}.nt-foot{margin:24px -20px 0;padding:14px 20px 16px}.nt-foot .btn{width:100%}.nth-h,.nti{padding-left:18px;padding-right:18px}.pk .pill{display:none}}
+@media(prefers-reduced-motion:reduce){.chc,.chc-i,.chc-k,.pk,.pk-k,.seg span,.nfl button,.nchip{transition:none}}
+
+/* templates and {name} personalisation */
+.tplb{margin-top:20px}
+.tplb-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.tplb-h span{font-size:15px;font-weight:700}
+.tpls{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;margin:0 -2px;scroll-snap-type:x proximity;overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);padding-right:28px}
+.tplc{flex:0 0 176px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;padding:14px;border:1px solid var(--line2);border-radius:18px;background:#fff;font:inherit;color:var(--ink);cursor:pointer;transition:border-color .15s ease-out,background-color .15s ease-out,box-shadow .15s ease-out,transform .15s ease-out}
+.tplc:hover{border-color:var(--brand2);transform:translateY(-1px)}
+.tplc:active{transform:none}
+.tplc-i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--brass-soft);color:#6b5200}
+.tplc-i.up{background:var(--sunk);color:var(--brand)}
+.tplc b{display:block;font-size:14px;font-weight:700;line-height:1.3}
+.tplc small{display:block;font-size:12px;color:var(--ink3);margin-top:2px}
+.tplc.on{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand);background:color-mix(in srgb,var(--brand) 4%,#fff)}
+.tplc.add{border-style:dashed;justify-content:center;align-items:center;color:var(--ink2);font-weight:600;font-size:14px;background:transparent;flex-direction:row;gap:8px}
+.tplc.add:hover{color:var(--brand);background:#fff}
+.nt-s>legend.lg2{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tok{display:inline-flex;align-items:center;padding:0 7px;border-radius:6px;background:var(--brass-soft);color:#5c4700;font:600 .92em var(--f-ui);white-space:nowrap}
+.tokh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-4px 0 16px;padding:10px 14px;border-radius:14px;background:var(--page);font-size:13px;color:var(--ink2)}
+.tokh>svg{color:var(--ink3);flex:none}
+.tokh .lnk{margin-left:auto}
+.smsp-for{font-size:11.5px;color:var(--ink3);margin-top:8px}
+.tpll{display:flex;flex-direction:column;margin:16px 0 20px;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.tplr{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}.tplr:last-child{border-bottom:0}
+.tplr .tplc-i{flex:none}
+.tplr-t{flex:1;min-width:0}.tplr-t b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tplr-t small{font-size:12.5px;color:var(--ink3)}
+.tplr .btn{color:var(--ink3);border-color:transparent}.tplr .btn:hover{color:var(--ink);background:var(--sunk)}.tplr .btn.del:hover{color:var(--bad);background:var(--bad-bg)}
+.tplf .chs{grid-template-columns:1fr 1fr}
+.tplf .chc{display:flex;align-items:center;padding:12px;margin:0;font-size:inherit}.tplf .seg label{margin:0;font-size:inherit}.tplf .chc-k{margin-top:0}
+.tplf .chc-i{width:32px;height:32px}
+.tplf .chc-t small{display:none}
+.nti-tpl{display:inline-flex;align-items:center;gap:4px}
+@media(prefers-reduced-motion:reduce){.tplc{transition:none}.tplc:hover{transform:none}}
+
 /* ============ SECURE PAGE ============ */
 #wm{position:fixed;inset:-30%;pointer-events:none;z-index:60;display:none;overflow:hidden;opacity:.07;font-weight:700;font-size:15px;color:var(--ink);transform:rotate(-24deg);line-height:76px;word-spacing:50px}
 body.secure #wm{display:block}
@@ -1042,7 +1163,7 @@ const $=(s,r=document)=>r.querySelector(s);
 const uid=()=>Math.random().toString(36).slice(2,8);
 const now=()=>new Date().toLocaleString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
 const today=()=>new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
-const P={link:'M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1',chev:'M6 9l6 6 6-6',pin:'M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',cal:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',ext:'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6',menu:'M4 7h16M4 12h16M4 17h16',dash:'M4 4h7v7H4zM13 4h7v4h-7zM13 11h7v9h-7zM4 14h7v6H4z',users:'M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5M17 4.5a3.5 3.5 0 010 6.5M18 14.8c2.2.6 3.5 2.3 3.5 5.2',upload:'M12 16V4M7 9l5-5 5 5M4 16v4h16v-4',tag:'M3 12V4h8l10 10-8 8L3 12zM7.5 8.5h.01',bell:'M6 16v-5a6 6 0 1112 0v5l2 2H4zM10 21h4',doc:'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7',chart:'M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3',clock:'M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2',out:'M9 4H4v16h5M16 8l4 4-4 4M20 12H9',search:'M11 18a7 7 0 100-14 7 7 0 000 14zM21 21l-5-5',plus:'M12 5v14M5 12h14',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 100-6 3 3 0 000 6z',eyeoff:'M3 3l18 18M10.6 6.1A9.7 9.7 0 0112 5c6 0 10 7 10 7a17 17 0 01-3.2 3.9M6.6 6.7A17 17 0 002 12s4 7 10 7a9.6 9.6 0 004-.9',check:'M5 12l5 5 9-10',x:'M6 6l12 12M18 6L6 18',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4',arrow:'M5 12h14M13 6l6 6-6 6',play:'M8 5v14l11-7z',up:'M4 16l6-6 4 4 6-8M15 6h5v5',lock:'M6 11h12v9H6zM8 11V8a4 4 0 018 0v3',edit:'M4 20h4L19 9l-4-4L4 16zM13 7l4 4',trash:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',user:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6',globe:'M12 21a9 9 0 100-18 9 9 0 000 18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',info:'M12 21a9 9 0 100-18 9 9 0 000 18zM12 11v6M12 7.5h.01'};
+const P={link:'M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1',chev:'M6 9l6 6 6-6',pin:'M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',cal:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',ext:'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6',menu:'M4 7h16M4 12h16M4 17h16',dash:'M4 4h7v7H4zM13 4h7v4h-7zM13 11h7v9h-7zM4 14h7v6H4z',users:'M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5M17 4.5a3.5 3.5 0 010 6.5M18 14.8c2.2.6 3.5 2.3 3.5 5.2',upload:'M12 16V4M7 9l5-5 5 5M4 16v4h16v-4',tag:'M3 12V4h8l10 10-8 8L3 12zM7.5 8.5h.01',bell:'M6 16v-5a6 6 0 1112 0v5l2 2H4zM10 21h4',doc:'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7',chart:'M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3',clock:'M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2',out:'M9 4H4v16h5M16 8l4 4-4 4M20 12H9',search:'M11 18a7 7 0 100-14 7 7 0 000 14zM21 21l-5-5',plus:'M12 5v14M5 12h14',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 100-6 3 3 0 000 6z',eyeoff:'M3 3l18 18M10.6 6.1A9.7 9.7 0 0112 5c6 0 10 7 10 7a17 17 0 01-3.2 3.9M6.6 6.7A17 17 0 002 12s4 7 10 7a9.6 9.6 0 004-.9',check:'M5 12l5 5 9-10',x:'M6 6l12 12M18 6L6 18',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4',arrow:'M5 12h14M13 6l6 6-6 6',play:'M8 5v14l11-7z',up:'M4 16l6-6 4 4 6-8M15 6h5v5',lock:'M6 11h12v9H6zM8 11V8a4 4 0 018 0v3',edit:'M4 20h4L19 9l-4-4L4 16zM13 7l4 4',trash:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',user:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6',globe:'M12 21a9 9 0 100-18 9 9 0 000 18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',info:'M12 21a9 9 0 100-18 9 9 0 000 18zM12 11v6M12 7.5h.01',gift:'M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C10.5 4 7 3.5 7 6s3 1 5 1zM12 7c1.5-3 5-3.5 5-1s-3 1-5 1z',sms:'M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM8 9h8M8 12.5h5'};
 const ic=(n,s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${n==='play'?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[n]}"/></svg>`;
 const COL=['var(--c1)','var(--c2)','var(--c3)','var(--c4)','var(--c5)'];
 
@@ -1412,11 +1533,11 @@ document.addEventListener('focusin',e=>{if(e.target.classList&&e.target.classLis
 /* ================= investor portal ================= */
 function pPortal(tab){
  const inv=S.investors.find(i=>i.id===session.id);const T=totals(inv);
- const my=S.notices.filter(n=>n.to==='all'||(Array.isArray(n.to)&&n.to.includes(inv.id)));
+ const my=S.notices.filter(n=>ntFor(n,inv.id));
  const seen=S.seen[inv.id]||[];const unread=my.filter(n=>!seen.includes(n.id)).length;
  tab=tab||'overview';if(PHI!==inv.id){PHI=inv.id}const stp=inv.invited?'<span class="pill brass">Awaiting first login</span>':'<span class="pill ok">Active</span>';
  let body='';
- if(tab==='notices'){body=my.map(n=>`<div class="card" style="margin-bottom:14px"><div class="row between"><span class="faint">${esc(n.date)}</span>${seen.includes(n.id)?'':'<span class="pill brass">New</span>'}</div><h3 style="margin-top:6px">${esc(n.title)}</h3><p class="muted" style="margin:0">${esc(n.body)}</p></div>`).join('')||`<div class="card empty">${ic('bell',28)}<p>No notices right now.</p></div>`}
+ if(tab==='notices'){body=my.map(n=>`<div class="card" style="margin-bottom:14px"><div class="row between"><span class="faint">${esc(n.date)}</span>${seen.includes(n.id)?'':'<span class="pill brass">New</span>'}</div><h3 style="margin-top:6px">${esc(ntP(n.title,inv))}</h3><p class="muted" style="margin:0;white-space:pre-line">${esc(ntP(n.body,inv))}</p></div>`).join('')||`<div class="card empty">${ic('bell',28)}<p>No notices right now.</p></div>`}
  else if(tab==='profile'){body=`<p style="margin:-8px 0 14px"><a class="faint" href="#/portal/overview" style="text-decoration:underline">← Back to overview</a></p>${profCard(inv,stp,'self')}${profTab(inv,stp,false)}`}
  else{body=`${profCard(inv,stp,'portal')}<div class="invgrid"><div class="invmain">${myTiles(inv,T)}${navCard(T)}</div>${myAside(inv,T,unread)}</div>`}
  return `<header class="nav" id="hdr"><div class="wrap">${logo}${userMenu(session.name,'Investor',[['user','My profile','#/portal/profile'],['globe','View public site','#/home'],['out','Sign out','','logout']],inv.photo)}</div></header>
@@ -1564,7 +1685,7 @@ function uploadUI(){const st=['Upload file','Review','Done'];
 let dtab='a',dsub='';
 function pAdmin(sec,sub){sec=sec||'dash';const sup=session.role==='Super Admin';if((sec==='activity'||sec==='staff')&&!sup)sec='dash';
  const titles={dash:'Dashboard',investors:'Investors',upload:'Bulk upload',prices:'Share values',notices:'Notices',content:'Website content',reports:'Reports',activity:'Activity log',profile:'My profile',staff:'Staff team',tx:'Transactions'};
- const subs={dash:'Here is how Sutra Capital and its investors look today.',investors:'Add investors, review their details and manage their access.',upload:'Add or update many investors and their Sutra Capital shares at once from a CSV file.',prices:'Listed companies follow the NEPSE price. Not-listed companies are updated by Sutra Capital. Each save is time-stamped.',notices:'Send updates to all investors or to selected ones.',content:'Edit the home page, companies and insights shown on the public website.',reports:'Totals and downloads for your investors and the Sutra Capital portfolio.',activity:'A record of who changed what, and when.',profile:'Your account details and password.',staff:'Add staff with their work email. Staff sign in with a password and an authenticator code.'};
+ const subs={dash:'Here is how Sutra Capital and its investors look today.',investors:'Add investors, review their details and manage their access.',upload:'Add or update many investors and their Sutra Capital shares at once from a CSV file.',prices:'Listed companies follow the NEPSE price. Not-listed companies are updated by Sutra Capital. Each save is time-stamped.',notices:'Send updates to investors through the portal, by SMS, or both.',content:'Edit the home page, companies and insights shown on the public website.',reports:'Totals and downloads for your investors and the Sutra Capital portfolio.',activity:'A record of who changed what, and when.',profile:'Your account details and password.',staff:'Add staff with their work email. Staff sign in with a password and an authenticator code.'};
  let b='',act='',ttl='';
  const aum=S.investors.reduce((a,i)=>a+totals(i).w,0),sh=sharesTot();
  const perAll=S.companies.map(c=>({id:c.id,n:c.name,v:(S.alloc[c.id]||0)*price(c.id)})).filter(p=>p.v>0).sort((a,b)=>b.v-a.v),per=perAll.length>5?perAll.slice(0,4).concat([{n:`Other companies (${perAll.length-4})`,v:perAll.slice(4).reduce((a,p)=>a+p.v,0)}]):perAll;
@@ -1590,7 +1711,7 @@ function pAdmin(sec,sub){sec=sec||'dash';const sup=session.role==='Super Admin';
    b=`<nav class="crumb2" aria-label="Breadcrumb"><a href="#/admin/investors">Investors</a><span aria-hidden="true">/</span><b>${esc(i.name)}</b></nav>${pcard}<div class="invgrid"><div class="invmain">${invTiles(i,T)}<div class="tabs">${tabs.map(([k,t])=>`<button type="button" aria-current="${dtab===k}" data-act="dtab" data-t="${k}">${t}</button>`).join('')}</div>${tb}</div>${invAside(i,T)}</div>`}}
  if(sec==='upload')b=`<div class="card" id="upbox">${uploadUI()}</div>`;
   if(sec==='prices'){if(!VW.prices)vw('prices');b=`${sutraBar()}<div class="card">${vtool('prices',[...new Set(S.companies.map(c=>c.sector||'General'))].sort(),false,'Search companies',`<button class="btn brass fab tbadd" data-act="coform" data-id="" aria-label="Add company">${ic('plus',16)}<span class="fl"> Add company</span></button>`)}<div id="vb_prices">${VR.prices()}</div><div class="row" style="margin-top:20px;gap:16px"><button class="btn" data-act="saveprices">Save and timestamp</button><span class="faint" id="pdn" aria-live="polite">${pdNote()}</span></div></div>`}
- if(sec==='notices')b=`<div class="grid g2" style="align-items:start"><form class="card" data-form="notice"><h3>New notice</h3><div class="field"><label for="nt">Title</label><input class="inp" id="nt"></div><div class="field"><label for="nb">Message</label><textarea class="inp" id="nb" rows="4"></textarea></div><div class="field"><label for="na">Audience</label><select class="inp" id="na" multiple size="5" style="min-height:120px"><option value="all" selected>All investors</option>${S.investors.map(i=>`<option value="${i.id}">${esc(i.name)}</option>`).join('')}</select><div class="help">Hold Ctrl or Cmd to pick specific investors.</div></div><button class="btn">Publish notice</button></form><div>${S.notices.map(n=>`<div class="card" style="margin-bottom:14px"><div class="row between"><span class="faint">${esc(n.date)}</span><span class="pill">${n.to==='all'?'All investors':n.to.length+' selected'}</span></div><h3 style="margin-top:6px">${esc(n.title)}</h3><p class="muted">${esc(n.body)}</p><button class="btn ghost sm" data-act="delnotice" data-id="${n.id}">${ic('trash',14)} Delete</button></div>`).join('')||'<div class="card empty">No notices published.</div>'}</div></div>`;
+ if(sec==='notices')b=`<div class="ntg">${ntForm()}${ntHist()}</div>`;
  if(sec==='content')b=`<div class="card"><h3>Home page: picture</h3><p class="muted" style="margin:0 0 14px">Shown beside the headline. JPG, PNG or WebP. It is resized automatically.</p><div class="heroprev">${S.site.heroImg?`<img src="${S.site.heroImg}" alt="Current home picture">`:heroArtDefault}</div><p style="margin:14px 0 0" class="row"><label class="btn sm" for="heroimg" style="cursor:pointer">${S.site.heroImg?'Replace picture':'Upload picture'}</label><input type="file" id="heroimg" accept="image/jpeg,image/png,image/webp" style="position:absolute;opacity:0;width:1px;height:1px">${S.site.heroImg?'<button class="btn ghost sm" data-act="herorm">Use default</button>':''}</p><div class="errmsg" id="heroerr" role="alert"></div></div>
   <div class="card" style="margin-top:20px"><h3>Home page: text</h3><div class="field"><label for="hd2">Headline</label><input class="inp" id="hd2" maxlength="80" value="${esc(S.site.heading||HEAD0)}"></div><div class="field" style="margin-bottom:0"><label for="ph2">Philosophy text</label></div><textarea class="inp" id="ph2" rows="6" aria-label="Philosophy text">${esc(S.site.philosophy)}</textarea><p style="margin:14px 0 0"><button class="btn" data-act="savephil">Save text</button> <button class="btn ghost" data-act="headrst">Reset headline</button></p></div>
   <div class="card" style="margin-top:20px"><div class="row between" style="margin-bottom:8px"><h3 style="margin:0">Investments (companies)</h3><button class="btn brass sm" data-act="coform" data-id="">${ic('plus',14)} Add</button></div>${siteCos().map(c=>`<div class="row between" style="border-top:1px solid var(--line);padding:12px 0"><div><b>${cname(c)}</b> <span class="pill">${esc(c.sector||'')}</span></div><span><button class="btn ghost sm" data-act="coform" data-id="${c.id}">Edit</button> <button class="btn ghost sm" data-act="delco" data-id="${c.id}">Remove</button></span></div>`).join('')}${S.companies.length>siteCos().length?`<p class="faint" style="margin:12px 0 0">${S.companies.length-siteCos().length} more listed companies are tracked under Share values and are not shown on the website. Edit one there and tick \u201cShow on the public website\u201d to publish it.</p>`:''}</div>
@@ -1601,6 +1722,136 @@ function pAdmin(sec,sub){sec=sec||'dash';const sup=session.role==='Super Admin';
  return `<div class="adm"><aside><div class="logo dk">${knot(36)}<span class="wm"><b>SUTRA</b><small>ADMIN</small></span></div>${MENU.filter(m=>m[3]!=='super'||sup).map(([k,t,i])=>`<a class="m ${sec===k?'on':''}" href="#/admin/${k}">${ic(i)} ${t}</a>`).join('')}</aside><main id="main"><div class="atb"><div class="atb-t"><h1 class="disp wel">${ttl||(sec==='dash'?'Welcome, '+esc(session.name):titles[sec])}${(ttl?'Investor profile, Sutra Capital shares and activity.':subs[sec])?`<small>${ttl?'Investor profile, Sutra Capital shares and activity.':subs[sec]}</small>`:''}</h1></div>${act?`<div class="top"><div class="row tacts" style="gap:10px;flex-wrap:wrap">${act}</div></div>`:''}${userMenu(session.name,session.role,[['user','My profile','#/admin/profile'],['globe','View site','#/home'],['out','Sign out','','logout']],adminMe().photo)}</div>${b}</main></div>`}
 function aLogin(){if(A2.u)return a2faHtml();return `<main id="main" class="auth"><div class="side">${authLogo}<div class="eyebrow">Staff area</div><h1 class="disp">Manage investors and content.</h1><p style="color:#c3cde3;font-size:17px">Update share values, import investors, publish notices and edit the website.</p><ul><li>${ic('users',20)}<span>Super Admin and Staff roles with separate permissions</span></li><li>${ic('clock',20)}<span>Every change is recorded in the activity log</span></li></ul></div><div class="form"><form class="box" data-form="alogin" novalidate><h2 class="disp" style="font-size:30px;margin-bottom:24px">Admin sign in</h2><div class="field"><label for="au">Email address<span class="req" aria-hidden="true">*</span></label><input class="inp" id="au" type="email" autocomplete="username" placeholder="Enter your email" required></div><div class="field"><label for="ap">Password<span class="req" aria-hidden="true">*</span></label><div class="pw"><input class="inp" id="ap" type="password" autocomplete="current-password" placeholder="Enter your password" required><button type="button" data-act="showpw3" aria-label="Show password">${ic('eye')}</button></div></div><div class="errmsg" id="aerr" role="alert"></div><div class="row between" style="margin-bottom:20px"><label class="check"><input type="checkbox" id="arem"> Remember me</label><a data-act="aforgot" style="cursor:pointer;color:var(--brand);font-weight:600;font-size:14px">Forgot password?</a></div><button class="btn" style="width:100%">Log in</button><div class="notice" style="margin-top:24px">${ic('info',16)}<span>Demo: <b>admin@sutracapitals.com</b> / <b>admin123</b> (Super Admin)<br><b>staff@sutracapitals.com</b> / <b>staff123</b> (Staff)</span></div></form></div></main>`}
 
+/* ================= notices: one composer for the portal and SMS ================= */
+const NT={portal:true,sms:false,aud:'all',sel:[],q:'',t:'',b:'',x:'',xe:false,f:'all',tpl:'',lf:''};
+const ntCh=n=>n.ch||['portal'];
+const ntFor=(n,id)=>ntCh(n).includes('portal')&&(n.to==='all'||(Array.isArray(n.to)&&n.to.includes(id)));
+const ntDef=()=>[NT.t.trim(),NT.portal?NT.b.trim():''].filter(Boolean).join('\n');
+const smsInfo=t=>{const uni=/[^\n\r\x20-\x7E]/.test(t),len=t.length,per=uni?70:160,seg=!len?0:len<=per?1:Math.ceil(len/(uni?67:153));return{uni,len,per,seg}};
+const ntRcp=()=>NT.aud==='all'?S.investors:S.investors.filter(i=>NT.sel.includes(i.id));
+const ntShown=()=>{const q=NT.q.trim().toLowerCase();return S.investors.filter(i=>!q||(i.name+' '+i.phone).toLowerCase().includes(q))};
+const ntAv=(i,s=34)=>`<span class="avatar${i.photo?' rph':''}" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.42)}px"><span>${esc(i.name[0])}</span>${i.photo?`<img src="${esc(i.photo)}" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()">`:''}</span>`;
+const ntRows=()=>ntShown().map(i=>`<label class="pk"><input type="checkbox" value="${i.id}"${NT.sel.includes(i.id)?' checked':''}>${ntAv(i)}<span class="pk-n"><b>${esc(i.name)}</b><small>${esc(i.phone)}</small></span>${!i.active?'<span class="pill bad">Inactive</span>':i.invited?'<span class="pill brass">Awaiting first login</span>':''}<span class="pk-k">${ic('check',13)}</span></label>`).join('')||`<div class="pick-empty">No investors match “${esc(NT.q.trim())}”.</div>`;
+const ntChips=()=>{const L=S.investors.filter(i=>NT.sel.includes(i.id));if(!L.length)return '<span class="faint">No investors chosen yet. Tick names above.</span>';
+ return `<span class="pick-n"><b class="tnum">${L.length}</b> chosen</span>${L.slice(0,5).map(i=>`<button type="button" class="nchip" data-act="ntrm" data-id="${i.id}" aria-label="Remove ${esc(i.name)}"><span>${esc(i.name)}</span>${ic('x',12)}</button>`).join('')}${L.length>5?`<span class="faint">+${L.length-5} more</span>`:''}<button type="button" class="lnk" data-act="ntclr">Clear all</button>`};
+function ntBits(){const R=ntRcp(),smsR=R.filter(i=>i.active&&i.phone),skip=R.length-smsR.length,lng=smsR.reduce((a,i)=>i.name.length>a.name.length?i:a,{name:'Sita Sharma'}),m=smsInfo(ntP(NT.x.trim(),lng)),sh=ntShown();
+ const pv=R[0]||S.investors[0],named=/\{name\}/i.test(NT.x);
+ const who=NT.aud==='all'?`all ${R.length} investors`:R.length===1?esc(R[0].name):`${R.length} investors`;
+ let sum='';
+ if(!NT.portal&&!NT.sms)sum=`<span>${ic('info',15)} Choose the portal, SMS or both.</span>`;
+ else if(!R.length)sum=`<span>${ic('users',15)} Choose who should get this notice.</span>`;
+ else{if(NT.portal)sum+=`<span>${ic('bell',15)}<span>Shows in the portal for <b>${who}</b></span></span>`;
+  if(NT.sms)sum+=`<span>${ic('sms',15)}<span><b class="tnum">${smsR.length}</b> text ${smsR.length===1?'message':'messages'}${m.seg>1?` of <b>${m.seg} parts</b> each`:''}${!NT.portal?` to ${who}`:''}${skip?` <span class="warn">· ${skip} inactive skipped</span>`:''}</span></span>`}
+ const go=NT.portal&&NT.sms?'Publish and send SMS':NT.sms?'Send SMS':'Publish notice';
+ const allOn=sh.length&&sh.every(i=>NT.sel.includes(i.id));
+ const allLbl=allOn?(NT.q.trim()?'Untick shown':'Untick all'):(NT.q.trim()?`Tick ${sh.length} shown`:'Tick all');
+ const xc=`<b>${m.len}</b> characters · <b>${m.seg||1}</b> SMS`,xh=named?'Counted with the longest name':m.uni?'Nepali or special characters fit 70 per SMS':'160 characters per SMS';
+ const px=ntP(NT.x.trim(),pv),pf=named&&pv?`Preview for ${esc(pv.name)}`:'';
+ return{sum,go,allLbl,xc,xh,over:m.seg>4,R,smsR,m,px,pf,pv}}
+function ntForm(){const B=ntBits(),N=S.investors.length;
+ const chc=(id,i,t,d,on)=>`<label class="chc"><input type="checkbox" id="${id}"${on?' checked':''}><span class="chc-i">${ic(i,19)}</span><span class="chc-t"><b>${t}</b><small>${d}</small></span><span class="chc-k">${ic('check',13)}</span></label>`;
+ return `<form class="card ntc" data-form="notice" novalidate><div class="nt-h"><h3>New notice</h3><p class="muted">Write it once, or start from a template. Send it to the investor portal, by SMS, or both.</p></div>
+<div class="tplb"><div class="tplb-h"><span>Start from a template</span><button type="button" class="lnk" data-act="tplman">Manage templates</button></div><div class="tpls" role="group" aria-label="Templates">${S.templates.map(t=>`<button type="button" class="tplc${NT.tpl===t.id?' on':''}" data-act="tpluse" data-id="${t.id}" aria-pressed="${NT.tpl===t.id}">${tplIcon(t)}<span><b>${esc(t.name)}</b><small>${tplCh(t)}</small></span></button>`).join('')}<button type="button" class="tplc add" data-act="tplnew">${ic('plus',16)} New template</button></div></div>
+<fieldset class="nt-s"><legend>Send as</legend><div class="chs">${chc('ntp','bell','Portal notice','Appears on the investor’s Notices page',NT.portal)}${chc('nts','sms','SMS','A text message to their mobile number',NT.sms)}</div><div class="errmsg" id="e_ch" role="alert"></div></fieldset>
+<fieldset class="nt-s"><legend>Send to</legend><div class="seg"><label><input type="radio" name="nta" value="all"${NT.aud==='all'?' checked':''}><span>All investors <em class="tnum">${N}</em></span></label><label><input type="radio" name="nta" value="sel"${NT.aud==='sel'?' checked':''}><span>Choose investors</span></label></div>
+<div class="pick" id="ntpick"${NT.aud==='sel'?'':' hidden'}><div class="pick-top"><div class="search">${ic('search',16)}<input class="inp" id="ntq" placeholder="Name or mobile" value="${esc(NT.q)}" autocomplete="off" aria-label="Search investors"></div><button type="button" class="btn ghost sm" data-act="ntall" id="ntallb">${B.allLbl}</button></div><div class="pick-list" id="ntlist" role="group" aria-label="Investors">${ntRows()}</div><div class="pick-foot" id="ntchips">${ntChips()}</div></div><div class="errmsg" id="e_nta" role="alert"></div></fieldset>
+<fieldset class="nt-s"><legend class="lg2">Message <button type="button" class="lnk" data-act="tplsave">Save as template</button></legend><div class="tokh">${ic('user',14)}<span>Add <span class="tok">{name}</span> to greet each investor by name.</span><button type="button" class="lnk" data-act="ntname">Insert name</button></div><div class="field"><label for="nt">Title</label><input class="inp" id="nt" maxlength="90" value="${esc(NT.t)}" placeholder="Share values updated for December"><div class="errmsg" id="e_nt" role="alert"></div></div>
+<div class="field" id="nbf"${NT.portal?'':' hidden'}><label for="nb">Portal message</label><textarea class="inp" id="nb" rows="5" maxlength="2000" placeholder="What investors will read when they open the notice">${esc(NT.b)}</textarea><div class="errmsg" id="e_nb" role="alert"></div></div>
+<div class="smsb" id="ntsms"${NT.sms?'':' hidden'}><div class="field"><div class="lblrow"><label for="ntx">SMS text</label><button type="button" class="lnk" data-act="ntcopy" id="ntcopy"${NT.xe?'':' hidden'}>Reset to title and message</button></div><textarea class="inp" id="ntx" rows="4" placeholder="Keep it short. One SMS fits 160 characters.">${esc(NT.x)}</textarea><div class="smsm${B.over?' over':''}" id="ntxm"><span id="ntxc">${B.xc}</span><span id="ntxh">${B.xh}</span></div><div class="errmsg" id="e_ntx" role="alert"></div></div>
+<div class="smsp" aria-hidden="true"><div class="smsp-from">${ic('sms',14)} Sutra Capital</div><div class="smsp-b${NT.x.trim()?'':' ph'}" id="ntxp">${esc(B.px||'Your text message shows here.')}</div><div class="smsp-for" id="ntxf">${B.pf}</div></div></div></fieldset>
+<div class="nt-foot"><p class="nt-sum" id="ntsum" aria-live="polite">${B.sum}</p><button class="btn" id="ntgo">${B.go}</button></div></form>`}
+function ntSync(){if(!$('form[data-form=notice]'))return;const B=ntBits(),tg=(s,h)=>{const e=$(s);if(e)e.hidden=h};
+ tg('#nbf',!NT.portal);tg('#ntsms',!NT.sms);tg('#ntpick',NT.aud!=='sel');tg('#ntcopy',!NT.xe);
+ $('#ntsum').innerHTML=B.sum;$('#ntgo').textContent=B.go;$('#ntallb').textContent=B.allLbl;$('#ntchips').innerHTML=ntChips();
+ $('#ntxc').innerHTML=B.xc;$('#ntxh').textContent=B.xh;$('#ntxm').classList.toggle('over',B.over);
+ const p=$('#ntxp');p.textContent=B.px||'Your text message shows here.';p.classList.toggle('ph',!NT.x.trim());$('#ntxf').innerHTML=B.pf}
+function ntItem(n){const c=ntCh(n);const to=n.to==='all'?'All investors':(()=>{const nm=n.to.map(id=>(S.investors.find(i=>i.id===id)||{}).name).filter(Boolean);return nm.length<=2?nm.join(', '):nm.slice(0,2).join(', ')+' +'+(nm.length-2)})();
+ const showSms=n.sms&&(!n.body||n.sms.text!==[n.title,n.body].join('\n'));
+ return `<article class="nti"><div class="nti-top"><div class="nti-ch">${c.includes('portal')?`<span class="pill">${ic('bell',12)} Portal</span>`:''}${c.includes('sms')?`<span class="pill sms">${ic('sms',12)} SMS</span>`:''}</div><time class="faint">${esc(n.date)}</time></div><h4>${ntTok(n.title)}</h4>${n.body?`<p class="muted nti-b" style="white-space:pre-line">${ntTok(n.body)}</p>`:''}${showSms?`<p class="nti-sms">${ic('sms',14)}<span>${ntTok(n.sms.text)}</span></p>`:''}<div class="nti-foot"><span class="faint">${ic('users',14)} ${esc(to)}${n.sms?` · <span class="tnum">${n.sms.n}</span> SMS sent`:''}${n.tpl?` · <span class="nti-tpl">${ic('doc',13)} ${esc(n.tpl)}</span>`:''}</span><button type="button" class="btn ghost icon sm" data-act="delnotice" data-id="${n.id}" aria-label="Delete ${esc(n.title)}">${ic('trash',15)}</button></div></article>`}
+function ntHist(){const cnt=k=>S.notices.filter(n=>k==='all'||ntCh(n).includes(k)).length,L=S.notices.filter(n=>NT.f==='all'||ntCh(n).includes(NT.f));
+ return `<section class="card nth" id="nthist" aria-labelledby="nthh"><div class="nth-h"><h3 id="nthh">Sent</h3><div class="nfl" role="group" aria-label="Show">${[['all','All'],['portal','Portal'],['sms','SMS']].map(([k,t])=>`<button type="button" class="${NT.f===k?'on':''}" data-act="ntf" data-id="${k}" aria-pressed="${NT.f===k}">${t} <span>${cnt(k)}</span></button>`).join('')}</div></div>${L.map(ntItem).join('')||`<div class="empty">${ic('bell',26)}<p>${NT.f==='all'?'Nothing sent yet. Notices you publish show here.':NT.f==='sms'?'No SMS sent yet.':'No portal notices yet.'}</p></div>`}</section>`}
+function ntSubmit(){const B=ntBits(),E={};document.querySelectorAll('.ntc .errmsg').forEach(e=>e.textContent='');
+ if(!NT.portal&&!NT.sms)E.e_ch='Choose the portal, SMS or both.';
+ if(NT.aud==='sel'&&!NT.sel.length)E.e_nta='Choose at least one investor.';
+ else if(NT.sms&&!NT.portal&&!B.smsR.length)E.e_nta='None of the chosen investors can get an SMS: they are all inactive.';
+ if(!NT.t.trim())E.e_nt='Add a title.';
+ if(NT.portal&&!NT.b.trim())E.e_nb='Write the message investors will read in the portal.';
+ if(NT.sms&&!NT.x.trim())E.e_ntx='Write the text message.';else if(NT.sms&&B.over)E.e_ntx='Shorten the SMS to 4 parts or fewer.';
+ const k=Object.keys(E);k.forEach(id=>$('#'+id).textContent=E[id]);
+ if(k.length){const f={e_ch:'#ntp',e_nta:NT.aud==='sel'?'#ntq':'input[name=nta]',e_nt:'#nt',e_nb:'#nb',e_ntx:'#ntx'}[k[0]];const el=$(f);if(el){el.focus({preventScroll:true});el.closest('.nt-s').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}return}
+ if(!NT.sms)return ntPublish();
+ const n=B.smsR.length;modal(`<h3 style="margin-bottom:8px">Send ${n} text ${n===1?'message':'messages'}?</h3><p class="muted">${B.m.seg>1?`Each one is ${B.m.seg} SMS long. `:''}Text messages cannot be recalled once they are sent.${NT.portal?' The portal notice is published at the same time.':''}</p><div class="smsp" style="margin:0 0 22px"><div class="smsp-from">${ic('sms',14)} Sutra Capital</div><div class="smsp-b">${esc(B.px)}</div>${B.pf?`<div class="smsp-for">${B.pf}. Each investor gets their own name.</div>`:''}</div><div class="row" style="justify-content:flex-end"><button class="btn ghost" data-act="mclose">Cancel</button><button class="btn" data-act="ntsend">${B.go}</button></div>`)}
+function ntPublish(){const B=ntBits(),ch=[NT.portal&&'portal',NT.sms&&'sms'].filter(Boolean),t=NT.t.trim();
+ const tp=S.templates.find(x=>x.id===NT.tpl);const n={id:'n'+uid(),title:t,body:NT.portal?NT.b.trim():'',to:NT.aud==='all'?'all':[...NT.sel],date:today(),ch,by:session&&session.name,tpl:tp?tp.name:''};
+ if(NT.sms)n.sms={text:NT.x.trim(),n:B.smsR.length,seg:B.m.seg};
+ S.notices.unshift(n);log(`Published notice: ${t} (${ch.map(c=>c==='sms'?'SMS to '+B.smsR.length:'portal').join(' and ')})`);save();
+ Object.assign(NT,{aud:'all',sel:[],q:'',t:'',b:'',x:'',xe:false,f:'all',tpl:''});render();
+ toast(NT.portal&&NT.sms?`Notice published and ${n.sms.n} SMS sent`:NT.sms?`${n.sms.n} SMS sent`:'Notice published')}
+document.addEventListener('input',e=>{const t=e.target;if(!t.closest||!t.closest('form[data-form=notice]'))return;
+ if(t.id==='nt'||t.id==='nb'){NT[t.id==='nt'?'t':'b']=t.value;if(!NT.xe){NT.x=ntDef();const x=$('#ntx');if(x)x.value=NT.x}const er=$('#e_'+t.id);if(er)er.textContent=''}
+ else if(t.id==='ntx'){NT.x=t.value;NT.xe=NT.x!==ntDef();$('#e_ntx').textContent=''}
+ else if(t.id==='ntq'){NT.q=t.value;$('#ntlist').innerHTML=ntRows()}
+ else return;ntSync()});
+document.addEventListener('change',e=>{const t=e.target;if(!t.closest||!t.closest('form[data-form=notice]'))return;
+ if(t.id==='ntp'||t.id==='nts'){NT[t.id==='ntp'?'portal':'sms']=t.checked;if(!NT.xe){NT.x=ntDef();$('#ntx').value=NT.x}$('#e_ch').textContent=''}
+ else if(t.name==='nta'){NT.aud=t.value;$('#e_nta').textContent=''}
+ else if(t.closest('#ntlist')){const i=NT.sel.indexOf(t.value);if(t.checked&&i<0)NT.sel.push(t.value);if(!t.checked&&i>=0)NT.sel.splice(i,1);$('#e_nta').textContent=''}
+ else return;ntSync()});
+
+/* ----- notice templates (festivals and routine updates) and {name} personalisation ----- */
+const TPL_DEF=[
+ {id:'t_dashain',kind:'occasion',name:'Dashain greetings',ch:['portal','sms'],title:'Happy Dashain from Sutra Capital',
+  body:'Dear {name},\n\nAll of us at Sutra Capital wish you and your family a joyful Bijaya Dashami. May this Dashain bring you good health, happiness and prosperity.\n\nOur office is closed for the Dashain holidays. We will reply to your messages when we return.',
+  sms:'Dear {name}, Sutra Capital wishes you and your family a happy Bijaya Dashami. May this Dashain bring you health, happiness and prosperity.'},
+ {id:'t_tihar',kind:'occasion',name:'Tihar greetings',ch:['portal','sms'],title:'Happy Tihar from Sutra Capital',
+  body:'Dear {name},\n\nWishing you and your family a bright and happy Tihar. May the festival of lights bring you good fortune in the year ahead.\n\nThank you for investing with Sutra Capital.',
+  sms:'Dear {name}, Sutra Capital wishes you a bright and happy Tihar. May the festival of lights bring you good fortune.'},
+ {id:'t_newyear',kind:'occasion',name:'Nepali New Year',ch:['portal','sms'],title:'Happy New Year from Sutra Capital',
+  body:'Dear {name},\n\nHappy Nepali New Year! Thank you for your trust in Sutra Capital over the past year. We wish you a healthy and prosperous year ahead.',
+  sms:'Dear {name}, happy Nepali New Year from Sutra Capital. Thank you for your trust. Wishing you a prosperous year ahead.'},
+ {id:'t_value',kind:'update',name:'Share value updated',ch:['portal','sms'],title:'Your share value has been updated',
+  body:'Dear {name},\n\nWe have updated the Sutra Capital share value. Sign in to your investor portal to see your latest holding value and the date and time of the update.',
+  sms:'Dear {name}, the Sutra Capital share value has been updated. Sign in to your investor portal to see your latest holding value.'}];
+if(!Array.isArray(S.templates))S.templates=TPL_DEF.map(t=>({...t,ch:[...t.ch]}));
+const ntP=(t,i)=>String(t||'').replace(/\{name\}/gi,i&&i.name?i.name:'Investor');
+const ntTok=t=>esc(t).replace(/\{name\}/gi,'<span class="tok">name</span>');
+const tplCh=t=>t.ch.length===2?'Portal and SMS':t.ch[0]==='sms'?'SMS only':'Portal only';
+const tplIcon=t=>`<span class="tplc-i${t.kind==='occasion'?'':' up'}">${ic(t.kind==='occasion'?'gift':'doc',17)}</span>`;
+const ntRefresh=()=>{const f=$('form[data-form=notice]');if(f)f.outerHTML=ntForm()};
+function tplApply(id){const t=S.templates.find(x=>x.id===id);if(!t)return;
+ Object.assign(NT,{t:t.title,b:t.body,portal:t.ch.includes('portal'),sms:t.ch.includes('sms'),tpl:t.id});NT.x=t.sms||ntDef();NT.xe=NT.x!==ntDef();
+ ntRefresh();const n=$('#nt');if(n)n.closest('.nt-s').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});toast(`“${t.name}” added. Check it, then send.`)}
+function tplMan(){modal(`<div class="row between"><h3 style="margin:0">Templates</h3><button class="btn ghost icon" data-act="mclose" aria-label="Close">${ic('x')}</button></div><p class="muted" style="margin:6px 0 0;font-size:14px">Ready-made messages for festivals and routine updates. Pick one in New notice to fill the form.</p>
+ <div class="tpll">${S.templates.map(t=>`<div class="tplr">${tplIcon(t)}<div class="tplr-t"><b>${esc(t.name)}</b><small>${tplCh(t)}</small></div><button type="button" class="btn ghost icon sm" data-act="tpledit" data-id="${t.id}" aria-label="Edit ${esc(t.name)}">${ic('edit',15)}</button><button type="button" class="btn ghost icon sm del" data-act="tpldel" data-id="${t.id}" aria-label="Delete ${esc(t.name)}">${ic('trash',15)}</button></div>`).join('')||'<div class="empty" style="padding:28px 16px">No templates yet.</div>'}</div>
+ <button type="button" class="btn" style="width:100%" data-act="tplnew">${ic('plus',16)} New template</button>`,true)}
+function tplForm(t,from){t=t||{kind:'occasion',ch:['portal','sms'],name:'',title:'',body:'',sms:''};
+ const chk=(id,i,l,on)=>`<label class="chc"><input type="checkbox" id="${id}"${on?' checked':''}><span class="chc-i">${ic(i,17)}</span><span class="chc-t"><b>${l}</b></span><span class="chc-k">${ic('check',13)}</span></label>`;
+ modal(`<div class="row between"><h3 style="margin:0">${t.id?'Edit template':'New template'}</h3><button class="btn ghost icon" data-act="mclose" aria-label="Close">${ic('x')}</button></div>
+ <form class="tplf ntc" data-form="tpl" data-id="${t.id||''}" data-from="${from||''}" novalidate style="padding:0;margin-top:18px">
+ <div class="field"><label for="tn">Template name</label><input class="inp" id="tn" maxlength="40" value="${esc(t.name)}" placeholder="Dashain greetings"><div class="errmsg" id="e_tn" role="alert"></div></div>
+ <div class="field"><label id="tkl">Type</label><div class="seg" role="radiogroup" aria-labelledby="tkl"><label><input type="radio" name="tk" value="occasion"${t.kind==='occasion'?' checked':''}><span>${ic('gift',15)} Festival or occasion</span></label><label><input type="radio" name="tk" value="update"${t.kind!=='occasion'?' checked':''}><span>${ic('doc',15)} Update</span></label></div></div>
+ <div class="field"><label>Send as</label><div class="chs">${chk('tcp','bell','Portal',t.ch.includes('portal'))}${chk('tcs','sms','SMS',t.ch.includes('sms'))}</div><div class="errmsg" id="e_tc" role="alert"></div></div>
+ <div class="tokh">${ic('user',14)}<span>Type <span class="tok">{name}</span> where each investor’s name should go.</span></div>
+ <div class="field"><label for="tt">Title</label><input class="inp" id="tt" maxlength="90" value="${esc(t.title)}"><div class="errmsg" id="e_tt" role="alert"></div></div>
+ <div class="field"><label for="tb">Portal message</label><textarea class="inp" id="tb" rows="6" maxlength="2000">${esc(t.body)}</textarea><div class="errmsg" id="e_tb" role="alert"></div></div>
+ <div class="field"><label for="tx">SMS text</label><textarea class="inp" id="tx" rows="4">${esc(t.sms)}</textarea><div class="smsm" id="txm"></div><div class="errmsg" id="e_tx" role="alert"></div></div>
+ <button class="btn" style="width:100%">${t.id?'Save changes':'Save template'}</button></form>`,true);tplMeta()}
+function tplMeta(){const x=$('#tx'),m=$('#txm');if(!x||!m)return;const i=smsInfo(ntP(x.value.trim(),{name:'Sita Sharma'}));m.innerHTML=`<span><b>${i.len}</b> characters · <b>${i.seg||1}</b> SMS</span><span>${/\{name\}/i.test(x.value)?'Counted with a sample name':i.uni?'70 characters per SMS':'160 characters per SMS'}</span>`}
+function tplSave(f){const v=id=>$('#'+id).value.trim(),ch=[$('#tcp').checked&&'portal',$('#tcs').checked&&'sms'].filter(Boolean),E={};
+ f.querySelectorAll('.errmsg').forEach(e=>e.textContent='');
+ if(!v('tn'))E.e_tn='Give the template a name.';else if(S.templates.some(t=>t.id!==f.dataset.id&&t.name.toLowerCase()===v('tn').toLowerCase()))E.e_tn='A template with this name already exists.';
+ if(!ch.length)E.e_tc='Choose the portal, SMS or both.';
+ if(!v('tt'))E.e_tt='Add a title.';
+ if(ch.includes('portal')&&!v('tb'))E.e_tb='Write the portal message.';
+ if(ch.includes('sms')&&!v('tx'))E.e_tx='Write the SMS text.';
+ const k=Object.keys(E);if(k.length){k.forEach(id=>$('#'+id).textContent=E[id]);const el=$('#'+{e_tn:'tn',e_tc:'tcp',e_tt:'tt',e_tb:'tb',e_tx:'tx'}[k[0]]);if(el)el.focus();return}
+ const d={name:v('tn'),kind:(f.querySelector('input[name=tk]:checked')||{}).value||'occasion',ch,title:v('tt'),body:v('tb'),sms:v('tx')};
+ let t=S.templates.find(x=>x.id===f.dataset.id);if(t)Object.assign(t,d);else{t={id:'t'+uid(),...d};S.templates.push(t)}
+ log((f.dataset.id?'Edited':'Added')+' notice template: '+d.name);save();ntRefresh();
+ if(f.dataset.from==='man')tplMan();else mclose();toast(f.dataset.id?'Template saved':'Template added')}
+document.addEventListener('input',e=>{const t=e.target;if(!t.closest||!t.closest('form[data-form=tpl]'))return;if(t.id==='tx')tplMeta();const er=$('#e_'+t.id);if(er)er.textContent=''});
+document.addEventListener('change',e=>{const t=e.target;if((t.id==='tcp'||t.id==='tcs')&&$('#e_tc'))$('#e_tc').textContent=''});
+document.addEventListener('focusin',e=>{const id=e.target.id;if(id==='nt'||id==='nb'||id==='ntx')NT.lf=id});
 /* ================= modals ================= */
 let lastFocus=null;
 function modal(h,drawer){mclose();lastFocus=document.activeElement;const m=document.createElement('div');m.className='mod'+(drawer?' drawer':'');m.innerHTML=`<div class="panel" role="dialog" aria-modal="true">${h}</div>`;m.addEventListener('mousedown',e=>{if(e.target===m)m.remove()});const ttl=m.querySelector('h3');if(ttl){ttl.id='modal-title';m.querySelector('.panel').setAttribute('aria-labelledby','modal-title')}document.body.appendChild(m);const f=m.querySelector('input,textarea,select');f&&f.focus();return m}
@@ -1749,7 +2000,7 @@ function render(){
   const tab=p[1]||'overview';
   const inv=S.investors.find(i=>i.id===session.id);
   h=pPortal(tab);
-  if(tab==='notices'){S.seen[inv.id]=S.notices.filter(n=>n.to==='all'||(Array.isArray(n.to)&&n.to.includes(inv.id))).map(n=>n.id);save()}
+  if(tab==='notices'){S.seen[inv.id]=S.notices.filter(n=>ntFor(n,inv.id)).map(n=>n.id);save()}
   document.body.classList.add('secure');$('#wm').textContent=WATERMARK?Array(150).fill(`${inv.name} · ${inv.phone} · ${new Date().toLocaleString()}`).join('   '):'';resetIdle()}
  else if(r==='admin'){if(!session||session.role==='investor')return location.hash='#/admin-login';if(p[2]!==dsub){dtab='a';dsub=p[2]}h=pAdmin(p[1],p[2])}
  else if(r==='admin-login')h=aLogin();
@@ -1830,7 +2081,8 @@ document.addEventListener('submit',e=>{const f=e.target.closest('[data-form]');i
   if(!r)E.tsr='Enter a reason.';
   if(Object.keys(E).length){showErrs('form[data-form=tsf]',E);return}
   const old=S.sutra.totalShares;authGate(()=>{S.sutra.totalShares=n;log('Sutra Capital total shares changed from '+fmt(old)+' to '+fmt(n)+' ('+r+')');save();render();toast('Total shares updated')},'Confirm change')}
- if(k==='notice'){const t=$('#nt').value.trim(),b=$('#nb').value.trim();if(!t||!b)return toast('Title and message are required',false);const sel=[...$('#na').selectedOptions].map(o=>o.value);const to=sel.includes('all')||!sel.length?'all':sel;S.notices.unshift({id:'n'+uid(),title:t,body:b,to,date:today()});log('Published notice: '+t);save();render();toast('Notice published')}
+ if(k==='notice'){ntSubmit();return}
+ if(k==='tpl'){tplSave(f);return}
  if(k==='invf'){if(invN<4){invNext();return}const id=f.dataset.id,{E,D}=invCheck(id);if(Object.keys(E).length){const n=Math.min(...Object.keys(E).map(invStepOf).filter(Boolean));if(n&&n!==invN)invGo(n,n<invN?-1:1,true);invShow(E);toast('Please fix the highlighted fields',false);return}
   const raw=$('#ish').value.trim(),sh=raw===''?0:+raw;if(!/^\d*$/.test(raw))return showErrs('form[data-form=invf]',{ish:'Enter whole shares (0 or more).'});
   const old=id?S.investors.find(x=>x.id===id):null,pv=old?(+old.shares||0):0,hc=!!old&&pv!==sh,oth=sharesTot()-pv;if(oth+sh>sutraTS())return showErrs('form[data-form=invf]',{ish:'Sutra Capital has '+fmt(sutraTS())+' shares in total and other investors hold '+fmt(oth)+'. At most '+fmt(Math.max(0,sutraTS()-oth))+' can be set.'});
@@ -1898,7 +2150,22 @@ ${ifld('ito','Tole / street',`<input class="inp" id="ito" maxlength="60" value="
  if(a==='invstep'){const n=+el.dataset.n;if(n!==invN&&(invFree||n<=invMax))invGo(n,n<invN?-1:1)}
  if(a==='invphotorm'){invPhoto='';const p=$('#iprevp');if(p)p.innerHTML='<span class="faint">No photo</span>';phSync()}
  if(a==='saveprices'){let ch=0,bad=0,lc=0,mc=0;Object.keys(PD).forEach(id=>{const c2=co(id);if(!c2)return;const v2=+PD[id];if(PD[id]===''||!Number.isFinite(v2)||v2<0){bad++;return}if(v2!==price(id)&&S.hist[id]){S.hist[id].push(v2);S.hist[id]=S.hist[id].slice(-8);ch++;if(c2.listed)lc++;else mc++}delete PD[id]});if(bad&&!ch)return toast('Enter a valid value (0 or more)',false);if(lc)S.nepseTime=now();if(mc)S.priceTime=now();if(!ch){S.priceTime=S.priceTime||now()}log('Saved share values: '+lc+' listed, '+mc+' not listed');save();render();toast(bad?`Saved ${ch}. ${bad} invalid ${bad===1?'value was':'values were'} skipped`:'Values saved and time-stamped')}
- if(a==='delnotice')confirmBox('Delete this notice?','Investors will no longer see it.','dodelnotice',id,'Delete');
+ if(a==='delnotice'){const n=S.notices.find(x=>x.id===id)||{},p=ntCh(n).includes('portal');confirmBox('Delete this notice?',n.sms?(p?'Investors will no longer see it in the portal. ':'It will be removed from this list. ')+'Text messages already sent cannot be recalled.':'Investors will no longer see it.','dodelnotice',id,'Delete')}
+ if(a==='ntall'){const ids=ntShown().map(i=>i.id),on=ids.length&&ids.every(x=>NT.sel.includes(x));NT.sel=on?NT.sel.filter(x=>!ids.includes(x)):[...new Set([...NT.sel,...ids])];$('#ntlist').innerHTML=ntRows();$('#e_nta').textContent='';ntSync()}
+ if(a==='ntrm'){NT.sel=NT.sel.filter(x=>x!==id);const c=document.querySelector(`#ntlist input[value="${id}"]`);if(c)c.checked=false;ntSync();const q=$('#ntq');if(q)q.focus({preventScroll:true})}
+ if(a==='ntclr'){NT.sel=[];$('#ntlist').innerHTML=ntRows();ntSync()}
+ if(a==='ntcopy'){NT.xe=false;NT.x=ntDef();$('#ntx').value=NT.x;ntSync();$('#ntx').focus()}
+ if(a==='ntf'){NT.f=id;$('#nthist').outerHTML=ntHist();const b=document.querySelector(`#nthist [data-act=ntf][data-id="${id}"]`);if(b)b.focus()}
+ if(a==='ntsend'){mclose();ntPublish()}
+ if(a==='tpluse'){if((NT.t.trim()||NT.b.trim()||NT.xe)&&NT.tpl!==id){const t=S.templates.find(x=>x.id===id);modal(`<h3>Replace your draft?</h3><p class="muted">“${esc(t.name)}” will replace the title and messages you have written. Who it goes to stays the same.</p><div class="row" style="justify-content:flex-end"><button class="btn ghost" data-act="mclose">Keep my draft</button><button class="btn" data-act="tplgo" data-id="${id}">Use template</button></div>`)}else tplApply(id)}
+ if(a==='tplgo'){mclose();tplApply(id)}
+ if(a==='tplman')tplMan();
+ if(a==='tplnew')tplForm(null,el.closest('.mod')?'man':'');
+ if(a==='tpledit')tplForm(S.templates.find(x=>x.id===id),'man');
+ if(a==='tplsave')tplForm({kind:'occasion',ch:[NT.portal&&'portal',NT.sms&&'sms'].filter(Boolean),name:'',title:NT.t.trim(),body:NT.b.trim(),sms:NT.x.trim()});
+ if(a==='tpldel'){const t=S.templates.find(x=>x.id===id);modal(`<h3>Delete “${esc(t.name)}”?</h3><p class="muted">Notices already sent from it are not affected.</p><div class="row" style="justify-content:flex-end"><button class="btn ghost" data-act="tplman">Cancel</button><button class="btn danger" data-act="dotpldel" data-id="${id}">Delete</button></div>`)}
+ if(a==='dotpldel'){const t=S.templates.find(x=>x.id===id);S.templates=S.templates.filter(x=>x.id!==id);if(NT.tpl===id)NT.tpl='';log('Deleted notice template: '+(t?t.name:''));save();ntRefresh();tplMan()}
+ if(a==='ntname'){const f=$('#'+(NT.lf&&!$('#'+NT.lf).closest('[hidden]')?NT.lf:NT.portal?'nb':'ntx'));if(f){const a0=f.selectionStart??f.value.length,a1=f.selectionEnd??a0;f.setRangeText('{name}',a0,a1,'end');f.focus();f.dispatchEvent(new Event('input',{bubbles:true}))}}
  if(a==='dodelnotice'){S.notices=S.notices.filter(n=>n.id!==id);log('Deleted a notice');save();mclose();render()}
  if(a==='herorm'){delete S.site.heroImg;log('Home picture reset to default');save();toast('Default picture restored');render()}
  if(a==='headrst'){delete S.site.heading;log('Home headline reset');save();toast('Headline reset');render()}
