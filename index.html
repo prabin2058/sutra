@@ -421,7 +421,7 @@ body.secure{--surface:#fff;background:#eef1f7}
 .db-tip.r{transform:translate(calc(-100% + 16px),calc(-100% - 12px))}.db-tip.r:after{left:auto;right:11px;transform:rotate(45deg)}
 .db-tip.l{transform:translate(-16px,calc(-100% - 12px))}.db-tip.l:after{left:11px;transform:rotate(45deg)}
 .db-panels{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
-.db-p.card{padding:0;border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.db-p.card{padding:0;border-radius:24px;overflow:visible;display:flex;flex-direction:column}
 .db-ph{display:flex;align-items:center;gap:14px;padding:22px 24px 0}
 .db-ph .ntic{width:44px;height:44px}
 .db-ph b{font:700 26px/1 var(--f-disp);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
@@ -1282,6 +1282,79 @@ footer.site .ff-links a{font-weight:400;font-size:14.5px;letter-spacing:.005em}
 
 /* Company page: its details sink behind the footer, like Insights on the home page */
 main .codet{transform-origin:50% 0;will-change:transform,opacity}
+
+/* ============ ADMIN REFRESH: light sidebar with a gliding pill, flat cards, custom dropdowns ============ */
+.adm{--page:#f4f6fb;--ink-soft:#4a5164;--hov:#eff2f9;--tint:color-mix(in srgb,var(--brand) 8%,#fff)}
+.adm main,body.secure{background:var(--page)}
+.adm aside{background:#fff;color:var(--ink-soft);padding:20px 14px;isolation:isolate;border-right:0}
+.adm aside .logo.dk{--wm:var(--brand);--k2:var(--brand)}
+.adm aside .logo{color:var(--brand);padding:4px 10px 22px}
+.adm aside a.m{color:var(--ink-soft);font-size:15px;font-weight:500;min-height:44px;padding:0 14px;border-radius:12px;margin-bottom:3px;position:relative;z-index:1;transition:background .25s var(--expo),color .25s}
+.adm aside a.m svg{color:#7b8296;transition:color .25s,transform .6s var(--spring)}
+.adm aside a.m:hover{background:var(--hov);color:var(--ink);translate:none}
+.adm aside a.m:hover svg{transform:scale(1.08);color:var(--brand)}
+.adm aside a.m.on,.adm aside a.m.on:hover{background:transparent;color:#fff;font-weight:600}
+.adm aside a.m.on svg{color:#fff;transform:none}
+.adm aside a.m.on:before{display:none}
+/* one pill glides between items */
+.adm aside:before{content:"";position:absolute;z-index:0;left:14px;right:14px;top:0;height:var(--hh,44px);transform:translateY(var(--t,0));border-radius:12px;background:var(--brand);opacity:var(--po,0);pointer-events:none}
+.adm aside.pill-go:before{transition:transform .55s var(--spring),height .3s var(--expo),opacity .2s}
+.atb{background:#fff;border-bottom:0}
+/* cards: flat, no shadow, soft corners */
+.adm .card,.adm .mo-fx.hot,body.secure .card,body.secure .mo-fx.hot{box-shadow:none!important}
+.adm .card{border-radius:20px}
+.db-hero.card,.db-p.card,.db-l.card{border-radius:24px}
+.adm .mo-fx.hot{translate:0 -2px}
+.adm .card:has(.cs.open),.mod .cs.open{z-index:6}.adm .card:has(.cs.open){position:relative}
+/* tabs: calmer underline, smooth colour */
+.db-tabs button{transition:color .25s,border-color .35s var(--expo);border-bottom-width:2px}
+.db-tabs button[aria-selected=true]{color:var(--brand);font-weight:700}
+/* lists and tables: tidy rows, soft hover, no gold bar */
+.adm table.data th{font-size:11.5px;letter-spacing:.07em;color:#7b8296;font-weight:600;padding:12px 16px;border-bottom:1px solid var(--line);background:transparent}
+.adm table.data td{padding:13px 16px;border-bottom:1px solid #eef1f7;font-size:14.5px;vertical-align:middle}
+.adm table.data tbody tr{transition:background .2s}
+.adm table.data tbody tr:hover{background:#f7f9fd}
+.adm table.data tbody tr:hover td:first-child,.adm table.data tbody td:first-child{box-shadow:none}
+.adm table.data tr:last-child td{border-bottom:0}
+.adm table.data td:first-child{font-weight:600}
+.adm table.data td.act{white-space:nowrap}
+.adm table.data td.act .btn.sm:not(.icon){min-width:104px;justify-content:center}
+.adm table.data td.act .btn.icon{margin-right:6px}
+.db-per{transition:background-color .2s}.db-per:hover{background:var(--hov)}
+.adm .pill{font-size:12px;font-weight:600;padding:3px 10px}
+/* custom dropdown */
+.cs{position:relative;display:inline-block;vertical-align:middle;max-width:100%}
+.cs>select{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;margin:0}
+.cs-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;height:40px;padding:0 12px 0 16px;border:1px solid var(--line2);border-radius:999px;background:#fff;color:var(--ink);font:500 14px var(--f-ui);cursor:pointer;text-align:left;white-space:nowrap;transition:border-color .2s,background .2s,box-shadow .2s}
+.cs-btn:hover{border-color:#b5bdd2;background:#fbfcfe}
+.cs.open .cs-btn,.cs-btn:focus-visible{border-color:var(--brand);outline:0;box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 14%,transparent)}
+.cs-btn span{overflow:hidden;text-overflow:ellipsis}
+.cs-btn svg{flex:none;color:#7b8296;transition:transform .35s var(--spring)}
+.cs.open .cs-btn svg{transform:rotate(180deg)}
+.cs.dis .cs-btn{opacity:.55;cursor:not-allowed}
+.cs.f{display:block}.cs.f .cs-btn{height:46px;padding:0 16px 0 22px;font-size:15px}
+.cs.err .cs-btn{border-color:var(--bad)}
+.cs-menu{position:absolute;z-index:var(--z-overlay);top:calc(100% + 6px);left:0;min-width:100%;width:max-content;max-width:min(320px,86vw);max-height:288px;overflow:auto;padding:6px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 32px -16px rgba(0,26,92,.22);opacity:0;visibility:hidden;transform:translateY(-6px) scale(.97);transform-origin:top left;transition:opacity .16s ease-out,transform .22s var(--expo),visibility 0s .22s}
+.cs.up .cs-menu{top:auto;bottom:calc(100% + 6px);transform-origin:bottom left}
+.cs.open .cs-menu{opacity:1;visibility:visible;transform:none;transition:opacity .16s ease-out,transform .28s var(--spring),visibility 0s}
+.cs-opt{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:38px;padding:0 12px;border-radius:10px;font:500 14px var(--f-ui);color:var(--ink-soft);cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+.cs-opt.act{background:var(--hov);color:var(--ink)}
+.cs-opt[aria-selected=true]{background:var(--tint);color:var(--brand);font-weight:700}
+.cs-opt svg{flex:none;color:var(--brand)}
+.cs-opt[aria-disabled=true]{opacity:.45;cursor:not-allowed}
+.cs:has(>select[hidden]){display:none}
+.toolbar .cs{min-width:170px}
+@media(max-width:900px){
+ .adm aside:before{display:none}
+ .adm aside a.m{min-height:0;padding:9px 16px;font-size:14.5px}
+ .adm aside a.m.on,.adm aside a.m.on:hover{background:var(--brand);color:#fff}
+ .adm aside .logo.dk{--wm:var(--brand)}
+ .adm aside{border-bottom:1px solid var(--line)}
+}
+.adm table.data td:first-child .row{flex-wrap:nowrap}
+.adm table.data td:first-child b{white-space:nowrap}
+@media(max-width:720px){.adm table.data th,.adm table.data td{padding-left:12px;padding-right:12px}.toolbar .cs{width:100%;max-width:none}.toolbar .cs:has(#ifl){display:none}}
+@media(prefers-reduced-motion:reduce){.adm aside.pill-go:before,.cs-menu,.cs-btn svg{transition:none}}
 </style>
 </head>
 <body>
@@ -2540,6 +2613,58 @@ function pillarInit(){if(window.__plAC)window.__plAC.abort();const box=document.
  cards.forEach((c,k)=>{c.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!stacked())set(k)},o);c.addEventListener('pointerdown',e=>{if(stacked())set(k)},o)});
  box.addEventListener('pointerleave',()=>{if(!stacked())set(1)},o);
  addEventListener('scroll',req,{passive:true,signal:ac.signal});addEventListener('resize',req,o);pick()}
+/* admin refresh: a pill that glides between sidebar items, and custom dropdowns that replace native selects */
+(()=>{
+ const CHEV='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+ const CHK='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+ let lastT=null,openCs=null;
+ const pill=()=>{const a=document.querySelector('.adm aside');if(!a){lastT=null;return}if(a.dataset.pl)return;a.dataset.pl='1';
+  const on=a.querySelector('a.m.on');if(!on)return;const to=on.offsetTop;
+  a.style.setProperty('--hh',on.offsetHeight+'px');a.style.setProperty('--po',1);
+  if(lastT!=null&&lastT!==to){a.style.setProperty('--t',lastT+'px');a.getBoundingClientRect();a.classList.add('pill-go');a.style.setProperty('--t',to+'px')}
+  else{a.style.setProperty('--t',to+'px');requestAnimationFrame(()=>a.classList.add('pill-go'))}
+  lastT=to};
+ const closeCs=()=>{if(!openCs)return;openCs.w.classList.remove('open');openCs.b.setAttribute('aria-expanded','false');openCs=null};
+ const enh=sel=>{
+  if(sel.multiple){sel.dataset.cs='x';return}
+  sel.dataset.cs='1';
+  const w=document.createElement('span');w.className='cs'+(sel.classList.contains('inp')&&sel.closest('.field,form')?' f':'');
+  const mw=getComputedStyle(sel).maxWidth;if(mw&&mw!=='none')w.style.maxWidth=mw;
+  sel.parentNode.insertBefore(w,sel);w.appendChild(sel);sel.tabIndex=-1;sel.setAttribute('aria-hidden','true');
+  const b=document.createElement('button');b.type='button';b.className='cs-btn';b.setAttribute('aria-haspopup','listbox');b.setAttribute('aria-expanded','false');
+  const lb=sel.getAttribute('aria-label')||(sel.id&&(document.querySelector('label[for="'+sel.id+'"]')||{}).textContent)||'';if(lb)b.setAttribute('aria-label',lb.trim());
+  const txt=document.createElement('span');b.append(txt);b.insertAdjacentHTML('beforeend',CHEV);
+  const menu=document.createElement('div');menu.className='cs-menu';menu.setAttribute('role','listbox');if(lb)menu.setAttribute('aria-label',lb.trim());
+  w.append(b,menu);
+  let act=0;
+  const sync=()=>{const o=sel.options[sel.selectedIndex];txt.textContent=o?o.textContent:'';b.disabled=sel.disabled;w.classList.toggle('dis',sel.disabled);w.classList.toggle('err',sel.classList.contains('err'))};
+  const mark=()=>{[...menu.children].forEach((c,i)=>c.classList.toggle('act',i===act));const c=menu.children[act];if(c)c.scrollIntoView({block:'nearest'})};
+  const open=()=>{if(w.classList.contains('open')||sel.disabled)return;closeCs();
+   menu.innerHTML='';[...sel.options].forEach((o,i)=>{const d=document.createElement('div');d.className='cs-opt';d.setAttribute('role','option');d.dataset.i=i;d.setAttribute('aria-selected',o.selected);if(o.disabled)d.setAttribute('aria-disabled','true');const s=document.createElement('span');s.textContent=o.textContent;d.append(s);if(o.selected)d.insertAdjacentHTML('beforeend',CHK);menu.append(d)});
+   const r=w.getBoundingClientRect();w.classList.toggle('up',innerHeight-r.bottom<300&&r.top>innerHeight-r.bottom);
+   act=Math.max(0,sel.selectedIndex);w.classList.add('open');b.setAttribute('aria-expanded','true');openCs={w,b};mark()};
+  const pick=i=>{const o=sel.options[i];if(!o||o.disabled)return;const ch=sel.selectedIndex!==i;sel.selectedIndex=i;closeCs();b.focus();sync();if(ch)sel.dispatchEvent(new Event('change',{bubbles:true}))};
+  b.addEventListener('click',()=>w.classList.contains('open')?closeCs():open());
+  b.addEventListener('keydown',e=>{const isOpen=w.classList.contains('open'),n=sel.options.length;
+   if(e.key==='Escape'&&isOpen){e.preventDefault();e.stopPropagation();closeCs();return}
+   if(e.key==='Tab'){closeCs();return}
+   if(['ArrowDown','ArrowUp','Home','End','Enter',' '].includes(e.key)){e.preventDefault();
+    if(!isOpen){open();return}
+    if(e.key==='Enter'||e.key===' ')pick(act);else{act=e.key==='ArrowDown'?Math.min(n-1,act+1):e.key==='ArrowUp'?Math.max(0,act-1):e.key==='Home'?0:n-1;mark()}return}
+   if(e.key.length===1&&!e.metaKey&&!e.ctrlKey){const k=e.key.toLowerCase(),L=[...sel.options],i=L.findIndex((o,j)=>j>act&&o.textContent.trim().toLowerCase().startsWith(k)),j=i>-1?i:L.findIndex(o=>o.textContent.trim().toLowerCase().startsWith(k));if(j>-1){if(isOpen){act=j;mark()}else pick(j)}}});
+  menu.addEventListener('mousedown',e=>e.preventDefault());
+  menu.addEventListener('mousemove',e=>{const o=e.target.closest('.cs-opt');if(o&&+o.dataset.i!==act){act=+o.dataset.i;mark()}});
+  menu.addEventListener('click',e=>{const o=e.target.closest('.cs-opt');if(o)pick(+o.dataset.i)});
+  b.addEventListener('blur',()=>setTimeout(()=>{if(openCs&&openCs.b===b&&document.activeElement!==b)closeCs()},0));
+  sel.addEventListener('focus',()=>b.focus());
+  new MutationObserver(sync).observe(sel,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled','class']});
+  sync()};
+ document.addEventListener('pointerdown',e=>{if(openCs&&!openCs.w.contains(e.target))closeCs()},true);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCs()});
+ addEventListener('hashchange',closeCs);
+ let q=0;const scan=()=>{q=0;document.querySelectorAll('.adm select:not([data-cs]),.mod select:not([data-cs])').forEach(enh);pill()};
+ new MutationObserver(()=>{if(!q)q=requestAnimationFrame(scan)}).observe(document.body,{childList:true,subtree:true});
+ scan()})();
 render();
 </script>
 </body>
