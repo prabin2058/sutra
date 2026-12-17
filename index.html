@@ -1354,6 +1354,25 @@ main .codet{transform-origin:50% 0;will-change:transform,opacity}
 .adm table.data td:first-child .row{flex-wrap:nowrap}
 .adm table.data td:first-child b{white-space:nowrap}
 @media(max-width:720px){.adm table.data th,.adm table.data td{padding-left:12px;padding-right:12px}.toolbar .cs{width:100%;max-width:none}.toolbar .cs:has(#ifl){display:none}}
+/* hero cards: plain white, like the reference KPI cards */
+.db-hero.card.db-navy,.db-hero.card.db-blue,.db-hero.card.db-gold{background:#fff;color:var(--ink)}
+.db-hero.card{border-radius:20px;min-height:164px}
+.db-navy:after{display:none}
+.db-hero .db-chip{background:#eef2ff;color:var(--brand)}
+.db-gold .db-chip{background:#fff6d6;color:#8a6a00}
+.db-hero .db-num{color:var(--ink)}
+.db-hero .db-lbl,.db-navy .db-lbl,.db-blue .db-lbl,.db-gold .db-lbl{color:var(--ink-soft);font-weight:500}
+.db-hero .db-sub,.db-navy .db-sub,.db-blue .db-sub,.db-gold .db-sub{color:var(--ink3)}
+.db-gold .db-sub b{color:var(--ink)}
+.db-hero .delta.up,.db-navy .delta.up{color:#1f7a4d}
+.db-hero .delta.dn,.db-navy .delta.dn{color:#b3382c}
+.db-hero .delta.fl,.db-navy .delta.fl{color:var(--ink3)}
+/* borderless search and filter pills on the grey page */
+.adm .toolbar .inp,.adm .search .inp,.adm .cs-btn{border-color:transparent}
+.adm .cs-btn:hover{border-color:transparent;background:#fff}
+.adm .toolbar .inp:focus,.adm .search .inp:focus{border-color:transparent;box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 14%,transparent)}
+.adm .cs.open .cs-btn,.adm .cs-btn:focus-visible{border-color:transparent}
+.adm .db-p .cs-btn{background:#f4f6fb}.adm .db-p .cs-btn:hover{background:#eef1f8}
 @media(prefers-reduced-motion:reduce){.adm aside.pill-go:before,.cs-menu,.cs-btn svg{transition:none}}
 </style>
 </head>
