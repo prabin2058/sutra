@@ -259,16 +259,18 @@ body.secure{--surface:#fff;background:#eef1f7}
 .nt-s{border:0;margin:24px 0 0;padding:0;min-width:0}
 .nt-s>legend{float:left;width:100%;padding:0;margin-bottom:12px;font-size:15px;font-weight:700;color:var(--ink)}
 .nt-s>legend+*{clear:both}
-.chs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.chc{position:relative;display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line2);border-radius:18px;cursor:pointer;background:#fff;transition:border-color .15s ease-out,background-color .15s ease-out,box-shadow .15s ease-out}
-.chc:hover{border-color:var(--brand2)}
+.chs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chc{position:relative;display:flex;gap:14px;align-items:center;padding:16px 18px 16px 16px;border:1.5px solid transparent;border-radius:22px;cursor:pointer;background:#f5f7fb;transition:border-color .18s ease-out,background-color .18s ease-out,box-shadow .18s ease-out}
+.chc:hover{background:#eef1f7}
 .chc input,.seg input,.pk input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
-.chc-i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--sunk);color:var(--brand);flex:none;transition:background-color .15s ease-out,color .15s ease-out}
-.chc-t{min-width:0;flex:1}.chc-t b{display:block;font-size:15px;font-weight:700;line-height:1.3}.chc-t small{display:block;color:var(--ink3);font-size:13px;line-height:1.4;margin-top:2px}
+.ti{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex:none}
+.ti.mint{background:#e4f5ed;color:#2a9468}.ti.blue{background:#eaf1ff;color:#3567dc}.ti.violet{background:#f2ecff;color:#7c3aed}.ti.amber{background:#fdf2d6;color:#a8700c}.ti.navy{background:#e9edf6;color:var(--brand)}
+.chc-t{min-width:0;flex:1}.chc-t b{display:block;font-size:16px;font-weight:700;line-height:1.3;letter-spacing:-.01em}.chc-t small{display:block;color:var(--ink3);font-size:13.5px;line-height:1.4;margin-top:2px}
 .chc-k,.pk-k{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line2);display:grid;place-items:center;color:transparent;flex:none;transition:background-color .15s ease-out,border-color .15s ease-out,color .15s ease-out}
-.chc-k{margin-top:2px}
-.chc:has(input:checked){border-color:var(--brand);background:color-mix(in srgb,var(--brand) 4%,#fff);box-shadow:inset 0 0 0 1px var(--brand)}
-.chc:has(input:checked) .chc-i{background:var(--brand);color:#fff}
+.chc-k{width:22px;height:22px;border-radius:50%;align-self:flex-start;background:#fff}
+
+.chc:has(input:checked){background:#fff;border-color:var(--brand);box-shadow:0 10px 24px -16px rgba(0,38,121,.45)}
+
 .chc:has(input:checked) .chc-k,.pk:has(input:checked) .pk-k{background:var(--brand);border-color:var(--brand);color:#fff}
 .chc:has(input:focus-visible){outline:3px solid var(--brass);outline-offset:2px}
 .seg{display:inline-flex;flex-wrap:wrap;padding:4px;background:var(--sunk);border-radius:999px;gap:2px}
@@ -341,14 +343,15 @@ body.secure{--surface:#fff;background:#eef1f7}
 .tplb-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
 .tplb-h span{font-size:15px;font-weight:700}
 .tpls{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;margin:0 -2px;scroll-snap-type:x proximity;overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);padding-right:28px}
-.tplc{flex:0 0 200px;min-height:96px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;padding:14px;border:1px solid var(--line2);border-radius:18px;background:#fff;font:inherit;color:var(--ink);cursor:pointer;transition:border-color .15s ease-out,background-color .15s ease-out,box-shadow .15s ease-out,transform .15s ease-out}
-.tplc:hover{border-color:var(--brand2);transform:translateY(-1px)}
-.tplc:active{transform:none}
-.tplc b{display:block;font-size:14px;font-weight:700;line-height:1.3}
-.tplc>span{display:block;min-width:0;width:100%}.tplc small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;line-height:1.4;color:var(--ink3);margin-top:4px}
-.tplc.on{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand);background:color-mix(in srgb,var(--brand) 4%,#fff)}
-.tplc.add{border-style:dashed;justify-content:center;align-items:center;color:var(--ink2);font-weight:600;font-size:14px;background:transparent;flex-direction:row;gap:8px}
-.tplc.add:hover{color:var(--brand);background:#fff}
+.tplc{flex:0 0 272px;scroll-snap-align:start;display:flex;flex-direction:row;align-items:center;gap:14px;text-align:left;padding:16px 18px 16px 16px;border:1.5px solid transparent;border-radius:22px;background:#f5f7fb;font:inherit;color:var(--ink);cursor:pointer;transition:border-color .18s ease-out,background-color .18s ease-out,box-shadow .18s ease-out}
+.tplc:hover{background:#eef1f7}
+.tplc:active{transform:scale(.99)}
+.tplc b{display:block;font-size:15.5px;font-weight:700;line-height:1.3;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tplc>span:not(.ti){display:block;min-width:0;flex:1}.tplc small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.4;color:var(--ink3);margin-top:2px}
+.tplc.on{background:#fff;border-color:var(--brand);box-shadow:0 10px 24px -16px rgba(0,38,121,.45)}
+.tplc.add{flex-basis:236px;background:transparent;border:1.5px dashed var(--line2)}
+.tplc.add:hover{background:#f5f7fb;border-color:var(--brand2)}
+.tplc.add .ti{background:#fff;color:var(--brand);box-shadow:0 0 0 1px var(--line) inset}
 .nt-s>legend.lg2{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .tok{display:inline-flex;align-items:center;padding:0 7px;border-radius:6px;background:var(--brass-soft);color:#5c4700;font:600 .92em var(--f-ui);white-space:nowrap}
 .tokh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-4px 0 16px;padding:10px 14px;border-radius:14px;background:var(--page);font-size:13px;color:var(--ink2)}
@@ -356,7 +359,7 @@ body.secure{--surface:#fff;background:#eef1f7}
 .tokh .lnk{margin-left:auto}
 .smsp-for{font-size:11.5px;color:var(--ink3);margin-top:8px}
 .nti-tpl{display:inline-flex;align-items:center;gap:4px}
-@media(prefers-reduced-motion:reduce){.tplc{transition:none}.tplc:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.tplc{transition:none}.tplc:active{transform:none}}
 
 /* templates window: list on the left, editor on the right */
 .smsb-h{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}
@@ -372,11 +375,12 @@ body.secure{--surface:#fff;background:#eef1f7}
 .tplm-l{border-right:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:10px;overflow:auto;background:#f8f9fc;overscroll-behavior:contain}
 .tplm-new{width:100%}.tplm-new.on{border-color:var(--brand);color:var(--brand)}
 .tplm-list{display:flex;flex-direction:column;gap:4px}
-.tplm-i{display:block;text-align:left;width:100%;border:1px solid transparent;background:none;border-radius:14px;padding:10px 12px;font:inherit;color:var(--ink);cursor:pointer;transition:background-color .12s ease-out,border-color .12s ease-out}
+.tplm-i{display:flex;align-items:center;gap:12px;text-align:left;width:100%;border:1.5px solid transparent;background:none;border-radius:18px;padding:10px 12px 10px 10px;font:inherit;color:var(--ink);cursor:pointer;transition:background-color .12s ease-out,border-color .12s ease-out}
+.tplm-i .ti{width:38px;height:38px}.tplm-i>span:not(.ti){min-width:0;flex:1}
 .tplm-i b{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tplm-i small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;line-height:1.4;color:var(--ink3);margin-top:2px}
 .tplm-i:hover{background:#fff}
-.tplm-i.on{background:#fff;border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+.tplm-i.on{background:#fff;border-color:var(--brand);box-shadow:0 8px 20px -14px rgba(0,38,121,.45)}
 .tplm-f{padding:20px 24px 0;overflow:auto;display:flex;flex-direction:column;overscroll-behavior:contain}
 .tplm-f h4{margin:0 0 16px;font-size:17px;font-weight:700}
 .tplm-f .errmsg{margin:6px 0 0}.tplm-f .errmsg:empty{display:none}
@@ -1185,7 +1189,7 @@ const $=(s,r=document)=>r.querySelector(s);
 const uid=()=>Math.random().toString(36).slice(2,8);
 const now=()=>new Date().toLocaleString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
 const today=()=>new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
-const P={link:'M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1',chev:'M6 9l6 6 6-6',pin:'M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',cal:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',ext:'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6',menu:'M4 7h16M4 12h16M4 17h16',dash:'M4 4h7v7H4zM13 4h7v4h-7zM13 11h7v9h-7zM4 14h7v6H4z',users:'M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5M17 4.5a3.5 3.5 0 010 6.5M18 14.8c2.2.6 3.5 2.3 3.5 5.2',upload:'M12 16V4M7 9l5-5 5 5M4 16v4h16v-4',tag:'M3 12V4h8l10 10-8 8L3 12zM7.5 8.5h.01',bell:'M6 16v-5a6 6 0 1112 0v5l2 2H4zM10 21h4',doc:'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7',chart:'M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3',clock:'M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2',out:'M9 4H4v16h5M16 8l4 4-4 4M20 12H9',search:'M11 18a7 7 0 100-14 7 7 0 000 14zM21 21l-5-5',plus:'M12 5v14M5 12h14',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 100-6 3 3 0 000 6z',eyeoff:'M3 3l18 18M10.6 6.1A9.7 9.7 0 0112 5c6 0 10 7 10 7a17 17 0 01-3.2 3.9M6.6 6.7A17 17 0 002 12s4 7 10 7a9.6 9.6 0 004-.9',check:'M5 12l5 5 9-10',x:'M6 6l12 12M18 6L6 18',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4',arrow:'M5 12h14M13 6l6 6-6 6',play:'M8 5v14l11-7z',up:'M4 16l6-6 4 4 6-8M15 6h5v5',lock:'M6 11h12v9H6zM8 11V8a4 4 0 018 0v3',edit:'M4 20h4L19 9l-4-4L4 16zM13 7l4 4',trash:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',user:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6',globe:'M12 21a9 9 0 100-18 9 9 0 000 18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',info:'M12 21a9 9 0 100-18 9 9 0 000 18zM12 11v6M12 7.5h.01',gift:'M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C10.5 4 7 3.5 7 6s3 1 5 1zM12 7c1.5-3 5-3.5 5-1s-3 1-5 1z',sms:'M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM8 9h8M8 12.5h5'};
+const P={link:'M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1',chev:'M6 9l6 6 6-6',pin:'M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',cal:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',ext:'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6',menu:'M4 7h16M4 12h16M4 17h16',dash:'M4 4h7v7H4zM13 4h7v4h-7zM13 11h7v9h-7zM4 14h7v6H4z',users:'M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5M17 4.5a3.5 3.5 0 010 6.5M18 14.8c2.2.6 3.5 2.3 3.5 5.2',upload:'M12 16V4M7 9l5-5 5 5M4 16v4h16v-4',tag:'M3 12V4h8l10 10-8 8L3 12zM7.5 8.5h.01',bell:'M6 16v-5a6 6 0 1112 0v5l2 2H4zM10 21h4',doc:'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7',chart:'M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3',clock:'M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2',out:'M9 4H4v16h5M16 8l4 4-4 4M20 12H9',search:'M11 18a7 7 0 100-14 7 7 0 000 14zM21 21l-5-5',plus:'M12 5v14M5 12h14',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 100-6 3 3 0 000 6z',eyeoff:'M3 3l18 18M10.6 6.1A9.7 9.7 0 0112 5c6 0 10 7 10 7a17 17 0 01-3.2 3.9M6.6 6.7A17 17 0 002 12s4 7 10 7a9.6 9.6 0 004-.9',check:'M5 12l5 5 9-10',x:'M6 6l12 12M18 6L6 18',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4',arrow:'M5 12h14M13 6l6 6-6 6',play:'M8 5v14l11-7z',up:'M4 16l6-6 4 4 6-8M15 6h5v5',lock:'M6 11h12v9H6zM8 11V8a4 4 0 018 0v3',edit:'M4 20h4L19 9l-4-4L4 16zM13 7l4 4',trash:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',user:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6',globe:'M12 21a9 9 0 100-18 9 9 0 000 18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',info:'M12 21a9 9 0 100-18 9 9 0 000 18zM12 11v6M12 7.5h.01',spark:'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z',gift:'M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C10.5 4 7 3.5 7 6s3 1 5 1zM12 7c1.5-3 5-3.5 5-1s-3 1-5 1z',sms:'M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM8 9h8M8 12.5h5'};
 const ic=(n,s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${n==='play'?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[n]}"/></svg>`;
 const COL=['var(--c1)','var(--c2)','var(--c3)','var(--c4)','var(--c5)'];
 
@@ -1771,10 +1775,10 @@ function ntBits(){const R=ntRcp(),smsR=R.filter(i=>i.active&&i.phone),skip=R.len
  const px=ntP(NT.x.trim(),pv),pf=named&&pv?`Preview for ${esc(pv.name)}`:'';
  return{sum,go,allLbl,xc,xh,over:m.seg>4,R,smsR,m,px,pf,pv}}
 function ntForm(){const B=ntBits(),N=S.investors.length;
- const chc=(id,i,t,d,on)=>`<label class="chc"><input type="checkbox" id="${id}"${on?' checked':''}><span class="chc-i">${ic(i,19)}</span><span class="chc-t"><b>${t}</b><small>${d}</small></span><span class="chc-k">${ic('check',13)}</span></label>`;
+ const chc=(id,i,t,d,on,c)=>`<label class="chc"><input type="checkbox" id="${id}"${on?' checked':''}><span class="ti ${c}">${ic(i,19)}</span><span class="chc-t"><b>${t}</b><small>${d}</small></span><span class="chc-k">${ic('check',13)}</span></label>`;
  return `<form class="card ntc" data-form="notice" novalidate><div class="nt-h"><h3>New notice</h3><p class="muted">Write it once, or start from a template. Send it to the investor portal, by SMS, or both.</p></div>
-<div class="tplb"><div class="tplb-h"><span>Start from a template</span><button type="button" class="lnk" data-act="tplman">Manage templates</button></div><div class="tpls" role="group" aria-label="Templates">${S.templates.map(t=>`<button type="button" class="tplc${NT.tpl===t.id?' on':''}" data-act="tpluse" data-id="${t.id}" aria-pressed="${NT.tpl===t.id}"><span><b>${esc(t.name)}</b><small>${esc(tplSnip(t.body))}</small></span></button>`).join('')}<button type="button" class="tplc add" data-act="tplnew">${ic('plus',16)} New template</button></div></div>
-<fieldset class="nt-s"><legend>Send as</legend><div class="chs">${chc('ntp','bell','Portal notice','Appears on the investor’s Notices page',NT.portal)}${chc('nts','sms','SMS','A text message to their mobile number',NT.sms)}</div><div class="errmsg" id="e_ch" role="alert"></div></fieldset>
+<div class="tplb"><div class="tplb-h"><span>Start from a template</span><button type="button" class="lnk" data-act="tplman">Manage templates</button></div><div class="tpls" role="group" aria-label="Templates">${S.templates.map(t=>`<button type="button" class="tplc${NT.tpl===t.id?' on':''}" data-act="tpluse" data-id="${t.id}" aria-pressed="${NT.tpl===t.id}">${tplIc(t)}<span><b>${esc(t.name)}</b><small>${esc(tplSnip(t.body))}</small></span></button>`).join('')}<button type="button" class="tplc add" data-act="tplnew"><span class="ti" aria-hidden="true">${ic('plus',18)}</span><span><b>New template</b><small>Save a message to reuse</small></span></button></div></div>
+<fieldset class="nt-s"><legend>Send as</legend><div class="chs">${chc('ntp','bell','Portal notice','Appears on the investor’s Notices page',NT.portal,'blue')}${chc('nts','sms','SMS','A text message to their mobile number',NT.sms,'mint')}</div><div class="errmsg" id="e_ch" role="alert"></div></fieldset>
 <fieldset class="nt-s"><legend>Send to</legend><div class="seg"><label><input type="radio" name="nta" value="all"${NT.aud==='all'?' checked':''}><span>All investors <em class="tnum">${N}</em></span></label><label><input type="radio" name="nta" value="sel"${NT.aud==='sel'?' checked':''}><span>Choose investors</span></label></div>
 <div class="pick" id="ntpick"${NT.aud==='sel'?'':' hidden'}><div class="pick-top"><div class="search">${ic('search',16)}<input class="inp" id="ntq" placeholder="Name or mobile" value="${esc(NT.q)}" autocomplete="off" aria-label="Search investors"></div><button type="button" class="btn ghost sm" data-act="ntall" id="ntallb">${B.allLbl}</button></div><div class="pick-list" id="ntlist" role="group" aria-label="Investors">${ntRows()}</div><div class="pick-foot" id="ntchips">${ntChips()}</div></div><div class="errmsg" id="e_nta" role="alert"></div></fieldset>
 <fieldset class="nt-s"><legend class="lg2">Message <button type="button" class="lnk" data-act="tplsave">Save as template</button></legend><div class="tokh">${ic('user',14)}<span>Add <span class="tok">{name}</span> to greet each investor by name.</span><button type="button" class="lnk" data-act="ntname">Insert name</button></div><div class="field"><label for="nt">Title</label><input class="inp" id="nt" maxlength="90" value="${esc(NT.t)}" placeholder="Share values updated for December"><div class="errmsg" id="e_nt" role="alert"></div></div>
@@ -1831,6 +1835,8 @@ if(!Array.isArray(S.templates)){S.templates=TPL_DEF.map(t=>({...t}));S.tplV2=1}
 if(!S.tplV2){S.templates=S.templates.map(t=>{const d=TPL_DEF.find(x=>x.id===t.id);return d?{...d}:{id:t.id,name:t.name,title:t.title||'',body:t.body||t.sms||''}});S.tplV2=1}
 const ntP=(t,i)=>String(t||'').replace(/\{name\}/gi,i&&i.name?i.name:'Investor');
 const ntTok=t=>esc(t).replace(/\{name\}/gi,'<span class="tok">name</span>');
+const TPL_IC={t_dashain:['gift','amber'],t_tihar:['spark','violet'],t_newyear:['cal','blue'],t_value:['up','mint']},TINTS=['mint','blue','violet','amber'];
+const tplIc=(t,s=18)=>{const k=TPL_IC[t.id]||['doc',TINTS[Math.max(0,S.templates.indexOf(t))%4]];return `<span class="ti ${k[1]}" aria-hidden="true">${ic(k[0],s)}</span>`};
 const tplSnip=t=>String(t||'').replace(/\s+/g,' ').trim();
 const ntRefresh=()=>{const f=$('form[data-form=notice]');if(f)f.outerHTML=ntForm()};
 function tplApply(id){const t=S.templates.find(x=>x.id===id);if(!t)return;
@@ -1842,7 +1848,7 @@ function tplMan(sel,draft){Object.assign(TE,{id:sel||(S.templates[0]||{}).id||'n
  const m=modal(`<div class="tplm"><div class="tplm-h"><div><h3>Templates</h3><p class="muted">Save messages you send often, like festival greetings.</p></div><button class="btn ghost icon" data-act="mclose" aria-label="Close">${ic('x')}</button></div><div class="tplm-b" id="tplmb">${tplmBody()}</div></div>`);
  m.querySelector('.panel').classList.add('wide')}
 function tplmBody(){const cur=TE.id==='new'?null:S.templates.find(x=>x.id===TE.id),d=TE.d||cur||{name:'',title:'',body:''},i=smsInfo(ntP(d.body,{name:'Sita Sharma'}));
- return `<div class="tplm-l"><button type="button" class="btn ghost sm tplm-new${TE.id==='new'?' on':''}" data-act="tplnew">${ic('plus',15)} New template</button><div class="tplm-list" role="list" aria-label="Saved templates">${S.templates.map(t=>`<button type="button" role="listitem" class="tplm-i${t.id===TE.id?' on':''}" data-act="tplsel" data-id="${t.id}" aria-current="${t.id===TE.id}"><b>${esc(t.name)}</b><small>${esc(tplSnip(t.body))}</small></button>`).join('')||'<p class="tplm-empty">No templates yet. Add your first one.</p>'}</div></div>
+ return `<div class="tplm-l"><button type="button" class="btn ghost sm tplm-new${TE.id==='new'?' on':''}" data-act="tplnew">${ic('plus',15)} New template</button><div class="tplm-list" role="list" aria-label="Saved templates">${S.templates.map(t=>`<button type="button" role="listitem" class="tplm-i${t.id===TE.id?' on':''}" data-act="tplsel" data-id="${t.id}" aria-current="${t.id===TE.id}">${tplIc(t,16)}<span><b>${esc(t.name)}</b><small>${esc(tplSnip(t.body))}</small></span></button>`).join('')||'<p class="tplm-empty">No templates yet. Add your first one.</p>'}</div></div>
  <form class="tplm-f" data-form="tpl" novalidate><h4>${cur?'Edit template':'New template'}</h4>
  ${TE.pend?`<div class="tplm-warn" role="alert">${ic('info',15)}<span>You have unsaved changes.</span><button type="button" class="btn ghost sm" data-act="tpldiscard">Discard</button><button type="submit" class="btn sm">Save</button></div>`:''}
  <div class="field"><label for="tn">Template name</label><input class="inp" id="tn" maxlength="40" value="${esc(d.name)}" placeholder="Dashain greetings"><div class="errmsg" id="e_tn" role="alert"></div></div>
